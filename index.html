@@ -51,6 +51,7 @@
     }
     .badge.ok { background: #e6f7f5; color: var(--success); }
     .badge.warn { background: #fff4d6; color: #b45309; }
+    .badge.err { background: #fee2e2; color: #991b1b; }
     .panel {
       background: var(--card);
       border: 2px solid var(--border);
@@ -200,9 +201,9 @@
         <span>拼字賓果搶答系統</span>
         <span class="badge" id="roleBadge">載入中</span>
         <span class="badge warn" id="dbBadge">準備詞庫中</span>
+        <span class="badge warn" id="syncBadge">連線中…</span>
       </div>
       <div style="display:flex; gap:8px; align-items:center;">
-        <span class="small" id="syncBadge">即時連線中</span>
         <button class="btn btn-outline" id="speakBtn" type="button">朗讀單字</button>
       </div>
     </div>
@@ -234,8 +235,53 @@
     <div id="studentRoot" class="hidden"></div>
   </div>
 
+  <!-- Firebase Compat SDK（單檔免打包） -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
   <script>
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyD4fFMzUv8qIGcXv1rZfmiSiXhKs9akKw0",
+      authDomain: "bingo-spelling.firebaseapp.com",
+      databaseURL: "https://bingo-spelling-default-rtdb.firebaseio.com/",
+      projectId: "bingo-spelling",
+      storageBucket: "bingo-spelling.firebasestorage.app",
+      messagingSenderId: "37531817341",
+      appId: "1:37531817341:web:bbdfe8ef4b22773a7c2814",
+      measurementId: "G-TB936KDSN7"
+    };
+    const ROOM_TTL_MS = 6 * 60 * 60 * 1000;
     const TEACHER_PIN = "1234";
+
+    let fbDb = null, currentUid = null, roomExpired = false, unsubs = [];
+
+    function setSyncBadge(text, cls = "warn") {
+      const el = document.getElementById("syncBadge");
+      if (!el) return;
+      el.textContent = text;
+      el.className = `badge ${cls}`;
+    }
+
+    async function initFirebase() {
+      if (typeof firebase === "undefined") {
+        setSyncBadge("SDK 未載入（本機模式）", "warn");
+        return false;
+      }
+      try {
+        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+        const cred = await firebase.auth().signInAnonymously();
+        currentUid = cred.user.uid;
+        fbDb = firebase.database();
+        setSyncBadge("雲端匿名已連線", "ok");
+        return true;
+      } catch (e) {
+        console.error(e);
+        setSyncBadge("雲端連線失敗（檢查匿名/規則）", "err");
+        return false;
+      }
+    }
+
     const FALLBACK_DB = {
       version: "fallback",
       grades: [
@@ -274,9 +320,8 @@
       return String(Math.floor(100000 + Math.random() * 900000));
     }
 
-    function getSnapshotKey(room) {
-      return `bingo_state_v51_${room}`;
-    }
+    function getSnapshotKey(room) { return `bingo_state_v51_${room}`; }
+    function getMetaKey(room) { return `bingo_meta_v51_${room}`; }
 
     let currentRoom = URL_ROOM || sessionStorage.getItem("bingo_active_room") || "";
     if (ROLE === "teacher" && !currentRoom) {
@@ -286,670 +331,4 @@
 
     const channel = new BroadcastChannel("bingo-spelling-v51");
 
-    let WORD_DB = FALLBACK_DB;
-    let currentGrade = 1;
-    let currentWordObj = null;
-    let maskedIndices = [];
-    let state = {
-      room: currentRoom,
-      phase: "IDLE",
-      word: "Cat",
-      phonetic: "/kæt/",
-      hint: "一隻可愛的小貓",
-      phonologicalTask: "聽辨字首音 /k/",
-      maskedIndices: [0],
-      winner: null,
-      countdown: 0,
-      lockedSeats: [],
-      calledLetters: [],
-      lastFeedback: "",
-      updatedAt: Date.now()
-    };
-
-    let answerTimer = null;
-    let retryTimer = null;
-    let prevPhaseForMe = "";
-    let answerDraft = "";
-
-    let studentSeat = localStorage.getItem("bingo_seat") || "";
-    let myBoard = [];
-    let myMarks = new Set();
-
-    // 離線可用的 2D 矩陣碼繪製器（註：非標準 ISO QR 編碼，相機掃碼器不一定能解出網址，建議搭配複製網址或同裝置開啟）
-    function drawMatrixCode(canvas, text) {
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      const size = 21;
-      const modules = Array.from({ length: size }, () => Array(size).fill(false));
-
-      function placeFinder(r0, c0) {
-        for (let r = -1; r <= 7; r++) {
-          for (let c = -1; c <= 7; c++) {
-            const rr = r0 + r, cc = c0 + c;
-            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
-            const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
-            const border = r === 0 || r === 6 || c === 0 || c === 6;
-            const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-            modules[rr][cc] = inBox && (border || center);
-          }
-        }
-      }
-      placeFinder(0, 0);
-      placeFinder(0, size - 7);
-      placeFinder(size - 7, 0);
-
-      for (let i = 8; i < size - 8; i++) {
-        modules[6][i] = i % 2 === 0;
-        modules[i][6] = i % 2 === 0;
-      }
-
-      let hash = 2166136261;
-      for (let i = 0; i < text.length; i++) {
-        hash ^= text.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
-      }
-      for (let r = 0; r < size; r++) {
-        for (let c = 0; c < size; c++) {
-          const inFinder = (r < 8 && c < 8) || (r < 8 && c >= size - 8) || (r >= size - 8 && c < 8);
-          if (inFinder || r === 6 || c === 6) continue;
-          const v = (hash ^ (r * 73856093) ^ (c * 19349663) ^ text.charCodeAt(c % text.length)) >>> 0;
-          modules[r][c] = (v % 3) === 0;
-        }
-      }
-
-      const scale = Math.floor(canvas.width / size);
-      const offset = Math.floor((canvas.width - scale * size) / 2);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#2d3142";
-      for (let r = 0; r < size; r++) {
-        for (let c = 0; c < size; c++) {
-          if (modules[r][c]) {
-            ctx.fillRect(offset + c * scale, offset + r * scale, scale, scale);
-          }
-        }
-      }
-    }
-
-    function shuffle(arr) {
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    }
-
-    function initBoard() {
-      const pool = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-      myBoard = shuffle(pool).slice(0, 25);
-      myMarks = new Set();
-    }
-
-    function speak(text) {
-      if (!("speechSynthesis" in window) || !text) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = "en-US";
-      u.rate = 0.85;
-      window.speechSynthesis.speak(u);
-    }
-
-    function getStudentJoinUrl(room) {
-      const base = `${window.location.origin}${window.location.pathname}`;
-      return `${base}?role=student&room=${encodeURIComponent(room)}`;
-    }
-
-    function getMaskedWordDisplay(word, indices) {
-      return word.split("").map((ch, idx) => indices.includes(idx) ? "_" : ch);
-    }
-
-    function getExpectedAnswer(word, indices) {
-      const sorted = [...indices].sort((a, b) => a - b);
-      return sorted.map(i => word[i]).join("").toLowerCase();
-    }
-
-    function applyAutoMask(wordObj, mode) {
-      const word = wordObj.word;
-      const lower = word.toLowerCase();
-      if (wordObj.chunkMasks && Array.isArray(wordObj.chunkMasks[mode]) && wordObj.chunkMasks[mode].length > 0) {
-        return [...wordObj.chunkMasks[mode]].filter(i => i >= 0 && i < word.length);
-      }
-      const rules = {
-        digraph: ["tch", "sh", "ch", "th", "wh", "ph", "ck", "ng"],
-        blend: ["str", "spr", "tr", "st", "fr", "br", "sp", "sk", "mp", "lk", "ll"],
-        vowelTeam: ["ee", "ea", "ai", "oa", "oo", "ow", "ay", "ar", "ir", "er", "or"],
-        onset: ["sh", "ch", "th", "tr", "st", "fr"],
-        ending: ["tion", "ing", "ed", "er"]
-      };
-      if (rules[mode]) {
-        for (const chunk of rules[mode]) {
-          const idx = lower.indexOf(chunk);
-          if (idx !== -1) return Array.from({ length: chunk.length }, (_, k) => idx + k);
-        }
-      }
-      if (mode === "onset") return [0];
-      if (mode === "ending") return [word.length - 1];
-      const vowelIndices = [];
-      for (let i = 0; i < lower.length; i++) if ("aeiou".includes(lower[i])) vowelIndices.push(i);
-      return vowelIndices.length > 0 ? vowelIndices : [Math.min(1, word.length - 1)];
-    }
-
-    function broadcastState() {
-      state.room = currentRoom;
-      state.updatedAt = Date.now();
-      try {
-        localStorage.setItem(getSnapshotKey(currentRoom), JSON.stringify(state));
-        localStorage.setItem("bingo_latest_room", currentRoom);
-      } catch (e) {}
-      channel.postMessage({ type: "STATE_UPDATE", room: currentRoom, payload: state });
-    }
-
-    function loadSnapshot(room) {
-      try {
-        const raw = localStorage.getItem(getSnapshotKey(room));
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.room === room) return parsed;
-      } catch (e) {}
-      return null;
-    }
-
-    async function loadWordDB() {
-      const dbBadge = document.getElementById("dbBadge");
-      try {
-        const res = await fetch("./words.json?v=" + Date.now());
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        if (data && Array.isArray(data.grades) && data.grades.length > 0) {
-          WORD_DB = data;
-          dbBadge.textContent = `詞庫已就緒（${countWords(data)} 字）`;
-          dbBadge.className = "badge ok";
-          return;
-        }
-        throw new Error("Invalid schema");
-      } catch (e) {
-        WORD_DB = FALLBACK_DB;
-        dbBadge.textContent = "內建詞庫模式";
-        dbBadge.className = "badge warn";
-      }
-    }
-
-    function countWords(db) {
-      return db.grades.reduce((acc, g) => acc + g.categories.reduce((a, c) => a + c.words.length, 0), 0);
-    }
-
-    function getGradeObj(gNum) {
-      return WORD_DB.grades.find(g => g.grade === gNum) || WORD_DB.grades[0];
-    }
-
-    function getWordsForGrade(gNum) {
-      const g = getGradeObj(gNum);
-      return g ? g.categories.flatMap(c => c.words) : [];
-    }
-
-    function renderTeacher() {
-      const root = document.getElementById("teacherRoot");
-      root.classList.remove("hidden");
-      const gObj = getGradeObj(currentGrade);
-      const words = getWordsForGrade(currentGrade);
-      if (!currentWordObj || !words.some(w => w.word === currentWordObj.word)) {
-        currentWordObj = words[0];
-        maskedIndices = applyAutoMask(currentWordObj, "onset");
-      }
-
-      const displayLetters = currentWordObj.word.split("");
-      const winCount = state.calledLetters.length;
-      const joinUrl = getStudentJoinUrl(currentRoom);
-
-      root.innerHTML = `
-        <div class="room-card">
-          <div>
-            <div class="small" style="font-weight:700; color:#9a3412;">房間代碼（學生輸入代碼或開啟下方連結加入）</div>
-            <div class="room-pin">${currentRoom}</div>
-            <div class="toolbar" style="justify-content:flex-start; margin-top:10px;">
-              <button class="btn btn-primary" id="copyUrlBtn" type="button">複製學生端網址</button>
-              <button class="btn btn-outline" id="openStudentTabBtn" type="button">開啟學生端視窗</button>
-              <button class="btn btn-outline" id="newRoomBtn" type="button">換新房間碼</button>
-            </div>
-            <div class="small" id="copyMsg" style="margin-top:6px; color:var(--success); font-weight:700;"></div>
-          </div>
-          <div class="qr-box">
-            <canvas id="qrCanvas" width="147" height="147" aria-label="教室辨識圖碼"></canvas>
-            <span class="small">房間 ${currentRoom} 辨識圖碼</span>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h2>
-            <span>1. 年級與單字選擇（${gObj.stage || ("年級 " + gObj.grade)}）</span>
-            <span class="small">音韻焦點：${(gObj.phonologicalFocus || []).join("、")}</span>
-          </h2>
-          <div class="grade-tabs">
-            ${WORD_DB.grades.map(g => `
-              <button class="btn btn-outline ${g.grade === currentGrade ? "active" : ""}" data-grade="${g.grade}">${g.grade} 年級</button>
-            `).join("")}
-          </div>
-          <div class="word-grid">
-            ${words.map(w => `
-              <button class="btn btn-outline ${w.word === currentWordObj.word ? "active" : ""}" data-word="${w.word}">${w.word}</button>
-            `).join("")}
-          </div>
-
-          <div class="mask-stage">
-            <div class="small">點選字母方塊可手動挖空或取消；也可套用下方拼讀挖空</div>
-            <div class="letter-row">
-              ${displayLetters.map((ch, idx) => `
-                <div class="letter-box ${maskedIndices.includes(idx) ? "masked" : ""}" data-idx="${idx}">
-                  ${maskedIndices.includes(idx) ? "_" : ch}
-                </div>
-              `).join("")}
-            </div>
-            <div class="meta-row">
-              <span><strong>音標：</strong>${currentWordObj.phonetic || "-"}</span>
-              <span><strong>提示：</strong>${currentWordObj.hint || "-"}</span>
-              <span><strong>任務：</strong>${currentWordObj.phonologicalTask || "-"}</span>
-            </div>
-            <div class="toolbar">
-              <button class="btn btn-outline" data-mask="onset">字首</button>
-              <button class="btn btn-outline" data-mask="vowel">母音</button>
-              <button class="btn btn-outline" data-mask="digraph">複合子音</button>
-              <button class="btn btn-outline" data-mask="blend">子音群</button>
-              <button class="btn btn-outline" data-mask="vowelTeam">雙母音</button>
-              <button class="btn btn-outline" data-mask="ending">字尾</button>
-            </div>
-          </div>
-
-          <div class="status-banner ${state.phase}">
-            目前狀態：${state.phase}
-            ${state.winner ? `｜搶答座號：${state.winner}` : ""}
-            ${state.countdown > 0 ? `（倒數 ${state.countdown} 秒）` : ""}
-            ${state.lastFeedback ? `｜${state.lastFeedback}` : ""}
-          </div>
-
-          <div class="toolbar">
-            <button class="btn btn-primary" id="publishBtn">投影並開放搶答</button>
-            <button class="btn btn-secondary" id="speakWordBtn">白板朗讀單字</button>
-            <button class="btn btn-danger" id="resetBtn">重置本題</button>
-          </div>
-        </div>
-
-        <div class="panel" style="margin-top:16px;">
-          <h2><span>2. 已叫出賓果字母（${winCount}）</span><span class="small">本題暫停座號：${state.lockedSeats.join(", ") || "無"}</span></h2>
-          <div style="display:flex; flex-wrap:wrap; gap:6px;">
-            ${"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(l => `
-              <button class="btn ${state.calledLetters.includes(l) ? "btn-secondary" : "btn-outline"}" style="width:40px; padding:6px 0;" data-call="${l}">${l}</button>
-            `).join("")}
-          </div>
-        </div>
-      `;
-
-      drawMatrixCode(document.getElementById("qrCanvas"), joinUrl);
-
-      document.getElementById("copyUrlBtn").onclick = async () => {
-        try {
-          await navigator.clipboard.writeText(joinUrl);
-          document.getElementById("copyMsg").textContent = "已複製學生端網址！";
-        } catch (e) {
-          prompt("請複製下方學生端網址：", joinUrl);
-        }
-      };
-      document.getElementById("openStudentTabBtn").onclick = () => window.open(joinUrl, "_blank");
-      document.getElementById("newRoomBtn").onclick = () => {
-        currentRoom = generateRoomPin();
-        sessionStorage.setItem("bingo_active_room", currentRoom);
-        state.calledLetters = [];
-        state.lockedSeats = [];
-        state.winner = null;
-        state.phase = "IDLE";
-        broadcastState();
-        renderTeacher();
-      };
-
-      root.querySelectorAll("[data-grade]").forEach(btn => {
-        btn.onclick = () => { currentGrade = Number(btn.dataset.grade); renderTeacher(); };
-      });
-      root.querySelectorAll("[data-word]").forEach(btn => {
-        btn.onclick = () => {
-          currentWordObj = words.find(w => w.word === btn.dataset.word);
-          maskedIndices = applyAutoMask(currentWordObj, "onset");
-          renderTeacher();
-        };
-      });
-      root.querySelectorAll("[data-idx]").forEach(box => {
-        box.onclick = () => {
-          const i = Number(box.dataset.idx);
-          if (maskedIndices.includes(i)) maskedIndices = maskedIndices.filter(x => x !== i);
-          else maskedIndices.push(i);
-          renderTeacher();
-        };
-      });
-      root.querySelectorAll("[data-mask]").forEach(btn => {
-        btn.onclick = () => {
-          maskedIndices = applyAutoMask(currentWordObj, btn.dataset.mask);
-          renderTeacher();
-        };
-      });
-      root.querySelectorAll("[data-call]").forEach(btn => {
-        btn.onclick = () => {
-          const l = btn.dataset.call;
-          if (!state.calledLetters.includes(l)) state.calledLetters.push(l);
-          broadcastState();
-          renderTeacher();
-        };
-      });
-      document.getElementById("speakWordBtn").onclick = () => speak(currentWordObj.word);
-      document.getElementById("publishBtn").onclick = () => {
-        if (maskedIndices.length === 0) return alert("請至少挖空一個字母。");
-        clearInterval(answerTimer); clearInterval(retryTimer);
-        state = {
-          ...state,
-          room: currentRoom,
-          phase: "BUZZING",
-          word: currentWordObj.word,
-          phonetic: currentWordObj.phonetic || "",
-          hint: currentWordObj.hint || "",
-          phonologicalTask: currentWordObj.phonologicalTask || "",
-          maskedIndices: [...maskedIndices].sort((a, b) => a - b),
-          winner: null,
-          countdown: 0,
-          lockedSeats: [],
-          lastFeedback: "開放搶答中"
-        };
-        broadcastState();
-        renderTeacher();
-      };
-      document.getElementById("resetBtn").onclick = () => {
-        clearInterval(answerTimer); clearInterval(retryTimer);
-        state = { ...state, phase: "IDLE", winner: null, countdown: 0, lockedSeats: [], lastFeedback: "已重置本題" };
-        broadcastState();
-        renderTeacher();
-      };
-    }
-
-    function handleStudentEvent(msg) {
-      if (ROLE !== "teacher" || msg.room !== currentRoom) return;
-      if (msg.type === "BUZZ") {
-        const seat = msg.seat;
-        if (state.phase !== "BUZZING" || state.lockedSeats.includes(seat)) return;
-        state.phase = "ANSWERING";
-        state.winner = seat;
-        state.countdown = 10;
-        state.lastFeedback = `座號 ${seat} 搶答成功，請在 10 秒內作答`;
-        broadcastState();
-        renderTeacher();
-        clearInterval(answerTimer);
-        answerTimer = setInterval(() => {
-          state.countdown--;
-          if (state.countdown <= 0) {
-            clearInterval(answerTimer);
-            triggerWrongOrTimeout(seat, "作答超時");
-          } else {
-            broadcastState();
-            renderTeacher();
-          }
-        }, 1000);
-      } else if (msg.type === "SUBMIT_ANSWER") {
-        if (state.phase !== "ANSWERING" || msg.seat !== state.winner) return;
-        clearInterval(answerTimer);
-        const expected = getExpectedAnswer(state.word, state.maskedIndices);
-        const actual = (msg.answer || "").trim().toLowerCase();
-        if (actual === expected) {
-          state.phase = "CALLING_LETTER";
-          state.countdown = 0;
-          state.lastFeedback = `座號 ${msg.seat} 答對了，請選擇一個賓果字母`;
-          broadcastState();
-          renderTeacher();
-        } else {
-          triggerWrongOrTimeout(msg.seat, `拼字錯誤（輸入：${actual || "空白"}）`);
-        }
-      } else if (msg.type === "CALL_LETTER") {
-        if (state.phase !== "CALLING_LETTER" || msg.seat !== state.winner) return;
-        const l = msg.letter;
-        if (!state.calledLetters.includes(l)) state.calledLetters.push(l);
-        state.phase = "IDLE";
-        state.lastFeedback = `座號 ${msg.seat} 叫出字母 ${l}`;
-        state.winner = null;
-        broadcastState();
-        renderTeacher();
-      }
-    }
-
-    function triggerWrongOrTimeout(seat, reason) {
-      if (!state.lockedSeats.includes(seat)) state.lockedSeats.push(seat);
-      state.phase = "COUNTDOWN_RETRY";
-      state.countdown = 3;
-      state.lastFeedback = `座號 ${seat} ${reason}，3 秒後重新開放搶答`;
-      broadcastState();
-      renderTeacher();
-      clearInterval(retryTimer);
-      retryTimer = setInterval(() => {
-        state.countdown--;
-        if (state.countdown <= 0) {
-          clearInterval(retryTimer);
-          state.phase = "BUZZING";
-          state.winner = null;
-          state.lastFeedback = "重新開放搶答";
-        }
-        broadcastState();
-        renderTeacher();
-      }, 1000);
-    }
-
-    function getWinningIndices() {
-      const wins = new Set();
-      const lines = [
-        [0,1,2,3,4],[5,6,7,8,9],[10,11,12,13,14],[15,16,17,18,19],[20,21,22,23,24],
-        [0,5,10,15,20],[1,6,11,16,21],[2,7,12,17,22],[3,8,13,18,23],[4,9,14,19,24],
-        [0,6,12,18,24],[4,8,12,16,20]
-      ];
-      for (const line of lines) {
-        if (line.every(i => myMarks.has(myBoard[i]))) line.forEach(i => wins.add(i));
-      }
-      return wins;
-    }
-
-    function showStudentJoinGate() {
-      const gate = document.getElementById("studentJoinGate");
-      gate.classList.remove("hidden");
-      const latest = localStorage.getItem("bingo_latest_room") || "";
-      document.getElementById("joinRoomInput").value = currentRoom || latest;
-      document.getElementById("joinSeatInput").value = studentSeat;
-      document.getElementById("joinRoomBtn").onclick = () => {
-        const r = document.getElementById("joinRoomInput").value.trim();
-        const s = document.getElementById("joinSeatInput").value.trim();
-        if (!/^\d{6}$/.test(r)) {
-          document.getElementById("joinMsg").textContent = "請輸入 6 碼數字房間代碼。";
-          return;
-        }
-        if (!s) {
-          document.getElementById("joinMsg").textContent = "請輸入你的座號。";
-          return;
-        }
-        currentRoom = r;
-        studentSeat = s;
-        localStorage.setItem("bingo_seat", studentSeat);
-        sessionStorage.setItem("bingo_active_room", currentRoom);
-        const snap = loadSnapshot(currentRoom);
-        if (snap) state = snap;
-        gate.classList.add("hidden");
-        renderStudent();
-      };
-    }
-
-    function renderStudent() {
-      const root = document.getElementById("studentRoot");
-      root.classList.remove("hidden");
-      if (myBoard.length === 0) initBoard();
-      myMarks = new Set(state.calledLetters);
-      const winSet = getWinningIndices();
-      const isMe = studentSeat && state.winner === studentSeat;
-      const isLocked = studentSeat && state.lockedSeats.includes(studentSeat);
-      const maskedArr = getMaskedWordDisplay(state.word, state.maskedIndices);
-
-      const activeInput = document.activeElement;
-      const wasAnsweringInputFocused = activeInput && activeInput.id === "answerInput";
-      const prevSelStart = wasAnsweringInputFocused ? activeInput.selectionStart : null;
-      const prevSelEnd = wasAnsweringInputFocused ? activeInput.selectionEnd : null;
-
-      const myPhaseKey = `${state.phase}:${isMe ? 1 : 0}:${state.word}`;
-      const enteredAnsweringForMe = (state.phase === "ANSWERING" && isMe && prevPhaseForMe !== myPhaseKey);
-      if (myPhaseKey !== prevPhaseForMe) {
-        answerDraft = "";
-        prevPhaseForMe = myPhaseKey;
-      }
-
-      root.innerHTML = `
-        <div class="grid-2">
-          <div class="panel">
-            <h2>
-              <span>作答區（房間 ${currentRoom}）</span>
-              <span class="small">座號：${studentSeat || "未輸入"}</span>
-            </h2>
-            <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
-              <input class="input" id="seatInput" inputmode="numeric" placeholder="輸入座號" value="${studentSeat}" style="width:120px;" />
-              <button class="btn btn-outline" id="saveSeatBtn" type="button">鎖定座號</button>
-              <button class="btn btn-outline" id="changeRoomBtn" type="button">切換房間</button>
-            </div>
-
-            <div class="status-banner ${state.phase}">
-              ${state.phase === "IDLE" ? "等待老師出題" : ""}
-              ${state.phase === "BUZZING" ? (isLocked ? "本題已暫停作答，請等下一題" : "搶答開始，請按搶答鍵") : ""}
-              ${state.phase === "ANSWERING" ? (isMe ? `輪到你作答（剩 ${state.countdown} 秒）` : `座號 ${state.winner} 作答中`) : ""}
-              ${state.phase === "COUNTDOWN_RETRY" ? `${state.countdown} 秒後重新開放搶答` : ""}
-              ${state.phase === "CALLING_LETTER" ? (isMe ? "答對了，請點選一個要叫出的字母" : `座號 ${state.winner} 正在選字母`) : ""}
-            </div>
-
-            <div class="mask-stage">
-              <div class="letter-row">
-                ${maskedArr.map(ch => `<div class="letter-box static ${ch === "_" ? "masked" : ""}">${ch}</div>`).join("")}
-              </div>
-              <div class="meta-row">
-                <span>${state.hint || ""}</span>
-                ${state.maskedIndices.length > 0 ? `<span class="small">請輸入 ${state.maskedIndices.length} 個字母</span>` : ""}
-              </div>
-            </div>
-
-            <div class="toolbar">
-              <button class="btn btn-primary" id="buzzBtn" type="button" ${(state.phase !== "BUZZING" || !studentSeat || isLocked) ? "disabled" : ""} style="padding:12px 28px; font-size:1.1rem;">搶答</button>
-            </div>
-
-            ${(state.phase === "ANSWERING" && isMe) ? `
-              <form class="toolbar" id="answerForm" style="margin-top:14px;">
-                <input class="input" id="answerInput" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="點此輸入挖空字母" maxlength="10" value="${answerDraft}" style="width:190px; text-align:center;" />
-                <button class="btn btn-secondary" id="submitAnswerBtn" type="submit">送出答案</button>
-              </form>
-            ` : ""}
-
-            ${(state.phase === "CALLING_LETTER" && isMe) ? `
-              <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:12px;">
-                ${"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(l => `
-                  <button class="btn ${state.calledLetters.includes(l) ? "btn-outline" : "btn-accent"}" type="button" style="width:38px; padding:6px 0;" ${state.calledLetters.includes(l) ? "disabled" : ""} data-pick="${l}">${l}</button>
-                `).join("")}
-              </div>
-            ` : ""}
-          </div>
-
-          <div class="panel">
-            <h2><span>我的 5×5 賓果盤</span><button class="btn btn-outline" id="shuffleBoardBtn" type="button" style="padding:4px 10px; font-size:0.8rem;">重洗盤面</button></h2>
-            <div class="bingo-board">
-              ${myBoard.map((l, idx) => `
-                <div class="bingo-cell ${myMarks.has(l) ? "called" : ""} ${winSet.has(idx) ? "line-win" : ""}">${l}</div>
-              `).join("")}
-            </div>
-          </div>
-        </div>
-      `;
-
-      const ansInput = document.getElementById("answerInput");
-      if (ansInput) {
-        ansInput.oninput = () => { answerDraft = ansInput.value; };
-        if (wasAnsweringInputFocused || enteredAnsweringForMe) {
-          ansInput.focus({ preventScroll: true });
-          if (wasAnsweringInputFocused && prevSelStart !== null && prevSelEnd !== null) {
-            try { ansInput.setSelectionRange(prevSelStart, prevSelEnd); } catch (e) {}
-          }
-        }
-      }
-
-      const ansForm = document.getElementById("answerForm");
-      if (ansForm) {
-        ansForm.onsubmit = (e) => {
-          e.preventDefault();
-          const val = (document.getElementById("answerInput")?.value || "").trim();
-          answerDraft = "";
-          channel.postMessage({ type: "SUBMIT_ANSWER", room: currentRoom, seat: studentSeat, answer: val });
-        };
-      }
-
-      document.getElementById("saveSeatBtn").onclick = () => {
-        studentSeat = document.getElementById("seatInput").value.trim();
-        localStorage.setItem("bingo_seat", studentSeat);
-        renderStudent();
-      };
-      document.getElementById("changeRoomBtn").onclick = () => {
-        root.classList.add("hidden");
-        showStudentJoinGate();
-      };
-      document.getElementById("shuffleBoardBtn").onclick = () => { initBoard(); renderStudent(); };
-      document.getElementById("buzzBtn").onclick = () => {
-        if (!studentSeat) return alert("請先輸入並鎖定座號。");
-        channel.postMessage({ type: "BUZZ", room: currentRoom, seat: studentSeat });
-      };
-      root.querySelectorAll("[data-pick]").forEach(btn => {
-        btn.onclick = () => channel.postMessage({ type: "CALL_LETTER", room: currentRoom, seat: studentSeat, letter: btn.dataset.pick });
-      });
-    }
-
-    channel.onmessage = (e) => {
-      const msg = e.data;
-      if (msg.type === "STATE_UPDATE" && ROLE === "student" && msg.room === currentRoom) {
-        state = msg.payload;
-        renderStudent();
-      } else {
-        handleStudentEvent(msg);
-      }
-    };
-
-    window.addEventListener("storage", (e) => {
-      if (ROLE === "student" && currentRoom && e.key === getSnapshotKey(currentRoom) && e.newValue) {
-        try {
-          state = JSON.parse(e.newValue);
-          renderStudent();
-        } catch (err) {}
-      }
-    });
-
-    document.getElementById("speakBtn").onclick = () => speak(ROLE === "teacher" && currentWordObj ? currentWordObj.word : state.word);
-
-    (async function boot() {
-      document.getElementById("roleBadge").textContent = ROLE === "teacher" ? "教師白板端" : "學生平板端";
-      if (ROLE === "student") {
-        document.getElementById("dbBadge").textContent = "作答模式";
-        document.getElementById("dbBadge").className = "badge ok";
-        if (currentRoom && studentSeat) {
-          const snap = loadSnapshot(currentRoom);
-          if (snap) state = snap;
-          renderStudent();
-        } else {
-          showStudentJoinGate();
-        }
-        return;
-      }
-      const pinGate = document.getElementById("pinGate");
-      pinGate.classList.remove("hidden");
-      await loadWordDB();
-      document.getElementById("pinUnlockBtn").onclick = () => {
-        const val = document.getElementById("pinInput").value.trim();
-        if (val === TEACHER_PIN) {
-          pinGate.classList.add("hidden");
-          broadcastState();
-          renderTeacher();
-        } else {
-          document.getElementById("pinMsg").textContent = "密碼錯誤，請再試一次。";
-        }
-      };
-    })();
-  </script>
-</body>
-</html>
+    let WORD_DB = FALL
