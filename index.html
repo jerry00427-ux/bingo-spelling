@@ -623,12 +623,13 @@
       document.getElementById("joinRoomInput").value = currentRoom || localStorage.getItem("bingo_latest_room") || "";
       document.getElementById("joinSeatInput").value = studentSeat;
       document.getElementById("joinRoomBtn").onclick = () => {
-        const r = document.getElementById("joinRoomInput").value.trim(), s = document.getElementById("joinSeatInput").value.trim();
+        const r = document.getElementById("joinRoomInput").value.trim();
+        const s = document.getElementById("joinSeatInput").value.trim();
         if (!/^\d{6}$/.test(r)) return (document.getElementById("joinMsg").textContent = "請輸入 6 碼數字房間代碼。");
         if (!s) return (document.getElementById("joinMsg").textContent = "請輸入座號。");
-        currentRoom = r; studentSeat = s; localStorage.setItem("bingo_seat", s); sessionStorage.setItem("bingo_active_room", r);
-        const snap = loadSnapshot(r); if (snap) state = snap;
-        gate.classList.add("hidden"); subscribeRoom(r); renderStudent();
+        localStorage.setItem("bingo_seat", s);
+        sessionStorage.setItem("bingo_active_room", r);
+        window.location.href = `${window.location.origin}${window.location.pathname}?role=student&room=${encodeURIComponent(r)}`;
       };
     }
 
