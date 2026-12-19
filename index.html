@@ -465,7 +465,9 @@
         state = {
           ...s,
           winner: s.winner != null ? String(s.winner).trim() : null,
-          lockedSeats: Array.isArray(s.lockedSeats) ? s.lockedSeats.map(x => String(x).trim()) : []
+          lockedSeats: Array.isArray(s.lockedSeats) ? s.lockedSeats.map(x => String(x).trim()) : [],
+          calledLetters: Array.isArray(s.calledLetters) ? s.calledLetters : [],
+          maskedIndices: Array.isArray(s.maskedIndices) ? s.maskedIndices : []
         };
         renderStudent();
       };
@@ -527,6 +529,7 @@
       if (!currentWordObj || !words.some(w => w.word === currentWordObj.word)) { currentWordObj = words[0]; maskedIndices = applyAutoMask(currentWordObj, "onset"); }
       const joinUrl = getStudentJoinUrl(currentRoom);
       const lockedList = Array.isArray(state.lockedSeats) ? state.lockedSeats : [];
+      const calledList = Array.isArray(state.calledLetters) ? state.calledLetters : [];
 
       root.innerHTML = `
         <div class="room-card">
@@ -566,9 +569,9 @@
         </div>
 
         <div class="panel" style="margin-top:16px;">
-          <h2><span>2. 已叫出賓果字母（${state.calledLetters.length}）</span></h2>
+          <h2><span>2. 已叫出賓果字母（${calledList.length}）</span></h2>
           <div style="display:flex; flex-wrap:wrap; gap:6px;">
-            ${"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(l => `<button class="btn ${state.calledLetters.includes(l) ? "btn-secondary" : "btn-outline"}" style="width:40px; padding:6px 0;" data-call="${l}">${l}</button>`).join("")}
+            ${"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(l => `<button class="btn ${calledList.includes(l) ? "btn-secondary" : "btn-outline"}" style="width:40px; padding:6px 0;" data-call="${l}">${l}</button>`).join("")}
           </div>
         </div>
       `;
@@ -613,6 +616,7 @@
       const seat = String(msg.seat || "").trim();
       const locked = Array.isArray(state.lockedSeats) ? state.lockedSeats.map(x => String(x).trim()) : [];
       const winner = state.winner != null ? String(state.winner).trim() : null;
+      const called = Array.isArray(state.calledLetters) ? state.calledLetters : [];
 
       if (msg.type === "BUZZ") {
         if (!seat || state.phase !== "BUZZING" || locked.includes(seat)) return;
@@ -633,7 +637,8 @@
         } else { triggerWrongOrTimeout(seat, "拼字錯誤"); }
       } else if (msg.type === "CALL_LETTER") {
         if (state.phase !== "CALLING_LETTER" || seat !== winner) return;
-        const l = msg.letter; if (!state.calledLetters.includes(l)) state.calledLetters.push(l);
+        const l = msg.letter;
+        state.calledLetters = called.includes(l) ? called : called.concat(l);
         state.phase = "IDLE"; state.winner = null; state.countdown = 0; state.lastFeedback = `座號 ${seat} 叫出 ${l}`;
         broadcastState(); renderTeacher();
       }
@@ -681,13 +686,16 @@
     function renderStudent() {
       const root = document.getElementById("studentRoot"); root.classList.remove("hidden");
       if (!myBoard.length) initBoard();
-      myMarks = new Set(state.calledLetters); const winSet = getWinningIndices();
+      const calledList = Array.isArray(state.calledLetters) ? state.calledLetters : [];
+      const calledSet = new Set(calledList);
+      myMarks = calledSet; const winSet = getWinningIndices();
       const mySeat = String(studentSeat || "").trim();
       const winnerSeat = state.winner != null ? String(state.winner).trim() : null;
       const lockedSeats = Array.isArray(state.lockedSeats) ? state.lockedSeats.map(x => String(x).trim()) : [];
+      const maskedIdx = Array.isArray(state.maskedIndices) ? state.maskedIndices : [];
       const isMe = Boolean(mySeat && winnerSeat === mySeat);
       const isLocked = Boolean(mySeat && lockedSeats.includes(mySeat));
-      const maskedArr = getMaskedWordDisplay(state.word, state.maskedIndices);
+      const maskedArr = getMaskedWordDisplay(state.word, maskedIdx);
       const activeInput = document.activeElement, wasFocused = activeInput && activeInput.id === "answerInput";
       const prevStart = wasFocused ? activeInput.selectionStart : null, prevEnd = wasFocused ? activeInput.selectionEnd : null;
       const myPhaseKey = `${state.phase}:${isMe ? 1 : 0}:${state.word}`;
@@ -717,7 +725,7 @@
             </div>
             <div class="toolbar"><button class="btn btn-primary" id="buzzBtn" type="button" ${(roomExpired || state.phase !== "BUZZING" || !mySeat || isLocked) ? "disabled" : ""} style="padding:12px 28px; font-size:1.1rem;">搶答</button></div>
             ${(!roomExpired && state.phase === "ANSWERING" && isMe) ? `<form class="toolbar" id="answerForm" style="margin-top:14px;"><input class="input" id="answerInput" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="輸入挖空字母" maxlength="10" value="${answerDraft}" style="width:190px; text-align:center;" /><button class="btn btn-secondary" type="submit">送出答案</button></form>` : ""}
-            ${(!roomExpired && state.phase === "CALLING_LETTER" && isMe) ? `<div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:12px;">${"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(l => `<button class="btn ${state.calledLetters.includes(l) ? "btn-outline" : "btn-accent"}" type="button" style="width:38px; padding:6px 0;" ${state.calledLetters.includes(l) ? "disabled" : ""} data-pick="${l}">${l}</button>`).join("")}</div>` : ""}
+            ${(!roomExpired && state.phase === "CALLING_LETTER" && isMe) ? `<div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:12px;">${"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(l => `<button class="btn ${calledSet.has(l) ? "btn-outline" : "btn-accent"}" type="button" style="width:38px; padding:6px 0;" ${calledSet.has(l) ? "disabled" : ""} data-pick="${l}">${l}</button>`).join("")}</div>` : ""}
           </div>
           <div class="panel">
             <h2><span>我的 5×5 賓果盤</span><button class="btn btn-outline" id="shuffleBoardBtn" type="button" style="padding:4px 10px; font-size:0.8rem;">重洗盤面</button></h2>
