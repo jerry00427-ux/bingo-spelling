@@ -166,6 +166,7 @@
         <div class="control-row">
           <span class="small" id="wordPoolStats"></span>
           <button class="btn btn-outline" id="clearUsedBtn" type="button">清除已出紀錄</button>
+          <button class="btn btn-outline" id="exportSubmissionsBtn" type="button">匯出收件匣 JSON</button>
         </div>
         <div class="control-row">
           <select class="select" id="customGradeSelect"></select>
@@ -300,6 +301,57 @@
     let customWordsByGrade = {};
     try { const savedCustom = JSON.parse(localStorage.getItem(LOCAL_WORDS_KEY) || "{}"); if (savedCustom && typeof savedCustom === "object") customWordsByGrade = savedCustom; } catch (e) {}
     function saveCustomWords() { try { localStorage.setItem(LOCAL_WORDS_KEY, JSON.stringify(customWordsByGrade)); } catch (e) {} }
+
+    function canUseTeacherInbox() {
+      const user = fbAuth && fbAuth.currentUser;
+      return Boolean(fbDb && currentUid && user && !user.isAnonymous);
+    }
+
+    async function submitWordToInbox(entry) {
+      const msgEl = document.getElementById("customWordMsg");
+      if (!canUseTeacherInbox()) return;
+      const user = fbAuth.currentUser;
+      const payload = {
+        grade: Number(entry.grade) || 1,
+        word: String(entry.word || "").trim().slice(0, 40),
+        phonetic: String(entry.phonetic || "").trim().slice(0, 40),
+        hint: String(entry.hint || "").trim().slice(0, 80),
+        submittedBy: user.email || currentUid,
+        ts: Date.now()
+      };
+      if (!payload.word) return;
+      try {
+        await fbDb.ref("submissions").push(payload);
+        if (msgEl) msgEl.textContent = `已新增「${payload.word}」至 ${payload.grade} 年級並送出收件匣`;
+      } catch (e) {
+        if (msgEl) msgEl.textContent = `已存本機，但收件匣寫入被拒（請確認 Rules）`;
+      }
+    }
+
+    async function exportSubmissionsJson() {
+      const msgEl = document.getElementById("customWordMsg");
+      if (!canUseTeacherInbox()) {
+        if (msgEl) msgEl.textContent = "請先以 Google 教師帳號登入後再匯出收件匣。";
+        return;
+      }
+      const snap = await fbDb.ref("submissions").once("value");
+      const data = snap.val() || {};
+      const count = Object.keys(data).length;
+      const exportedAt = new Date().toISOString().slice(0, 10);
+      const out = {
+        exportedAt,
+        count,
+        submissions: data
+      };
+      const blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `bingo-submissions-${exportedAt}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      if (msgEl) msgEl.textContent = `已匯出 ${count} 筆收件匣資料（${a.download}）`;
+    }
 
     let selectedGrades = [1];
     let currentDifficulty = "basic";
@@ -853,7 +905,13 @@
 
     document.getElementById("closeWordModalBtn").onclick = () => document.getElementById("wordSettingsModal").classList.add("hidden");
     document.getElementById("clearUsedBtn").onclick = () => { state.usedWords = []; state.lastFeedback = "已清除已出紀錄"; broadcastState(); openWordSettingsModal(); renderTeacher(); };
-    document.getElementById("addCustomWordBtn").onclick = () => {
+    document.getElementById("exportSubmissionsBtn").onclick = () => {
+      exportSubmissionsJson().catch(() => {
+        const msgEl = document.getElementById("customWordMsg");
+        if (msgEl) msgEl.textContent = "匯出失敗，請檢查 Firebase 權限或網路。";
+      });
+    };
+    document.getElementById("addCustomWordBtn").onclick = async () => {
       const g = Number(document.getElementById("customGradeSelect").value) || 1;
       const w = (document.getElementById("customWordInput").value || "").trim();
       const phonetic = (document.getElementById("customPhoneticInput").value || "").trim();
@@ -864,8 +922,12 @@
       saveCustomWords();
       if (!selectedGrades.includes(g)) selectedGrades.push(g);
       document.getElementById("customWordInput").value = "";
+      document.getElementById("customPhoneticInput").value = "";
+      document.getElementById("customHintInput").value = "";
+      openWordSettingsModal();
       document.getElementById("customWordMsg").textContent = `已新增「${w}」至 ${g} 年級`;
-      openWordSettingsModal(); renderTeacher();
+      await submitWordToInbox({ grade: g, word: w, phonetic, hint });
+      renderTeacher();
     };
 
     channel.onmessage = (e) => { if (fbDb) return; const msg = e.data; if (msg.type === "STATE_UPDATE" && ROLE === "student" && msg.room === currentRoom) { state = normalizeState(msg.payload); renderStudent(); } else handleStudentEvent(msg); };
