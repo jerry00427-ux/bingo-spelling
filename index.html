@@ -20,94 +20,40 @@
       --shadow: 0 8px 24px rgba(45, 49, 66, 0.08);
     }
     * { box-sizing: border-box; font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 16px;
-    }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; }
     .app { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
     .topbar {
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 18px;
-      padding: 12px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: var(--shadow);
+      background: var(--card); border: 2px solid var(--border); border-radius: 18px;
+      padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px; box-shadow: var(--shadow);
     }
     .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 800; font-size: 1.15rem; }
     .audio-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .audio-toggle {
-      border: 2px solid var(--border);
-      background: #fff;
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
+      border: 2px solid var(--border); background: #fff; color: var(--muted);
+      border-radius: 999px; padding: 4px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
     }
     .audio-toggle.on { background: #e6f7f5; border-color: var(--secondary); color: #0f766e; }
     .audio-toggle.muted { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
-    .badge {
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #fff1e6;
-      color: var(--primary-dark);
-      font-weight: 700;
-    }
+    .badge { font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; background: #fff1e6; color: var(--primary-dark); font-weight: 700; }
     .badge.ok { background: #e6f7f5; color: var(--success); }
     .badge.warn { background: #fff4d6; color: #b45309; }
     .badge.err { background: #fee2e2; color: #991b1b; }
-    .panel {
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 20px;
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-    }
+    .panel { background: var(--card); border: 2px solid var(--border); border-radius: 20px; padding: 18px 20px; box-shadow: var(--shadow); }
     .panel h2 { margin: 0 0 12px; font-size: 1.05rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
     .grade-checks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .grade-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 2px solid var(--border);
-      background: #fff;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      user-select: none;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+      border-radius: 999px; border: 2px solid var(--border); background: #fff; font-weight: 700; font-size: 0.88rem; cursor: pointer; user-select: none;
     }
     .grade-chip.checked { background: #fff1e6; border-color: var(--primary); color: var(--primary-dark); }
     .control-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding: 10px 12px;
-      background: #fffaf2;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      margin-bottom: 12px; padding: 10px 12px; background: #fffaf2; border: 1px solid var(--border); border-radius: 12px;
     }
     .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 8px 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.08s ease, background 0.15s ease;
-      font-size: 0.92rem;
-      touch-action: manipulation;
+      border: none; border-radius: 12px; padding: 8px 14px; font-weight: 700;
+      cursor: pointer; transition: transform 0.08s ease, background 0.15s ease; font-size: 0.92rem; touch-action: manipulation;
     }
     .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -116,147 +62,53 @@
     .btn-secondary { background: var(--secondary); color: #fff; }
     .btn-accent { background: var(--accent); color: #2d3142; }
     .btn-outline { background: #fff; border: 2px solid var(--border); color: var(--text); }
-    .btn-outline.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .btn-outline.used { opacity: 0.52; border-style: dashed; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-bingo {
-      background: linear-gradient(135deg, #f59e0b, #ff7a59);
-      color: #fff;
-      font-size: 1.25rem;
-      font-weight: 900;
-      padding: 14px 32px;
-      border-radius: 16px;
-      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+      background: linear-gradient(135deg, #f59e0b, #ff7a59); color: #fff; font-size: 1.25rem;
+      font-weight: 900; padding: 14px 32px; border-radius: 16px; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
       animation: pulseBingo 1s infinite alternate;
     }
     @keyframes pulseBingo { from { transform: scale(1); } to { transform: scale(1.04); } }
-    .word-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .mask-stage {
-      background: #fffaf2;
-      border: 2px dashed var(--accent);
-      border-radius: 16px;
-      padding: 16px;
-      text-align: center;
-      margin: 12px 0;
-    }
+    .mask-stage { background: #fffaf2; border: 2px dashed var(--accent); border-radius: 16px; padding: 16px; text-align: center; margin: 12px 0; }
     .letter-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 12px 0; }
     .letter-box {
-      width: 52px;
-      height: 60px;
-      border-radius: 12px;
-      border: 2px solid var(--border);
-      background: #fff;
-      font-size: 1.6rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      user-select: none;
+      width: 52px; height: 60px; border-radius: 12px; border: 2px solid var(--border);
+      background: #fff; font-size: 1.6rem; font-weight: 800; display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none;
     }
-    .letter-box.masked {
-      background: #ffe8d6;
-      border-color: var(--primary);
-      color: var(--primary-dark);
-    }
+    .letter-box.masked { background: #ffe8d6; border-color: var(--primary); color: var(--primary-dark); }
     .letter-box.static { cursor: default; }
     .meta-row { font-size: 0.9rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 6px; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-top: 10px; }
-    .status-banner {
-      padding: 12px 16px;
-      border-radius: 14px;
-      font-weight: 800;
-      text-align: center;
-      background: #f3f4f6;
-      margin-bottom: 12px;
-    }
+    .status-banner { padding: 12px 16px; border-radius: 14px; font-weight: 800; text-align: center; background: #f3f4f6; margin-bottom: 12px; }
     .status-banner.IDLE { background: #eef2ff; color: #3730a3; }
     .status-banner.BUZZING { background: #e6f7f5; color: #0f766e; }
     .status-banner.ANSWERING { background: #fff4d6; color: #92400e; }
     .status-banner.COUNTDOWN_RETRY { background: #fee2e2; color: #991b1b; }
     .status-banner.CALLING_LETTER { background: #dcfce7; color: #166534; }
     .status-banner.FINISHED { background: #fef3c7; border: 2px solid #f59e0b; color: #92400e; }
-    .result-card {
-      background: #fffbeb;
-      border: 3px solid #f59e0b;
-      border-radius: 18px;
-      padding: 18px;
-      text-align: center;
-      margin-bottom: 14px;
-    }
+    .result-card { background: #fffbeb; border: 3px solid #f59e0b; border-radius: 18px; padding: 18px; text-align: center; margin-bottom: 14px; }
     .result-winners { font-size: 1.5rem; font-weight: 900; color: #b45309; margin: 8px 0; }
     .grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; }
     @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
-    .bingo-board {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      max-width: 340px;
-      margin: 0 auto;
-    }
-    .bingo-cell {
-      aspect-ratio: 1;
-      border-radius: 10px;
-      border: 2px solid var(--border);
-      background: #fff;
-      font-weight: 800;
-      font-size: 1.1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .bingo-board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-width: 340px; margin: 0 auto; }
+    .bingo-cell { aspect-ratio: 1; border-radius: 10px; border: 2px solid var(--border); background: #fff; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; }
     .bingo-cell.called { background: var(--secondary); color: #fff; border-color: var(--secondary); }
     .bingo-cell.line-win { background: var(--accent); color: #2d3142; border-color: #f59e0b; box-shadow: 0 0 0 2px #f59e0b; }
-    .bingo-banner {
-      margin-bottom: 10px;
-      padding: 8px 12px;
-      border-radius: 12px;
-      text-align: center;
-      font-weight: 800;
-      background: #f3f4f6;
-      color: var(--muted);
-    }
-    .bingo-banner.win {
-      background: #fef3c7;
-      border: 2px solid #f59e0b;
-      color: #92400e;
-    }
-    .input, .select {
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 2px solid var(--border);
-      font-size: 15px;
-      outline: none;
-      background: #fff;
-    }
+    .bingo-banner { margin-bottom: 10px; padding: 8px 12px; border-radius: 12px; text-align: center; font-weight: 800; background: #f3f4f6; color: var(--muted); }
+    .bingo-banner.win { background: #fef3c7; border: 2px solid #f59e0b; color: #92400e; }
+    .input, .select { padding: 8px 12px; border-radius: 10px; border: 2px solid var(--border); font-size: 15px; outline: none; background: #fff; }
     .input:focus, .select:focus { border-color: var(--primary); }
     .hidden { display: none !important; }
-    .pin-overlay { max-width: 400px; margin: 40px auto; text-align: center; }
+    .auth-overlay { max-width: 420px; margin: 36px auto; text-align: center; }
     .room-card {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      background: #fff4e6;
-      border: 2px solid #ffd8a8;
-      border-radius: 16px;
-      padding: 14px 18px;
-      margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+      background: #fff4e6; border: 2px solid #ffd8a8; border-radius: 16px; padding: 14px 18px; margin-bottom: 16px;
     }
     .room-pin { font-size: 2.2rem; font-weight: 900; letter-spacing: 0.14em; color: var(--primary-dark); line-height: 1.1; }
-    .qr-box {
-      background: #fff;
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      min-width: 164px;
-    }
+    .qr-box { background: #fff; border: 2px solid var(--border); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 164px; }
     .qr-box canvas, .qr-box img { width: 136px; height: 136px; display: block; border-radius: 6px; object-fit: contain; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(45, 49, 66, 0.45); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal-card { width: 100%; max-width: 680px; max-height: 85vh; overflow: auto; background: #fff; border-radius: 20px; padding: 20px; border: 2px solid var(--border); box-shadow: var(--shadow); }
     .small { font-size: 0.85rem; color: var(--muted); }
   </style>
 </head>
@@ -274,23 +126,22 @@
         <button class="audio-toggle on" id="sndLineBtn" type="button">連線音</button>
         <button class="audio-toggle on" id="sndBingoBtn" type="button">BINGO音</button>
         <button class="audio-toggle" id="sndMuteBtn" type="button">靜音：關</button>
-        <button class="btn btn-outline" id="speakBtn" type="button" style="padding:5px 10px; font-size:0.82rem;">重播單字</button>
+        <button class="btn btn-outline hidden" id="teacherLogoutBtn" type="button" style="padding:5px 10px; font-size:0.82rem;">登出</button>
       </div>
     </div>
 
-    <!-- 教師解鎖 -->
-    <div class="panel pin-overlay hidden" id="pinGate">
-      <h2>教師控制台解鎖</h2>
-      <p class="small">請輸入教師密碼（預設 1234）以開啟出題與控制面板。</p>
-      <div style="display:flex; gap:8px; justify-content:center; margin-top:12px;">
-        <input class="input" id="pinInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="輸入密碼" maxlength="8" style="width:160px; text-align:center;" />
-        <button class="btn btn-primary" id="pinUnlockBtn" type="button">解鎖</button>
+    <!-- 教師 Google 帳號登入（無白名單） -->
+    <div class="panel auth-overlay hidden" id="authGate">
+      <h2>教師 Google 帳號登入</h2>
+      <p class="small">使用你的 Google 帳號登入即可開房與管理詞庫。</p>
+      <div style="margin-top:16px;">
+        <button class="btn btn-primary" id="googleLoginBtn" type="button" style="width:100%; padding:12px;">使用 Google 帳號登入</button>
       </div>
-      <p class="small" id="pinMsg" style="color:var(--danger); margin-top:8px;"></p>
+      <p class="small" id="authMsg" style="color:var(--danger); margin-top:10px;"></p>
     </div>
 
     <!-- 學生加入房間 -->
-    <div class="panel pin-overlay hidden" id="studentJoinGate">
+    <div class="panel auth-overlay hidden" id="studentJoinGate">
       <h2>加入拼字賓果教室</h2>
       <p class="small">輸入老師白板上的 6 碼房間代碼，或掃描條碼自動帶入。</p>
       <div style="display:flex; flex-direction:column; gap:10px; align-items:center; margin-top:14px;">
@@ -303,9 +154,31 @@
 
     <div id="teacherRoot" class="hidden"></div>
     <div id="studentRoot" class="hidden"></div>
+
+    <!-- 教師詞庫設定彈窗（預設關閉，遊玩期間不列全字表） -->
+    <div class="modal-backdrop hidden" id="wordSettingsModal" role="dialog" aria-modal="true" aria-labelledby="wordModalTitle">
+      <div class="modal-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h2 id="wordModalTitle" style="margin:0;">詞庫設定與自訂新增</h2>
+          <button class="btn btn-outline" id="closeWordModalBtn" type="button">關閉</button>
+        </div>
+        <div class="grade-checks" id="modalGradeChecks"></div>
+        <div class="control-row">
+          <span class="small" id="wordPoolStats"></span>
+          <button class="btn btn-outline" id="clearUsedBtn" type="button">清除已出紀錄</button>
+        </div>
+        <div class="control-row">
+          <select class="select" id="customGradeSelect"></select>
+          <input class="input" id="customWordInput" placeholder="英文單字" style="width:120px;" />
+          <input class="input" id="customPhoneticInput" placeholder="音標（選填）" style="width:110px;" />
+          <input class="input" id="customHintInput" placeholder="中文提示" style="width:150px;" />
+          <button class="btn btn-accent" id="addCustomWordBtn" type="button">新增單字</button>
+        </div>
+        <div class="small" id="customWordMsg" style="color:var(--success); font-weight:700;"></div>
+      </div>
+    </div>
   </div>
 
-  <!-- Firebase Compat SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
@@ -322,7 +195,6 @@
       measurementId: "G-TB936KDSN7"
     };
     const ROOM_TTL_MS = 6 * 60 * 60 * 1000;
-    const TEACHER_PIN = "1234";
     const TIE_WINDOW_MS = 1500;
     const LOCAL_WORDS_KEY = "bingo_custom_words_v1";
 
@@ -355,29 +227,19 @@
       if (!ctx) return;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = type;
-      osc.frequency.value = freq;
+      osc.type = type; osc.frequency.value = freq;
       const now = ctx.currentTime + delay;
       gain.gain.setValueAtTime(0.0001, now);
       gain.gain.exponentialRampToValueAtTime(vol, now + 0.01);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + dur + 0.02);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + dur + 0.02);
     }
     function playSound(kind) {
       if (audioPrefs.muted || !audioPrefs[kind]) return;
-      if (kind === "buzz") {
-        playTone(660, 0.09, "triangle", 0.18, 0);
-        playTone(880, 0.14, "triangle", 0.18, 0.08);
-      } else if (kind === "line") {
-        playTone(523.25, 0.12, "sine", 0.16, 0);
-        playTone(659.25, 0.12, "sine", 0.16, 0.1);
-        playTone(783.99, 0.2, "sine", 0.18, 0.2);
-      } else if (kind === "bingo") {
-        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.18, "triangle", 0.2, i * 0.1));
-      }
+      if (kind === "buzz") { playTone(660, 0.09, "triangle", 0.18, 0); playTone(880, 0.14, "triangle", 0.18, 0.08); }
+      else if (kind === "line") { playTone(523.25, 0.12, "sine", 0.16, 0); playTone(659.25, 0.12, "sine", 0.16, 0.1); playTone(783.99, 0.2, "sine", 0.18, 0.2); }
+      else if (kind === "bingo") { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.18, "triangle", 0.2, i * 0.1)); }
     }
     function renderAudioBar() {
       const setBtn = (id, on, onText, offText) => {
@@ -390,13 +252,15 @@
       setBtn("sndLineBtn", audioPrefs.line, "連線音：開", "連線音：關");
       setBtn("sndBingoBtn", audioPrefs.bingo, "BINGO音：開", "BINGO音：關");
       const muteEl = document.getElementById("sndMuteBtn");
-      if (muteEl) {
-        muteEl.className = `audio-toggle ${audioPrefs.muted ? "muted" : ""}`;
-        muteEl.textContent = audioPrefs.muted ? "靜音：開" : "靜音：關";
-      }
+      if (muteEl) { muteEl.className = `audio-toggle ${audioPrefs.muted ? "muted" : ""}`; muteEl.textContent = audioPrefs.muted ? "靜音：開" : "靜音：關"; }
     }
 
-    let fbDb = null, currentUid = null, roomExpired = false, unsubs = [];
+    const params = new URLSearchParams(window.location.search);
+    const ROLE = params.get("role") === "student" ? "student" : "teacher";
+    const URL_ROOM = (params.get("room") || "").trim();
+
+    let fbDb = null, fbAuth = null, currentUid = null, roomExpired = false, unsubs = [];
+    let wordDbLoaded = false, teacherBooted = false;
 
     function setSyncBadge(text, cls = "warn") {
       const el = document.getElementById("syncBadge");
@@ -405,58 +269,20 @@
       el.className = `badge ${cls}`;
     }
 
-    async function initFirebase() {
-      if (typeof firebase === "undefined") {
-        setSyncBadge("SDK 未載入（本機模式）", "warn");
-        return false;
-      }
-      try {
-        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-        const cred = await firebase.auth().signInAnonymously();
-        currentUid = cred.user.uid;
-        fbDb = firebase.database();
-        setSyncBadge("雲端匿名已連線", "ok");
-        return true;
-      } catch (e) {
-        console.error(e);
-        setSyncBadge("雲端連線失敗（檢查匿名/規則）", "err");
-        return false;
-      }
+    function initFirebaseApp() {
+      if (typeof firebase === "undefined") { setSyncBadge("SDK 未載入（本機模式）", "warn"); return false; }
+      if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+      fbAuth = firebase.auth();
+      fbDb = firebase.database();
+      return true;
     }
 
     const FALLBACK_DB = {
       version: "fallback",
       grades: [
-        {
-          grade: 1,
-          stage: "一年級",
-          phonologicalFocus: ["首音辨識", "押韻辨識"],
-          categories: [{
-            name: "Basics",
-            words: [
-              { word: "Cat", initial: "C", phonetic: "/kæt/", hint: "一隻可愛的小貓", phonologicalTask: "聽辨字首音 /k/", chunkMasks: { onset: [0], vowel: [1], ending: [2] } },
-              { word: "Dog", initial: "D", phonetic: "/dɔːɡ/", hint: "會汪汪叫的小狗", phonologicalTask: "聽辨字首音 /d/", chunkMasks: { onset: [0], vowel: [1], ending: [2] } }
-            ]
-          }]
-        },
-        {
-          grade: 4,
-          stage: "四年級",
-          phonologicalFocus: ["複合子音與雙母音拼讀"],
-          categories: [{
-            name: "Phonics",
-            words: [
-              { word: "Chair", initial: "C", phonetic: "/tʃer/", hint: "坐在教室裡的椅子", phonologicalTask: "辨識字首複合子音 ch /tʃ/", chunkMasks: { onset: [0, 1], digraph: [0, 1], vowelTeam: [2, 3], ending: [3, 4] } },
-              { word: "Tree", initial: "T", phonetic: "/triː/", hint: "公園裡高高大大的樹木", phonologicalTask: "辨識 tr 與 ee", chunkMasks: { onset: [0, 1], blend: [0, 1], vowelTeam: [2, 3], ending: [2, 3] } }
-            ]
-          }]
-        }
+        { grade: 1, categories: [{ name: "Basics", words: [{ word: "Cat", phonetic: "/kæt/", hint: "一隻可愛的小貓", phonologicalTask: "聽辨字首音 /k/", chunkMasks: { onset: [0], vowel: [1], ending: [2] } }] }] }
       ]
     };
-
-    const params = new URLSearchParams(window.location.search);
-    const ROLE = params.get("role") === "student" ? "student" : "teacher";
-    const URL_ROOM = (params.get("room") || "").trim();
 
     function generateRoomPin() { return String(Math.floor(100000 + Math.random() * 900000)); }
     function getSnapshotKey(room) { return `bingo_state_v60_${room}`; }
@@ -472,40 +298,18 @@
 
     let WORD_DB = FALLBACK_DB;
     let customWordsByGrade = {};
-    try {
-      const savedCustom = JSON.parse(localStorage.getItem(LOCAL_WORDS_KEY) || "{}");
-      if (savedCustom && typeof savedCustom === "object") customWordsByGrade = savedCustom;
-    } catch (e) {}
-    function saveCustomWords() {
-      try { localStorage.setItem(LOCAL_WORDS_KEY, JSON.stringify(customWordsByGrade)); } catch (e) {}
-    }
+    try { const savedCustom = JSON.parse(localStorage.getItem(LOCAL_WORDS_KEY) || "{}"); if (savedCustom && typeof savedCustom === "object") customWordsByGrade = savedCustom; } catch (e) {}
+    function saveCustomWords() { try { localStorage.setItem(LOCAL_WORDS_KEY, JSON.stringify(customWordsByGrade)); } catch (e) {} }
 
     let selectedGrades = [1];
     let currentDifficulty = "basic";
     let currentWordObj = null;
     let maskedIndices = [];
     let state = {
-      room: currentRoom,
-      roundId: 1,
-      phase: "IDLE",
-      word: "Cat",
-      phonetic: "/kæt/",
-      hint: "一隻可愛的小貓",
-      phonologicalTask: "聽辨字首音 /k/",
-      maskedIndices: [0],
-      difficulty: "basic",
-      showPhonetic: true,
-      showHint: true,
-      targetLines: 1,
-      winner: null,
-      winners: [],
-      finishedAt: 0,
-      countdown: 0,
-      lockedSeats: [],
-      calledLetters: [],
-      usedWords: [],
-      lastFeedback: "",
-      updatedAt: Date.now()
+      room: currentRoom, roundId: 1, phase: "IDLE", word: "Cat", phonetic: "/kæt/", hint: "一隻可愛的小貓",
+      phonologicalTask: "聽辨字首音 /k/", maskedIndices: [0], difficulty: "basic", showPhonetic: true, showHint: true,
+      targetLines: 1, winner: null, winners: [], finishedAt: 0, countdown: 0, lockedSeats: [], calledLetters: [],
+      usedWords: [], lastFeedback: "", updatedAt: Date.now()
     };
 
     let answerTimer = null, retryTimer = null;
@@ -514,12 +318,7 @@
     let studentSeat = (localStorage.getItem("bingo_seat") || "").trim();
     let myBoard = [], myMarks = new Set(), myBoardRoundId = 0;
 
-    function clearTimers() {
-      clearInterval(answerTimer);
-      clearInterval(retryTimer);
-      answerTimer = null;
-      retryTimer = null;
-    }
+    function clearTimers() { clearInterval(answerTimer); clearInterval(retryTimer); answerTimer = null; retryTimer = null; }
 
     function loadScriptWithFallback(urls) {
       return new Promise((resolve) => {
@@ -527,10 +326,8 @@
         const tryNext = () => {
           if (idx >= urls.length) return resolve(false);
           const s = document.createElement("script");
-          s.src = urls[idx++];
-          s.async = true;
-          s.onload = () => resolve(true);
-          s.onerror = tryNext;
+          s.src = urls[idx++]; s.async = true;
+          s.onload = () => resolve(true); s.onerror = tryNext;
           document.head.appendChild(s);
         };
         tryNext();
@@ -541,38 +338,22 @@
       if (!canvas) return;
       if (typeof QRCode !== "undefined" && typeof QRCode.toCanvas === "function") {
         try {
-          canvas.classList.remove("hidden");
-          if (imgEl) imgEl.classList.add("hidden");
-          if (fallbackEl) fallbackEl.classList.add("hidden");
+          canvas.classList.remove("hidden"); imgEl?.classList.add("hidden"); fallbackEl?.classList.add("hidden");
           await QRCode.toCanvas(canvas, text, { width: 136, margin: 2, color: { dark: "#2d3142", light: "#ffffff" } });
           return;
         } catch (e) {}
       }
       if (imgEl) {
-        canvas.classList.add("hidden");
-        imgEl.classList.remove("hidden");
+        canvas.classList.add("hidden"); imgEl.classList.remove("hidden");
         imgEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=6&data=${encodeURIComponent(text)}`;
-        imgEl.onerror = () => {
-          imgEl.classList.add("hidden");
-          if (fallbackEl) fallbackEl.classList.remove("hidden");
-        };
+        imgEl.onerror = () => { imgEl.classList.add("hidden"); fallbackEl?.classList.remove("hidden"); };
         return;
       }
-      canvas.classList.add("hidden");
-      if (fallbackEl) fallbackEl.classList.remove("hidden");
+      canvas.classList.add("hidden"); fallbackEl?.classList.remove("hidden");
     }
 
-    function shuffle(arr) {
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-      return a;
-    }
-    function initBoard(roundId = state.roundId || 1) {
-      myBoard = shuffle("ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")).slice(0, 25);
-      myMarks = new Set();
-      myBoardRoundId = roundId;
-      prevObservedLines = 0;
-    }
+    function shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+    function initBoard(roundId = state.roundId || 1) { myBoard = shuffle("ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")).slice(0, 25); myMarks = new Set(); myBoardRoundId = roundId; prevObservedLines = 0; }
     function speak(text) {
       if (!("speechSynthesis" in window) || !text) return;
       window.speechSynthesis.cancel();
@@ -589,9 +370,7 @@
         for (let i = 0; i < word.length; i++) if (i % 2 === 0 || "aeiou".includes(lower[i])) idx.push(i);
         return idx.slice(0, Math.max(2, Math.ceil(word.length / 2)));
       }
-      if (wordObj.chunkMasks && Array.isArray(wordObj.chunkMasks[mode]) && wordObj.chunkMasks[mode].length > 0) {
-        return [...wordObj.chunkMasks[mode]].filter(i => i >= 0 && i < word.length);
-      }
+      if (wordObj.chunkMasks && Array.isArray(wordObj.chunkMasks[mode]) && wordObj.chunkMasks[mode].length > 0) return [...wordObj.chunkMasks[mode]].filter(i => i >= 0 && i < word.length);
       if (mode === "onset") return [0];
       if (mode === "ending") return [word.length - 1];
       const vowelIndices = [];
@@ -601,8 +380,7 @@
 
     function normalizeState(s) {
       return {
-        ...state,
-        ...s,
+        ...state, ...s,
         roundId: Number(s.roundId) || 1,
         targetLines: Math.min(12, Math.max(1, Number(s.targetLines) || 1)),
         winner: s.winner != null ? String(s.winner).trim() : null,
@@ -611,26 +389,18 @@
         calledLetters: Array.isArray(s.calledLetters) ? s.calledLetters : [],
         maskedIndices: Array.isArray(s.maskedIndices) ? s.maskedIndices : [],
         usedWords: Array.isArray(s.usedWords) ? s.usedWords : [],
-        showPhonetic: s.showPhonetic !== false,
-        showHint: s.showHint !== false
+        showPhonetic: s.showPhonetic !== false, showHint: s.showHint !== false
       };
     }
 
-    function checkMetaExpired(meta) {
-      if (!meta || typeof meta.expiresAt !== "number") return false;
-      return Date.now() > meta.expiresAt;
-    }
+    function checkMetaExpired(meta) { return Boolean(meta && typeof meta.expiresAt === "number" && Date.now() > meta.expiresAt); }
 
     async function writeRoomMeta(room) {
       const expiresAt = Date.now() + ROOM_TTL_MS;
       roomExpired = false;
       try { localStorage.setItem(getMetaKey(room), JSON.stringify({ expiresAt })); } catch (e) {}
       if (fbDb && currentUid) {
-        await fbDb.ref(`rooms/${room}/meta`).set({
-          hostUid: currentUid,
-          createdAt: firebase.database.ServerValue.TIMESTAMP,
-          expiresAt
-        });
+        await fbDb.ref(`rooms/${room}/meta`).set({ hostUid: currentUid, createdAt: firebase.database.ServerValue.TIMESTAMP, expiresAt });
       }
     }
 
@@ -642,32 +412,19 @@
       const metaRef = fbDb.ref(`rooms/${room}/meta`);
       const stateRef = fbDb.ref(`rooms/${room}/state`);
       const eventsRef = fbDb.ref(`rooms/${room}/events`);
-
-      const metaCb = (snap) => {
-        roomExpired = checkMetaExpired(snap.val());
-        if (roomExpired) setSyncBadge("房間已過期，請換房", "err");
-        ROLE === "teacher" ? renderTeacher() : renderStudent();
-      };
+      const metaCb = (snap) => { roomExpired = checkMetaExpired(snap.val()); if (roomExpired) setSyncBadge("房間已過期，請換房", "err"); ROLE === "teacher" ? renderTeacher() : renderStudent(); };
       const stateCb = (snap) => {
-        const s = snap.val();
-        if (!s || ROLE !== "student") return;
-        const prevPhase = prevObservedPhase;
-        state = normalizeState(s);
+        const s = snap.val(); if (!s || ROLE !== "student") return;
+        const prevPhase = prevObservedPhase; state = normalizeState(s);
         if (state.roundId !== myBoardRoundId) initBoard(state.roundId);
-        if (prevPhase !== state.phase) {
-          if (state.phase === "ANSWERING") playSound("buzz");
-          else if (state.phase === "FINISHED") playSound("bingo");
-          prevObservedPhase = state.phase;
-        }
+        if (prevPhase !== state.phase) { if (state.phase === "ANSWERING") playSound("buzz"); else if (state.phase === "FINISHED") playSound("bingo"); prevObservedPhase = state.phase; }
         renderStudent();
       };
       const evCb = (snap) => {
         if (ROLE !== "teacher" || seenEventKeys.has(snap.key)) return;
-        seenEventKeys.add(snap.key);
-        const ev = snap.val();
+        seenEventKeys.add(snap.key); const ev = snap.val();
         if (ev) handleStudentEvent({ ...ev, room });
       };
-
       metaRef.on("value", metaCb); stateRef.on("value", stateCb); eventsRef.limitToLast(40).on("child_added", evCb);
       unsubs.push(() => metaRef.off("value", metaCb), () => stateRef.off("value", stateCb), () => eventsRef.off("child_added", evCb));
     }
@@ -687,9 +444,7 @@
       const seat = String(msg.seat || "").trim();
       const ev = { ...msg, seat, ts: Date.now(), uid: currentUid || "local" };
       channel.postMessage({ ...ev, room: currentRoom });
-      if (fbDb && currentUid) {
-        fbDb.ref(`rooms/${currentRoom}/events`).push(ev).catch(() => alert("送出失敗，請確認房間效期。"));
-      }
+      if (fbDb && currentUid) fbDb.ref(`rooms/${currentRoom}/events`).push(ev).catch(() => alert("送出失敗，請確認房間效期。"));
     }
 
     function loadSnapshot(room) {
@@ -698,24 +453,20 @@
     }
 
     async function loadWordDB() {
+      if (wordDbLoaded) return;
       const dbBadge = document.getElementById("dbBadge");
       try {
         const res = await fetch("./words.json?v=" + Date.now());
         if (!res.ok) throw new Error();
         const data = await res.json();
         if (data && Array.isArray(data.grades) && data.grades.length > 0) {
-          WORD_DB = data;
-          selectedGrades = [data.grades[0].grade];
-          dbBadge.textContent = "詞庫已就緒";
-          dbBadge.className = "badge ok";
-          return;
+          WORD_DB = data; selectedGrades = [data.grades[0].grade]; wordDbLoaded = true;
+          dbBadge.textContent = "詞庫已就緒"; dbBadge.className = "badge ok"; return;
         }
         throw new Error();
       } catch (e) {
-        WORD_DB = FALLBACK_DB;
-        selectedGrades = FALLBACK_DB.grades.map(g => g.grade);
-        dbBadge.textContent = "內建詞庫模式";
-        dbBadge.className = "badge warn";
+        WORD_DB = FALLBACK_DB; selectedGrades = FALLBACK_DB.grades.map(g => g.grade); wordDbLoaded = true;
+        dbBadge.textContent = "內建詞庫模式"; dbBadge.className = "badge warn";
       }
     }
 
@@ -723,11 +474,8 @@
       const activeGrades = selectedGrades.length ? selectedGrades : WORD_DB.grades.map(g => g.grade);
       const list = [];
       WORD_DB.grades.filter(g => activeGrades.includes(g.grade)).forEach(g => {
-        (g.categories || []).forEach(c => {
-          (c.words || []).forEach(w => list.push({ ...w, grade: g.grade }));
-        });
-        const localAdded = Array.isArray(customWordsByGrade[g.grade]) ? customWordsByGrade[g.grade] : [];
-        localAdded.forEach(w => list.push({ ...w, grade: g.grade, isLocal: true }));
+        (g.categories || []).forEach(c => (c.words || []).forEach(w => list.push({ ...w, grade: g.grade })));
+        (customWordsByGrade[g.grade] || []).forEach(w => list.push({ ...w, grade: g.grade, isLocal: true }));
       });
       return list;
     }
@@ -740,26 +488,37 @@
       const used = Array.isArray(state.usedWords) ? state.usedWords : [];
       const nextUsed = used.includes(wordObj.word) ? used : used.concat(wordObj.word);
       state = {
-        ...state,
-        room: currentRoom,
-        phase: "IDLE",
-        word: wordObj.word,
-        phonetic: wordObj.phonetic || "",
-        hint: wordObj.hint || "",
-        phonologicalTask: wordObj.phonologicalTask || "",
-        maskedIndices: [...maskedIndices].sort((a,b)=>a-b),
-        difficulty: currentDifficulty,
-        showPhonetic: preset.showPhonetic,
-        showHint: preset.showHint,
-        winner: null,
-        countdown: 0,
-        lockedSeats: [],
-        usedWords: nextUsed,
-        lastFeedback: `已選題：${wordObj.word}（等待開放搶答）`
+        ...state, room: currentRoom, phase: "IDLE", word: wordObj.word, phonetic: wordObj.phonetic || "",
+        hint: wordObj.hint || "", phonologicalTask: wordObj.phonologicalTask || "",
+        maskedIndices: [...maskedIndices].sort((a, b) => a - b), difficulty: currentDifficulty,
+        showPhonetic: preset.showPhonetic, showHint: preset.showHint, winner: null, countdown: 0,
+        lockedSeats: [], usedWords: nextUsed, lastFeedback: `已抽題（等待開放搶答）`
       };
-      broadcastState();
-      renderTeacher();
+      broadcastState(); renderTeacher();
       if (autoSpeak) speak(wordObj.word);
+    }
+
+    function openWordSettingsModal() {
+      const modal = document.getElementById("wordSettingsModal");
+      const words = getMixedWords();
+      const usedSet = new Set(Array.isArray(state.usedWords) ? state.usedWords : []);
+      const unusedCount = words.filter(w => !usedSet.has(w.word)).length;
+
+      document.getElementById("modalGradeChecks").innerHTML = WORD_DB.grades.map(g => {
+        const checked = selectedGrades.includes(g.grade);
+        return `<label class="grade-chip ${checked ? "checked" : ""}"><input type="checkbox" data-mgcheck="${g.grade}" ${checked ? "checked" : ""} />${g.grade} 年級</label>`;
+      }).join("");
+      document.getElementById("customGradeSelect").innerHTML = WORD_DB.grades.map(g => `<option value="${g.grade}">${g.grade} 年級</option>`).join("");
+      document.getElementById("wordPoolStats").textContent = `目前勾選題庫：剩餘 ${unusedCount} / ${words.length} 題（已出題數在背景控管）`;
+      document.getElementById("customWordMsg").textContent = "";
+
+      document.querySelectorAll("[data-mgcheck]").forEach(chk => chk.onchange = () => {
+        const g = Number(chk.dataset.mgcheck);
+        if (chk.checked) { if (!selectedGrades.includes(g)) selectedGrades.push(g); }
+        else if (selectedGrades.length > 1) selectedGrades = selectedGrades.filter(x => x !== g);
+        openWordSettingsModal(); renderTeacher();
+      });
+      modal.classList.remove("hidden");
     }
 
     function formatWinnersSummary() {
@@ -791,6 +550,7 @@
             <div class="toolbar" style="justify-content:flex-start; margin-top:10px;">
               <button class="btn btn-primary" id="copyUrlBtn" type="button">複製學生端網址</button>
               <button class="btn btn-outline" id="openStudentTabBtn" type="button">開啟學生端視窗</button>
+              <button class="btn btn-outline" id="openWordSettingsBtn" type="button">詞庫設定（${selectedGrades.join(",")}年級）</button>
               <button class="btn btn-outline" id="newRoomBtn" type="button">換新房間碼</button>
             </div>
             <div class="small" id="copyMsg" style="margin-top:6px; color:var(--success); font-weight:700;"></div>
@@ -812,7 +572,7 @@
             <div class="result-winners">並列第一獲勝座號：${winners.map(w => `${w.seat} 號`).join("、") || "尚無"}</div>
             <div class="small">已叫出字母（${calledList.length}）：${calledList.join(", ") || "無"}｜已鎖定座號：${lockedList.join(", ") || "無"}</div>
             <div class="toolbar" style="margin-top:12px;">
-              <button class="btn btn-primary" id="nextRoundBtn" type="button">再來一局（重洗盤面／保留已出單字）</button>
+              <button class="btn btn-primary" id="nextRoundBtn" type="button">再來一局（重洗盤面）</button>
               <button class="btn btn-outline" id="copySummaryBtn" type="button">複製本局紀錄</button>
             </div>
           </div>
@@ -820,15 +580,9 @@
 
         <div class="panel">
           <h2>
-            <span>1. 跨年級混合詞庫與難度設定</span>
-            <span class="small">可用單字：${unusedWords.length} / ${words.length}</span>
+            <span>1. 題目與回合控制</span>
+            <span class="small">剩餘題數：${unusedWords.length}</span>
           </h2>
-          <div class="grade-checks">
-            ${WORD_DB.grades.map(g => {
-              const checked = selectedGrades.includes(g.grade);
-              return `<label class="grade-chip ${checked ? "checked" : ""}"><input type="checkbox" data-gcheck="${g.grade}" ${checked ? "checked" : ""} />${g.grade} 年級</label>`;
-            }).join("")}
-          </div>
           <div class="control-row">
             <label class="small"><strong>難度：</strong>
               <select class="select" id="difficultySelect">
@@ -840,23 +594,6 @@
                 ${Array.from({ length: 12 }, (_, i) => i + 1).map(n => `<option value="${n}" ${state.targetLines === n ? "selected" : ""}>${n} 條連線</option>`).join("")}
               </select>
             </label>
-            <button class="btn btn-secondary" id="nextRandomWordBtn" type="button" ${(roomExpired || state.phase === "FINISHED" || unusedWords.length === 0) ? "disabled" : ""}>下一題（抽題＋自動朗讀）</button>
-            <button class="btn btn-outline" id="clearUsedBtn" type="button">清除已出單字紀錄（${usedSet.size}）</button>
-          </div>
-
-          <div class="word-grid">
-            ${words.map(w => `<button class="btn btn-outline ${w.word === currentWordObj?.word ? "active" : ""} ${usedSet.has(w.word) ? "used" : ""}" data-word="${w.word}">${w.word}${w.isLocal ? "*" : ""}${usedSet.has(w.word) ? " ✓" : ""}</button>`).join("")}
-          </div>
-
-          <div class="control-row">
-            <span class="small"><strong>本機暫存加字（不上傳 Firebase）：</strong></span>
-            <select class="select" id="customGradeSelect">
-              ${WORD_DB.grades.map(g => `<option value="${g.grade}">${g.grade} 年級</option>`).join("")}
-            </select>
-            <input class="input" id="customWordInput" placeholder="英文單字" style="width:120px;" />
-            <input class="input" id="customPhoneticInput" placeholder="音標（選填）" style="width:110px;" />
-            <input class="input" id="customHintInput" placeholder="中文提示" style="width:150px;" />
-            <button class="btn btn-accent" id="addCustomWordBtn" type="button">加入本機</button>
           </div>
 
           ${currentWordObj ? `
@@ -878,9 +615,11 @@
 
           <div class="status-banner ${state.phase}">目前狀態：${roomExpired ? "房間已過期，請換新房間碼" : state.phase}${state.winner ? `｜搶答座號：${state.winner}` : ""}${state.countdown > 0 ? `（${state.countdown}s）` : ""}${lockedList.length ? `｜已鎖定：${lockedList.join(", ")}` : ""}${state.lastFeedback ? `｜${state.lastFeedback}` : ""}</div>
           <div class="toolbar">
-            <button class="btn btn-primary" id="openBuzzBtn" ${(roomExpired || state.phase === "FINISHED" || !currentWordObj) ? "disabled" : ""}>開放搶答</button>
+            <button class="btn btn-secondary" id="nextRandomWordBtn" type="button" ${(roomExpired || state.phase === "FINISHED" || unusedWords.length === 0) ? "disabled" : ""}>下一題</button>
+            <button class="btn btn-outline" id="replayWordBtn" type="button" ${!currentWordObj ? "disabled" : ""}>重播單字</button>
+            <button class="btn btn-primary" id="openBuzzBtn" type="button" ${(roomExpired || state.phase === "FINISHED" || !currentWordObj) ? "disabled" : ""}>開放搶答</button>
             <button class="btn btn-outline" id="unlockSeatsBtn" type="button" ${(roomExpired || state.phase === "FINISHED") ? "disabled" : ""}>解除本題鎖定</button>
-            <button class="btn btn-danger" id="resetBtn" ${(roomExpired || state.phase === "FINISHED") ? "disabled" : ""}>重置本題</button>
+            <button class="btn btn-danger" id="resetBtn" type="button" ${(roomExpired || state.phase === "FINISHED") ? "disabled" : ""}>重置本題</button>
           </div>
         </div>
 
@@ -895,96 +634,40 @@
       renderQrCode(document.getElementById("qrCanvas"), document.getElementById("qrImg"), joinUrl, document.getElementById("qrFallback"));
       document.getElementById("copyUrlBtn").onclick = async () => { try { await navigator.clipboard.writeText(joinUrl); document.getElementById("copyMsg").textContent = "已複製學生端網址！"; } catch (e) { prompt("複製網址：", joinUrl); } };
       document.getElementById("openStudentTabBtn").onclick = () => window.open(joinUrl, "_blank");
+      document.getElementById("openWordSettingsBtn").onclick = openWordSettingsModal;
       document.getElementById("newRoomBtn").onclick = async () => {
         clearTimers();
         currentRoom = generateRoomPin(); sessionStorage.setItem("bingo_active_room", currentRoom);
         state = { ...state, room: currentRoom, roundId: 1, calledLetters: [], lockedSeats: [], winners: [], finishedAt: 0, winner: null, countdown: 0, phase: "IDLE", usedWords: [], lastFeedback: "已建立新房間" };
         await writeRoomMeta(currentRoom); subscribeRoom(currentRoom); broadcastState(); renderTeacher();
       };
-      root.querySelectorAll("[data-gcheck]").forEach(chk => chk.onchange = () => {
-        const g = Number(chk.dataset.gcheck);
-        if (chk.checked) { if (!selectedGrades.includes(g)) selectedGrades.push(g); }
-        else if (selectedGrades.length > 1) { selectedGrades = selectedGrades.filter(x => x !== g); }
-        renderTeacher();
-      });
       document.getElementById("difficultySelect").onchange = (e) => {
         currentDifficulty = e.target.value;
         if (currentWordObj) maskedIndices = applyAutoMask(currentWordObj, DIFFICULTY_PRESETS[currentDifficulty].maskMode);
         renderTeacher();
       };
-      document.getElementById("targetLinesSelect").onchange = (e) => {
-        state.targetLines = Number(e.target.value) || 1;
-        broadcastState();
-        renderTeacher();
-      };
+      document.getElementById("targetLinesSelect").onchange = (e) => { state.targetLines = Number(e.target.value) || 1; broadcastState(); renderTeacher(); };
       document.getElementById("nextRandomWordBtn").onclick = () => {
         if (!unusedWords.length) return;
-        const picked = unusedWords[Math.floor(Math.random() * unusedWords.length)];
-        syncWordToBoard(picked, true);
+        syncWordToBoard(unusedWords[Math.floor(Math.random() * unusedWords.length)], true);
       };
-      document.getElementById("clearUsedBtn").onclick = () => {
-        state.usedWords = [];
-        state.lastFeedback = "已清除已出單字紀錄";
-        broadcastState();
-        renderTeacher();
-      };
-      document.getElementById("addCustomWordBtn").onclick = () => {
-        const g = Number(document.getElementById("customGradeSelect").value) || 1;
-        const w = (document.getElementById("customWordInput").value || "").trim();
-        const phonetic = (document.getElementById("customPhoneticInput").value || "").trim();
-        const hint = (document.getElementById("customHintInput").value || "").trim() || "老師本機新增單字";
-        if (!w) return alert("請輸入英文單字。");
-        if (!Array.isArray(customWordsByGrade[g])) customWordsByGrade[g] = [];
-        customWordsByGrade[g].push({
-          word: w,
-          phonetic,
-          hint,
-          phonologicalTask: "聽辨拼讀",
-          chunkMasks: { onset: [0], vowel: [Math.min(1, w.length - 1)], ending: [w.length - 1] }
-        });
-        saveCustomWords();
-        if (!selectedGrades.includes(g)) selectedGrades.push(g);
-        renderTeacher();
-      };
+      document.getElementById("replayWordBtn").onclick = () => { if (currentWordObj) speak(currentWordObj.word); };
       const nextRoundBtn = document.getElementById("nextRoundBtn");
       if (nextRoundBtn) nextRoundBtn.onclick = () => {
         clearTimers();
-        state = {
-          ...state,
-          roundId: (Number(state.roundId) || 1) + 1,
-          phase: "IDLE",
-          winner: null,
-          winners: [],
-          finishedAt: 0,
-          countdown: 0,
-          lockedSeats: [],
-          calledLetters: [],
-          lastFeedback: "已開新局，學生盤面已重洗（已出單字保留）"
-        };
-        broadcastState();
-        renderTeacher();
+        state = { ...state, roundId: (Number(state.roundId) || 1) + 1, phase: "IDLE", winner: null, winners: [], finishedAt: 0, countdown: 0, lockedSeats: [], calledLetters: [], lastFeedback: "已開新局，學生盤面已重洗" };
+        broadcastState(); renderTeacher();
       };
       const copySummaryBtn = document.getElementById("copySummaryBtn");
-      if (copySummaryBtn) copySummaryBtn.onclick = async () => {
-        const text = formatWinnersSummary();
-        try { await navigator.clipboard.writeText(text); alert("已複製本局紀錄！"); } catch (e) { prompt("複製本局紀錄：", text); }
-      };
-      root.querySelectorAll("[data-word]").forEach(btn => btn.onclick = () => {
-        const found = words.find(w => w.word === btn.dataset.word);
-        if (found) syncWordToBoard(found, true);
-      });
+      if (copySummaryBtn) copySummaryBtn.onclick = async () => { const text = formatWinnersSummary(); try { await navigator.clipboard.writeText(text); alert("已複製本局紀錄！"); } catch (e) { prompt("複製本局紀錄：", text); } };
       root.querySelectorAll("[data-idx]").forEach(box => box.onclick = () => {
         const i = Number(box.dataset.idx);
         maskedIndices = maskedIndices.includes(i) ? maskedIndices.filter(x => x !== i) : maskedIndices.concat(i);
-        state.maskedIndices = [...maskedIndices].sort((a,b)=>a-b);
-        broadcastState();
-        renderTeacher();
+        state.maskedIndices = [...maskedIndices].sort((a, b) => a - b); broadcastState(); renderTeacher();
       });
       root.querySelectorAll("[data-mask]").forEach(btn => btn.onclick = () => {
         maskedIndices = applyAutoMask(currentWordObj, btn.dataset.mask);
-        state.maskedIndices = [...maskedIndices].sort((a,b)=>a-b);
-        broadcastState();
-        renderTeacher();
+        state.maskedIndices = [...maskedIndices].sort((a, b) => a - b); broadcastState(); renderTeacher();
       });
       root.querySelectorAll("[data-call]").forEach(btn => btn.onclick = () => {
         if (state.phase === "FINISHED") return;
@@ -997,21 +680,10 @@
         if (!maskedIndices.length) return alert("請至少挖空一個字母。");
         clearTimers();
         state = {
-          ...state,
-          room: currentRoom,
-          phase: "BUZZING",
-          word: currentWordObj.word,
-          phonetic: currentWordObj.phonetic || "",
-          hint: currentWordObj.hint || "",
-          phonologicalTask: currentWordObj.phonologicalTask || "",
-          maskedIndices: [...maskedIndices].sort((a,b)=>a-b),
-          difficulty: currentDifficulty,
-          showPhonetic: preset.showPhonetic,
-          showHint: preset.showHint,
-          winner: null,
-          countdown: 0,
-          lockedSeats: [],
-          lastFeedback: "開放搶答中"
+          ...state, room: currentRoom, phase: "BUZZING", word: currentWordObj.word, phonetic: currentWordObj.phonetic || "",
+          hint: currentWordObj.hint || "", phonologicalTask: currentWordObj.phonologicalTask || "",
+          maskedIndices: [...maskedIndices].sort((a, b) => a - b), difficulty: currentDifficulty,
+          showPhonetic: preset.showPhonetic, showHint: preset.showHint, winner: null, countdown: 0, lockedSeats: [], lastFeedback: "開放搶答中"
         };
         broadcastState(); renderTeacher();
       };
@@ -1034,62 +706,37 @@
       const locked = Array.isArray(state.lockedSeats) ? state.lockedSeats.map(x => String(x).trim()) : [];
       const winner = state.winner != null ? String(state.winner).trim() : null;
       const called = Array.isArray(state.calledLetters) ? state.calledLetters : [];
-
       if (msg.type === "BINGO_CLAIM") {
-        const linesCount = Number(msg.linesCount) || 0;
-        const markedCount = Number(msg.markedCount) || 0;
+        const linesCount = Number(msg.linesCount) || 0, markedCount = Number(msg.markedCount) || 0;
         if (!seat || linesCount < state.targetLines || markedCount < state.targetLines * 5 - 4 || markedCount > 25) return;
-        const now = Date.now();
-        const winners = Array.isArray(state.winners) ? [...state.winners] : [];
+        const now = Date.now(), winners = Array.isArray(state.winners) ? [...state.winners] : [];
         if (state.phase !== "FINISHED") {
-          clearTimers();
-          winners.push({ seat, linesCount, markedCount, at: now });
-          state.phase = "FINISHED";
-          state.finishedAt = now;
-          state.winners = winners;
-          state.winner = null;
-          state.countdown = 0;
-          state.lastFeedback = `座號 ${seat} 達成 BINGO！全班結算`;
-          playSound("bingo");
-          broadcastState(); renderTeacher();
+          clearTimers(); winners.push({ seat, linesCount, markedCount, at: now });
+          state.phase = "FINISHED"; state.finishedAt = now; state.winners = winners; state.winner = null; state.countdown = 0;
+          state.lastFeedback = `座號 ${seat} 達成 BINGO！全班結算`; playSound("bingo"); broadcastState(); renderTeacher();
         } else if (now - (state.finishedAt || 0) <= TIE_WINDOW_MS && !winners.some(w => w.seat === seat)) {
-          winners.push({ seat, linesCount, markedCount, at: now });
-          state.winners = winners;
-          state.lastFeedback = `並列第一：${winners.map(w => w.seat).join("、")}`;
-          broadcastState(); renderTeacher();
+          winners.push({ seat, linesCount, markedCount, at: now }); state.winners = winners;
+          state.lastFeedback = `並列第一：${winners.map(w => w.seat).join("、")}`; broadcastState(); renderTeacher();
         }
         return;
       }
-
       if (state.phase === "FINISHED") return;
-
       if (msg.type === "BUZZ") {
         if (!seat || state.phase !== "BUZZING" || locked.includes(seat)) return;
-        state.lockedSeats = locked;
-        state.phase = "ANSWERING";
-        state.winner = seat;
-        state.countdown = DIFFICULTY_PRESETS[state.difficulty]?.seconds || 10;
-        state.lastFeedback = `座號 ${seat} 搶答成功`;
-        playSound("buzz");
-        broadcastState(); renderTeacher(); clearTimers();
-        answerTimer = setInterval(() => {
-          state.countdown--;
-          if (state.countdown <= 0) { clearTimers(); triggerWrongOrTimeout(seat, "作答超時"); }
-          else { broadcastState(); renderTeacher(); }
-        }, 1000);
+        state.lockedSeats = locked; state.phase = "ANSWERING"; state.winner = seat;
+        state.countdown = DIFFICULTY_PRESETS[state.difficulty]?.seconds || 10; state.lastFeedback = `座號 ${seat} 搶答成功`;
+        playSound("buzz"); broadcastState(); renderTeacher(); clearTimers();
+        answerTimer = setInterval(() => { state.countdown--; if (state.countdown <= 0) { clearTimers(); triggerWrongOrTimeout(seat, "作答超時"); } else { broadcastState(); renderTeacher(); } }, 1000);
       } else if (msg.type === "SUBMIT_ANSWER") {
         if (state.phase !== "ANSWERING" || seat !== winner) return;
         clearTimers();
         if ((msg.answer || "").trim().toLowerCase() === getExpectedAnswer(state.word, state.maskedIndices)) {
-          state.phase = "CALLING_LETTER"; state.countdown = 0; state.lastFeedback = `座號 ${seat} 答對了`;
-          broadcastState(); renderTeacher();
-        } else { triggerWrongOrTimeout(seat, "拼字錯誤"); }
+          state.phase = "CALLING_LETTER"; state.countdown = 0; state.lastFeedback = `座號 ${seat} 答對了`; broadcastState(); renderTeacher();
+        } else triggerWrongOrTimeout(seat, "拼字錯誤");
       } else if (msg.type === "CALL_LETTER") {
         if (state.phase !== "CALLING_LETTER" || seat !== winner) return;
-        const l = msg.letter;
-        state.calledLetters = called.includes(l) ? called : called.concat(l);
-        state.phase = "IDLE"; state.winner = null; state.countdown = 0; state.lastFeedback = `座號 ${seat} 叫出 ${l}`;
-        broadcastState(); renderTeacher();
+        const l = msg.letter; state.calledLetters = called.includes(l) ? called : called.concat(l);
+        state.phase = "IDLE"; state.winner = null; state.countdown = 0; state.lastFeedback = `座號 ${seat} 叫出 ${l}`; broadcastState(); renderTeacher();
       }
     }
 
@@ -1097,31 +744,20 @@
       const cleanSeat = String(seat || "").trim();
       const locked = Array.isArray(state.lockedSeats) ? [...state.lockedSeats] : [];
       if (cleanSeat && !locked.includes(cleanSeat)) locked.push(cleanSeat);
-      state.lockedSeats = locked;
-      state.phase = "COUNTDOWN_RETRY"; state.countdown = 3; state.lastFeedback = `座號 ${cleanSeat} ${reason}`;
+      state.lockedSeats = locked; state.phase = "COUNTDOWN_RETRY"; state.countdown = 3; state.lastFeedback = `座號 ${cleanSeat} ${reason}`;
       broadcastState(); renderTeacher(); clearTimers();
       retryTimer = setInterval(() => {
         state.countdown--;
-        if (state.countdown <= 0) {
-          clearTimers();
-          state.phase = "BUZZING"; state.winner = null; state.countdown = 0; state.lastFeedback = "重新開放搶答";
-        }
+        if (state.countdown <= 0) { clearTimers(); state.phase = "BUZZING"; state.winner = null; state.countdown = 0; state.lastFeedback = "重新開放搶答"; }
         broadcastState(); renderTeacher();
       }, 1000);
     }
 
     function getWinningResult() {
-      const wins = new Set();
-      let linesCount = 0;
+      const wins = new Set(); let linesCount = 0;
       const lines = [[0,1,2,3,4],[5,6,7,8,9],[10,11,12,13,14],[15,16,17,18,19],[20,21,22,23,24],[0,5,10,15,20],[1,6,11,16,21],[2,7,12,17,22],[3,8,13,18,23],[4,9,14,19,24],[0,6,12,18,24],[4,8,12,16,20]];
-      for (const line of lines) {
-        if (line.every(i => myMarks.has(myBoard[i]))) {
-          linesCount++;
-          line.forEach(i => wins.add(i));
-        }
-      }
-      const markedCount = myBoard.filter(l => myMarks.has(l)).length;
-      return { wins, linesCount, markedCount };
+      for (const line of lines) if (line.every(i => myMarks.has(myBoard[i]))) { linesCount++; line.forEach(i => wins.add(i)); }
+      return { wins, linesCount, markedCount: myBoard.filter(l => myMarks.has(l)).length };
     }
 
     function showStudentJoinGate() {
@@ -1129,12 +765,10 @@
       document.getElementById("joinRoomInput").value = currentRoom || localStorage.getItem("bingo_latest_room") || "";
       document.getElementById("joinSeatInput").value = studentSeat;
       document.getElementById("joinRoomBtn").onclick = () => {
-        const r = document.getElementById("joinRoomInput").value.trim();
-        const s = document.getElementById("joinSeatInput").value.trim();
+        const r = document.getElementById("joinRoomInput").value.trim(), s = document.getElementById("joinSeatInput").value.trim();
         if (!/^\d{6}$/.test(r)) return (document.getElementById("joinMsg").textContent = "請輸入 6 碼數字房間代碼。");
         if (!s) return (document.getElementById("joinMsg").textContent = "請輸入座號。");
-        localStorage.setItem("bingo_seat", s);
-        sessionStorage.setItem("bingo_active_room", r);
+        localStorage.setItem("bingo_seat", s); sessionStorage.setItem("bingo_active_room", r);
         window.location.href = `${window.location.origin}${window.location.pathname}?role=student&room=${encodeURIComponent(r)}`;
       };
     }
@@ -1142,19 +776,15 @@
     function renderStudent() {
       const root = document.getElementById("studentRoot"); root.classList.remove("hidden");
       if (!myBoard.length || myBoardRoundId !== state.roundId) initBoard(state.roundId);
-      const calledList = Array.isArray(state.calledLetters) ? state.calledLetters : [];
-      const calledSet = new Set(calledList);
+      const calledSet = new Set(Array.isArray(state.calledLetters) ? state.calledLetters : []);
       myMarks = calledSet;
       const { wins: winSet, linesCount, markedCount } = getWinningResult();
       if (linesCount > prevObservedLines && state.phase !== "FINISHED") playSound("line");
       prevObservedLines = linesCount;
-
-      const mySeat = String(studentSeat || "").trim();
-      const winnerSeat = state.winner != null ? String(state.winner).trim() : null;
+      const mySeat = String(studentSeat || "").trim(), winnerSeat = state.winner != null ? String(state.winner).trim() : null;
       const lockedSeats = Array.isArray(state.lockedSeats) ? state.lockedSeats.map(x => String(x).trim()) : [];
       const maskedIdx = Array.isArray(state.maskedIndices) ? state.maskedIndices : [];
-      const isMe = Boolean(mySeat && winnerSeat === mySeat);
-      const isLocked = Boolean(mySeat && lockedSeats.includes(mySeat));
+      const isMe = Boolean(mySeat && winnerSeat === mySeat), isLocked = Boolean(mySeat && lockedSeats.includes(mySeat));
       const canClaimBingo = Boolean(mySeat && state.phase !== "FINISHED" && linesCount >= state.targetLines);
       const winnersList = Array.isArray(state.winners) ? state.winners.map(w => `${w.seat} 號`).join("、") : "";
       const maskedArr = getMaskedWordDisplay(state.word, maskedIdx);
@@ -1163,19 +793,11 @@
       const myPhaseKey = `${state.phase}:${isMe ? 1 : 0}:${state.word}`;
       const enteredMe = state.phase === "ANSWERING" && isMe && prevPhaseForMe !== myPhaseKey;
       if (myPhaseKey !== prevPhaseForMe) { answerDraft = ""; prevPhaseForMe = myPhaseKey; }
-
-      const boardUniqueLetters = [...new Set(myBoard)];
-      const availableBoardLetters = boardUniqueLetters.filter(l => !calledSet.has(l));
+      const boardUniqueLetters = [...new Set(myBoard)], availableBoardLetters = boardUniqueLetters.filter(l => !calledSet.has(l));
       const pickCandidates = availableBoardLetters.length > 0 ? boardUniqueLetters : "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
       root.innerHTML = `
-        ${state.phase === "FINISHED" ? `
-          <div class="result-card">
-            <div class="badge warn" style="display:inline-block;">第 ${state.roundId} 局已結束（目標 ${state.targetLines} 條連線）</div>
-            <div class="result-winners">獲勝座號：${winnersList || "無"}</div>
-            <div class="small">等待老師按「再來一局」後自動重洗新盤面。</div>
-          </div>
-        ` : ""}
+        ${state.phase === "FINISHED" ? `<div class="result-card"><div class="badge warn" style="display:inline-block;">第 ${state.roundId} 局已結束（目標 ${state.targetLines} 條連線）</div><div class="result-winners">獲勝座號：${winnersList || "無"}</div><div class="small">等待老師按「再來一局」後自動重洗新盤面。</div></div>` : ""}
         <div class="grid-2">
           <div class="panel">
             <h2><span>作答區（房間 ${currentRoom}｜第 ${state.roundId} 局）</span><span class="small">座號：${mySeat || "未輸入"}</span></h2>
@@ -1195,22 +817,14 @@
             </div>
             <div class="mask-stage">
               <div class="letter-row">${maskedArr.map(ch => `<div class="letter-box static ${ch === "_" ? "masked" : ""}">${ch}</div>`).join("")}</div>
-              <div class="meta-row">
-                ${state.showPhonetic && state.phonetic ? `<span>${state.phonetic}</span>` : ""}
-                ${state.showHint && state.hint ? `<span>${state.hint}</span>` : ""}
-              </div>
+              <div class="meta-row">${state.showPhonetic && state.phonetic ? `<span>${state.phonetic}</span>` : ""}${state.showHint && state.hint ? `<span>${state.hint}</span>` : ""}</div>
             </div>
             <div class="toolbar">
               <button class="btn btn-primary" id="buzzBtn" type="button" ${(roomExpired || state.phase !== "BUZZING" || !mySeat || isLocked) ? "disabled" : ""} style="padding:12px 28px; font-size:1.1rem;">搶答</button>
               ${canClaimBingo ? `<button class="btn btn-bingo" id="claimBingoBtn" type="button">BINGO!</button>` : ""}
             </div>
             ${(!roomExpired && state.phase === "ANSWERING" && isMe) ? `<form class="toolbar" id="answerForm" style="margin-top:14px;"><input class="input" id="answerInput" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="輸入挖空字母" maxlength="10" value="${answerDraft}" style="width:190px; text-align:center;" /><button class="btn btn-secondary" type="submit">送出答案</button></form>` : ""}
-            ${(!roomExpired && state.phase === "CALLING_LETTER" && isMe) ? `
-              <div class="small" style="text-align:center; margin-top:12px;">${availableBoardLetters.length > 0 ? "請從你的 5×5 盤面字母中挑 1 個鎖定：" : "盤面字母已全數鎖定，改由 A–Z 挑選："}</div>
-              <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:8px;">
-                ${pickCandidates.map(l => `<button class="btn ${calledSet.has(l) ? "btn-outline" : "btn-accent"}" type="button" style="width:38px; padding:6px 0;" ${calledSet.has(l) ? "disabled" : ""} data-pick="${l}">${l}</button>`).join("")}
-              </div>
-            ` : ""}
+            ${(!roomExpired && state.phase === "CALLING_LETTER" && isMe) ? `<div class="small" style="text-align:center; margin-top:12px;">${availableBoardLetters.length > 0 ? "請從你的 5×5 盤面字母中挑 1 個鎖定：" : "盤面字母已全數鎖定，改由 A–Z 挑選："}</div><div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:8px;">${pickCandidates.map(l => `<button class="btn ${calledSet.has(l) ? "btn-outline" : "btn-accent"}" type="button" style="width:38px; padding:6px 0;" ${calledSet.has(l) ? "disabled" : ""} data-pick="${l}">${l}</button>`).join("")}</div>` : ""}
           </div>
           <div class="panel">
             <h2><span>我的 5×5 賓果盤</span><span class="small">目標 ${state.targetLines} 條</span></h2>
@@ -1219,12 +833,8 @@
           </div>
         </div>
       `;
-
       const ansInput = document.getElementById("answerInput");
-      if (ansInput) {
-        ansInput.oninput = () => { answerDraft = ansInput.value; };
-        if (wasFocused || enteredMe) { ansInput.focus({ preventScroll: true }); if (wasFocused && prevStart !== null && prevEnd !== null) { try { ansInput.setSelectionRange(prevStart, prevEnd); } catch (e) {} } }
-      }
+      if (ansInput) { ansInput.oninput = () => { answerDraft = ansInput.value; }; if (wasFocused || enteredMe) { ansInput.focus({ preventScroll: true }); if (wasFocused && prevStart !== null && prevEnd !== null) { try { ansInput.setSelectionRange(prevStart, prevEnd); } catch (e) {} } } }
       const ansForm = document.getElementById("answerForm");
       if (ansForm) ansForm.onsubmit = (e) => { e.preventDefault(); const val = (document.getElementById("answerInput")?.value || "").trim(); answerDraft = ""; sendStudentEvent({ type: "SUBMIT_ANSWER", seat: mySeat, answer: val }); };
       const claimBtn = document.getElementById("claimBingoBtn");
@@ -1241,33 +851,95 @@
     document.getElementById("sndMuteBtn").onclick = () => { audioPrefs.muted = !audioPrefs.muted; saveAudioPrefs(); };
     renderAudioBar();
 
+    document.getElementById("closeWordModalBtn").onclick = () => document.getElementById("wordSettingsModal").classList.add("hidden");
+    document.getElementById("clearUsedBtn").onclick = () => { state.usedWords = []; state.lastFeedback = "已清除已出紀錄"; broadcastState(); openWordSettingsModal(); renderTeacher(); };
+    document.getElementById("addCustomWordBtn").onclick = () => {
+      const g = Number(document.getElementById("customGradeSelect").value) || 1;
+      const w = (document.getElementById("customWordInput").value || "").trim();
+      const phonetic = (document.getElementById("customPhoneticInput").value || "").trim();
+      const hint = (document.getElementById("customHintInput").value || "").trim() || "老師自訂單字";
+      if (!w) return alert("請輸入英文單字。");
+      if (!Array.isArray(customWordsByGrade[g])) customWordsByGrade[g] = [];
+      customWordsByGrade[g].push({ word: w, phonetic, hint, phonologicalTask: "聽辨拼讀", chunkMasks: { onset: [0], vowel: [Math.min(1, w.length - 1)], ending: [w.length - 1] } });
+      saveCustomWords();
+      if (!selectedGrades.includes(g)) selectedGrades.push(g);
+      document.getElementById("customWordInput").value = "";
+      document.getElementById("customWordMsg").textContent = `已新增「${w}」至 ${g} 年級`;
+      openWordSettingsModal(); renderTeacher();
+    };
+
     channel.onmessage = (e) => { if (fbDb) return; const msg = e.data; if (msg.type === "STATE_UPDATE" && ROLE === "student" && msg.room === currentRoom) { state = normalizeState(msg.payload); renderStudent(); } else handleStudentEvent(msg); };
-    document.getElementById("speakBtn").onclick = () => speak(ROLE === "teacher" && currentWordObj ? currentWordObj.word : state.word);
+
+    async function startTeacherSession(user) {
+      currentUid = user.uid;
+      document.getElementById("authGate").classList.add("hidden");
+      document.getElementById("teacherLogoutBtn").classList.remove("hidden");
+      setSyncBadge(`教師已登入（${user.email || "Google帳號"}）`, "ok");
+      await loadWordDB();
+      if (!teacherBooted) {
+        teacherBooted = true;
+        try { const localMeta = JSON.parse(localStorage.getItem(getMetaKey(currentRoom)) || "null"); roomExpired = checkMetaExpired(localMeta); } catch (e) {}
+        if (!roomExpired) await writeRoomMeta(currentRoom);
+        subscribeRoom(currentRoom);
+        broadcastState();
+      }
+      renderTeacher();
+    }
 
     (async function boot() {
       document.getElementById("roleBadge").textContent = ROLE === "teacher" ? "教師白板端" : "學生平板端";
       if (ROLE === "teacher") {
-        await loadScriptWithFallback([
-          "https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js",
-          "https://unpkg.com/qrcode@1.5.4/build/qrcode.min.js"
-        ]);
+        await loadScriptWithFallback(["https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js", "https://unpkg.com/qrcode@1.5.4/build/qrcode.min.js"]);
       }
-      await initFirebase();
+      const ok = initFirebaseApp();
       if (ROLE === "student") {
         document.getElementById("dbBadge").textContent = "作答模式"; document.getElementById("dbBadge").className = "badge ok";
+        if (ok) {
+          try { const cred = await fbAuth.signInAnonymously(); currentUid = cred.user.uid; setSyncBadge("學生雲端已連線", "ok"); }
+          catch (e) { setSyncBadge("學生離線／本機模式", "warn"); }
+        }
         if (currentRoom && studentSeat) { const snap = loadSnapshot(currentRoom); if (snap) state = normalizeState(snap); subscribeRoom(currentRoom); renderStudent(); }
         else showStudentJoinGate();
         return;
       }
-      const pinGate = document.getElementById("pinGate"); pinGate.classList.remove("hidden"); await loadWordDB();
-      document.getElementById("pinUnlockBtn").onclick = async () => {
-        if (document.getElementById("pinInput").value.trim() === TEACHER_PIN) {
-          pinGate.classList.add("hidden");
-          try { const localMeta = JSON.parse(localStorage.getItem(getMetaKey(currentRoom)) || "null"); roomExpired = checkMetaExpired(localMeta); } catch (e) {}
-          if (!roomExpired) await writeRoomMeta(currentRoom);
-          subscribeRoom(currentRoom); broadcastState(); renderTeacher();
-        } else document.getElementById("pinMsg").textContent = "密碼錯誤，請再試一次。";
+
+      const authGate = document.getElementById("authGate");
+      const googleLoginBtn = document.getElementById("googleLoginBtn");
+      const logoutBtn = document.getElementById("teacherLogoutBtn");
+
+      logoutBtn.onclick = async () => {
+        clearTimers(); clearRoomSubscriptions(); teacherBooted = false;
+        document.getElementById("teacherRoot").classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+        if (fbAuth) await fbAuth.signOut().catch(() => {});
+        authGate.classList.remove("hidden");
       };
+
+      googleLoginBtn.onclick = async () => {
+        document.getElementById("authMsg").textContent = "";
+        if (!fbAuth) return (document.getElementById("authMsg").textContent = "Firebase SDK 未載入。");
+        const provider = new firebase.auth.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
+        try {
+          const cred = await fbAuth.signInWithPopup(provider);
+          await startTeacherSession(cred.user);
+        } catch (err) {
+          if (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment") {
+            await fbAuth.signInWithRedirect(provider);
+          } else {
+            document.getElementById("authMsg").textContent = `登入失敗（${err.code || "未知錯誤"}），請再試一次。`;
+          }
+        }
+      };
+
+      if (!ok) { authGate.classList.remove("hidden"); return; }
+      fbAuth.onAuthStateChanged(async (user) => {
+        if (user && !user.isAnonymous) await startTeacherSession(user);
+        else {
+          currentUid = null; teacherBooted = false; logoutBtn.classList.add("hidden");
+          authGate.classList.remove("hidden"); setSyncBadge("請登入教師帳號", "warn");
+        }
+      });
     })();
   </script>
 </body>
