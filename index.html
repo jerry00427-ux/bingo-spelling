@@ -40,7 +40,20 @@
       gap: 12px;
       box-shadow: var(--shadow);
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; }
+    .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 800; font-size: 1.15rem; }
+    .audio-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .audio-toggle {
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .audio-toggle.on { background: #e6f7f5; border-color: var(--secondary); color: #0f766e; }
+    .audio-toggle.muted { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
     .badge {
       font-size: 0.78rem;
       padding: 4px 10px;
@@ -60,7 +73,32 @@
       box-shadow: var(--shadow);
     }
     .panel h2 { margin: 0 0 12px; font-size: 1.05rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-    .grade-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .grade-checks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .grade-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .grade-chip.checked { background: #fff1e6; border-color: var(--primary); color: var(--primary-dark); }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      background: #fffaf2;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
     .btn {
       border: none;
       border-radius: 12px;
@@ -79,7 +117,19 @@
     .btn-accent { background: var(--accent); color: #2d3142; }
     .btn-outline { background: #fff; border: 2px solid var(--border); color: var(--text); }
     .btn-outline.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-outline.used { opacity: 0.52; border-style: dashed; }
     .btn-danger { background: var(--danger); color: #fff; }
+    .btn-bingo {
+      background: linear-gradient(135deg, #f59e0b, #ff7a59);
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 900;
+      padding: 14px 32px;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+      animation: pulseBingo 1s infinite alternate;
+    }
+    @keyframes pulseBingo { from { transform: scale(1); } to { transform: scale(1.04); } }
     .word-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .mask-stage {
       background: #fffaf2;
@@ -125,6 +175,16 @@
     .status-banner.ANSWERING { background: #fff4d6; color: #92400e; }
     .status-banner.COUNTDOWN_RETRY { background: #fee2e2; color: #991b1b; }
     .status-banner.CALLING_LETTER { background: #dcfce7; color: #166534; }
+    .status-banner.FINISHED { background: #fef3c7; border: 2px solid #f59e0b; color: #92400e; }
+    .result-card {
+      background: #fffbeb;
+      border: 3px solid #f59e0b;
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .result-winners { font-size: 1.5rem; font-weight: 900; color: #b45309; margin: 8px 0; }
     .grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; }
     @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
     .bingo-board {
@@ -147,20 +207,31 @@
     }
     .bingo-cell.called { background: var(--secondary); color: #fff; border-color: var(--secondary); }
     .bingo-cell.line-win { background: var(--accent); color: #2d3142; border-color: #f59e0b; box-shadow: 0 0 0 2px #f59e0b; }
-    .input {
-      padding: 10px 12px;
+    .bingo-banner {
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 800;
+      background: #f3f4f6;
+      color: var(--muted);
+    }
+    .bingo-banner.win {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #92400e;
+    }
+    .input, .select {
+      padding: 8px 12px;
       border-radius: 10px;
       border: 2px solid var(--border);
-      font-size: 16px;
+      font-size: 15px;
       outline: none;
+      background: #fff;
     }
-    .input:focus { border-color: var(--primary); }
+    .input:focus, .select:focus { border-color: var(--primary); }
     .hidden { display: none !important; }
-    .pin-overlay {
-      max-width: 400px;
-      margin: 40px auto;
-      text-align: center;
-    }
+    .pin-overlay { max-width: 400px; margin: 40px auto; text-align: center; }
     .room-card {
       display: flex;
       flex-wrap: wrap;
@@ -173,13 +244,7 @@
       padding: 14px 18px;
       margin-bottom: 16px;
     }
-    .room-pin {
-      font-size: 2.2rem;
-      font-weight: 900;
-      letter-spacing: 0.14em;
-      color: var(--primary-dark);
-      line-height: 1.1;
-    }
+    .room-pin { font-size: 2.2rem; font-weight: 900; letter-spacing: 0.14em; color: var(--primary-dark); line-height: 1.1; }
     .qr-box {
       background: #fff;
       border: 2px solid var(--border);
@@ -189,6 +254,7 @@
       flex-direction: column;
       align-items: center;
       gap: 4px;
+      min-width: 154px;
     }
     .qr-box canvas { width: 132px; height: 132px; display: block; border-radius: 6px; }
     .small { font-size: 0.85rem; color: var(--muted); }
@@ -203,8 +269,12 @@
         <span class="badge warn" id="dbBadge">準備詞庫中</span>
         <span class="badge warn" id="syncBadge">連線中…</span>
       </div>
-      <div style="display:flex; gap:8px; align-items:center;">
-        <button class="btn btn-outline" id="speakBtn" type="button">朗讀單字</button>
+      <div class="audio-bar">
+        <button class="audio-toggle on" id="sndBuzzBtn" type="button">搶答音</button>
+        <button class="audio-toggle on" id="sndLineBtn" type="button">連線音</button>
+        <button class="audio-toggle on" id="sndBingoBtn" type="button">BINGO音</button>
+        <button class="audio-toggle" id="sndMuteBtn" type="button">靜音：關</button>
+        <button class="btn btn-outline" id="speakBtn" type="button" style="padding:5px 10px; font-size:0.82rem;">朗讀單字</button>
       </div>
     </div>
 
@@ -235,7 +305,9 @@
     <div id="studentRoot" class="hidden"></div>
   </div>
 
-  <!-- Firebase Compat SDK（單檔免打包） -->
+  <!-- QRCode 函式庫 -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+  <!-- Firebase Compat SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
@@ -253,6 +325,78 @@
     };
     const ROOM_TTL_MS = 6 * 60 * 60 * 1000;
     const TEACHER_PIN = "1234";
+    const TIE_WINDOW_MS = 1500;
+
+    const DIFFICULTY_PRESETS = {
+      basic: { label: "基礎", seconds: 12, maskMode: "onset", showPhonetic: true, showHint: true },
+      intermediate: { label: "進階", seconds: 10, maskMode: "vowel", showPhonetic: false, showHint: true },
+      challenge: { label: "挑戰", seconds: 8, maskMode: "multi", showPhonetic: false, showHint: false }
+    };
+
+    // 音效偏好（各自本機獨立儲存）
+    const defaultAudioPrefs = { muted: false, buzz: true, line: true, bingo: true };
+    let audioPrefs = { ...defaultAudioPrefs };
+    try {
+      const saved = JSON.parse(localStorage.getItem("bingo_audio_prefs") || "null");
+      if (saved && typeof saved === "object") audioPrefs = { ...defaultAudioPrefs, ...saved };
+    } catch (e) {}
+    function saveAudioPrefs() {
+      try { localStorage.setItem("bingo_audio_prefs", JSON.stringify(audioPrefs)); } catch (e) {}
+      renderAudioBar();
+    }
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+    function playTone(freq, dur = 0.12, type = "sine", vol = 0.16, delay = 0) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      const now = ctx.currentTime + delay;
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    }
+    function playSound(kind) {
+      if (audioPrefs.muted || !audioPrefs[kind]) return;
+      if (kind === "buzz") {
+        playTone(660, 0.09, "triangle", 0.18, 0);
+        playTone(880, 0.14, "triangle", 0.18, 0.08);
+      } else if (kind === "line") {
+        playTone(523.25, 0.12, "sine", 0.16, 0);
+        playTone(659.25, 0.12, "sine", 0.16, 0.1);
+        playTone(783.99, 0.2, "sine", 0.18, 0.2);
+      } else if (kind === "bingo") {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.18, "triangle", 0.2, i * 0.1));
+      }
+    }
+    function renderAudioBar() {
+      const setBtn = (id, on, onText, offText) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = `audio-toggle ${on ? "on" : ""}`;
+        el.textContent = on ? onText : offText;
+      };
+      setBtn("sndBuzzBtn", audioPrefs.buzz, "搶答音：開", "搶答音：關");
+      setBtn("sndLineBtn", audioPrefs.line, "連線音：開", "連線音：關");
+      setBtn("sndBingoBtn", audioPrefs.bingo, "BINGO音：開", "BINGO音：關");
+      const muteEl = document.getElementById("sndMuteBtn");
+      if (muteEl) {
+        muteEl.className = `audio-toggle ${audioPrefs.muted ? "muted" : ""}`;
+        muteEl.textContent = audioPrefs.muted ? "靜音：開" : "靜音：關";
+      }
+    }
 
     let fbDb = null, currentUid = null, roomExpired = false, unsubs = [];
 
@@ -316,12 +460,9 @@
     const ROLE = params.get("role") === "student" ? "student" : "teacher";
     const URL_ROOM = (params.get("room") || "").trim();
 
-    function generateRoomPin() {
-      return String(Math.floor(100000 + Math.random() * 900000));
-    }
-
-    function getSnapshotKey(room) { return `bingo_state_v51_${room}`; }
-    function getMetaKey(room) { return `bingo_meta_v51_${room}`; }
+    function generateRoomPin() { return String(Math.floor(100000 + Math.random() * 900000)); }
+    function getSnapshotKey(room) { return `bingo_state_v60_${room}`; }
+    function getMetaKey(room) { return `bingo_meta_v60_${room}`; }
 
     let currentRoom = URL_ROOM || sessionStorage.getItem("bingo_active_room") || "";
     if (ROLE === "teacher" && !currentRoom) {
@@ -329,33 +470,42 @@
       sessionStorage.setItem("bingo_active_room", currentRoom);
     }
 
-    const channel = new BroadcastChannel("bingo-spelling-v51");
+    const channel = new BroadcastChannel("bingo-spelling-v60");
 
     let WORD_DB = FALLBACK_DB;
-    let currentGrade = 1;
+    let selectedGrades = [1];
+    let currentDifficulty = "basic";
     let currentWordObj = null;
     let maskedIndices = [];
     let state = {
       room: currentRoom,
+      roundId: 1,
       phase: "IDLE",
       word: "Cat",
       phonetic: "/kæt/",
       hint: "一隻可愛的小貓",
       phonologicalTask: "聽辨字首音 /k/",
       maskedIndices: [0],
+      difficulty: "basic",
+      showPhonetic: true,
+      showHint: true,
+      targetLines: 1,
       winner: null,
+      winners: [],
+      finishedAt: 0,
       countdown: 0,
       lockedSeats: [],
       calledLetters: [],
+      usedWords: [],
       lastFeedback: "",
       updatedAt: Date.now()
     };
 
     let answerTimer = null, retryTimer = null;
-    let prevPhaseForMe = "", answerDraft = "";
+    let prevPhaseForMe = "", prevObservedPhase = "", prevObservedLines = 0, answerDraft = "";
     let seenEventKeys = new Set();
     let studentSeat = (localStorage.getItem("bingo_seat") || "").trim();
-    let myBoard = [], myMarks = new Set();
+    let myBoard = [], myMarks = new Set(), myBoardRoundId = 0;
 
     function clearTimers() {
       clearInterval(answerTimer);
@@ -364,40 +514,18 @@
       retryTimer = null;
     }
 
-    function drawMatrixCode(canvas, text) {
+    async function renderQrCode(canvas, text, fallbackEl) {
       if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      const size = 21;
-      const modules = Array.from({ length: size }, () => Array(size).fill(false));
-      function placeFinder(r0, c0) {
-        for (let r = -1; r <= 7; r++) {
-          for (let c = -1; c <= 7; c++) {
-            const rr = r0 + r, cc = c0 + c;
-            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
-            const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
-            const border = r === 0 || r === 6 || c === 0 || c === 6;
-            const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-            modules[rr][cc] = inBox && (border || center);
-          }
-        }
+      if (typeof QRCode !== "undefined" && typeof QRCode.toCanvas === "function") {
+        try {
+          canvas.classList.remove("hidden");
+          if (fallbackEl) fallbackEl.classList.add("hidden");
+          await QRCode.toCanvas(canvas, text, { width: 147, margin: 1, color: { dark: "#2d3142", light: "#ffffff" } });
+          return;
+        } catch (e) { console.warn("QRCode 渲染失敗", e); }
       }
-      placeFinder(0, 0); placeFinder(0, size - 7); placeFinder(size - 7, 0);
-      for (let i = 8; i < size - 8; i++) { modules[6][i] = i % 2 === 0; modules[i][6] = i % 2 === 0; }
-      let hash = 2166136261;
-      for (let i = 0; i < text.length; i++) { hash ^= text.charCodeAt(i); hash = Math.imul(hash, 16777619); }
-      for (let r = 0; r < size; r++) {
-        for (let c = 0; c < size; c++) {
-          const inFinder = (r < 8 && c < 8) || (r < 8 && c >= size - 8) || (r >= size - 8 && c < 8);
-          if (inFinder || r === 6 || c === 6) continue;
-          const v = (hash ^ (r * 73856093) ^ (c * 19349663) ^ text.charCodeAt(c % text.length)) >>> 0;
-          modules[r][c] = (v % 3) === 0;
-        }
-      }
-      const scale = Math.floor(canvas.width / size);
-      const offset = Math.floor((canvas.width - scale * size) / 2);
-      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#2d3142";
-      for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (modules[r][c]) ctx.fillRect(offset + c * scale, offset + r * scale, scale, scale);
+      canvas.classList.add("hidden");
+      if (fallbackEl) fallbackEl.classList.remove("hidden");
     }
 
     function shuffle(arr) {
@@ -405,7 +533,12 @@
       for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
       return a;
     }
-    function initBoard() { myBoard = shuffle("ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")).slice(0, 25); myMarks = new Set(); }
+    function initBoard(roundId = state.roundId || 1) {
+      myBoard = shuffle("ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")).slice(0, 25);
+      myMarks = new Set();
+      myBoardRoundId = roundId;
+      prevObservedLines = 0;
+    }
     function speak(text) {
       if (!("speechSynthesis" in window) || !text) return;
       window.speechSynthesis.cancel();
@@ -417,6 +550,11 @@
     function getExpectedAnswer(word, indices) { return [...indices].sort((a, b) => a - b).map(i => word[i]).join("").toLowerCase(); }
     function applyAutoMask(wordObj, mode) {
       const word = wordObj.word, lower = word.toLowerCase();
+      if (mode === "multi") {
+        const idx = [];
+        for (let i = 0; i < word.length; i++) if (i % 2 === 0 || "aeiou".includes(lower[i])) idx.push(i);
+        return idx.slice(0, Math.max(2, Math.ceil(word.length / 2)));
+      }
       if (wordObj.chunkMasks && Array.isArray(wordObj.chunkMasks[mode]) && wordObj.chunkMasks[mode].length > 0) {
         return [...wordObj.chunkMasks[mode]].filter(i => i >= 0 && i < word.length);
       }
@@ -425,6 +563,23 @@
       const vowelIndices = [];
       for (let i = 0; i < lower.length; i++) if ("aeiou".includes(lower[i])) vowelIndices.push(i);
       return vowelIndices.length > 0 ? vowelIndices : [Math.min(1, word.length - 1)];
+    }
+
+    function normalizeState(s) {
+      return {
+        ...state,
+        ...s,
+        roundId: Number(s.roundId) || 1,
+        targetLines: Math.min(12, Math.max(1, Number(s.targetLines) || 1)),
+        winner: s.winner != null ? String(s.winner).trim() : null,
+        winners: Array.isArray(s.winners) ? s.winners : [],
+        lockedSeats: Array.isArray(s.lockedSeats) ? s.lockedSeats.map(x => String(x).trim()) : [],
+        calledLetters: Array.isArray(s.calledLetters) ? s.calledLetters : [],
+        maskedIndices: Array.isArray(s.maskedIndices) ? s.maskedIndices : [],
+        usedWords: Array.isArray(s.usedWords) ? s.usedWords : [],
+        showPhonetic: s.showPhonetic !== false,
+        showHint: s.showHint !== false
+      };
     }
 
     function checkMetaExpired(meta) {
@@ -462,13 +617,14 @@
       const stateCb = (snap) => {
         const s = snap.val();
         if (!s || ROLE !== "student") return;
-        state = {
-          ...s,
-          winner: s.winner != null ? String(s.winner).trim() : null,
-          lockedSeats: Array.isArray(s.lockedSeats) ? s.lockedSeats.map(x => String(x).trim()) : [],
-          calledLetters: Array.isArray(s.calledLetters) ? s.calledLetters : [],
-          maskedIndices: Array.isArray(s.maskedIndices) ? s.maskedIndices : []
-        };
+        const prevPhase = prevObservedPhase;
+        state = normalizeState(s);
+        if (state.roundId !== myBoardRoundId) initBoard(state.roundId);
+        if (prevPhase !== state.phase) {
+          if (state.phase === "ANSWERING") playSound("buzz");
+          else if (state.phase === "FINISHED") playSound("bingo");
+          prevObservedPhase = state.phase;
+        }
         renderStudent();
       };
       const evCb = (snap) => {
@@ -478,7 +634,7 @@
         if (ev) handleStudentEvent({ ...ev, room });
       };
 
-      metaRef.on("value", metaCb); stateRef.on("value", stateCb); eventsRef.limitToLast(30).on("child_added", evCb);
+      metaRef.on("value", metaCb); stateRef.on("value", stateCb); eventsRef.limitToLast(40).on("child_added", evCb);
       unsubs.push(() => metaRef.off("value", metaCb), () => stateRef.off("value", stateCb), () => eventsRef.off("child_added", evCb));
     }
 
@@ -514,27 +670,57 @@
         if (!res.ok) throw new Error();
         const data = await res.json();
         if (data && Array.isArray(data.grades) && data.grades.length > 0) {
-          WORD_DB = data; dbBadge.textContent = "詞庫已就緒"; dbBadge.className = "badge ok"; return;
+          WORD_DB = data;
+          selectedGrades = [data.grades[0].grade];
+          dbBadge.textContent = "詞庫已就緒";
+          dbBadge.className = "badge ok";
+          return;
         }
         throw new Error();
-      } catch (e) { WORD_DB = FALLBACK_DB; dbBadge.textContent = "內建詞庫模式"; dbBadge.className = "badge warn"; }
+      } catch (e) {
+        WORD_DB = FALLBACK_DB;
+        selectedGrades = FALLBACK_DB.grades.map(g => g.grade);
+        dbBadge.textContent = "內建詞庫模式";
+        dbBadge.className = "badge warn";
+      }
     }
 
-    function getGradeObj(gNum) { return WORD_DB.grades.find(g => g.grade === gNum) || WORD_DB.grades[0]; }
-    function getWordsForGrade(gNum) { const g = getGradeObj(gNum); return g ? g.categories.flatMap(c => c.words) : []; }
+    function getMixedWords() {
+      const activeGrades = selectedGrades.length ? selectedGrades : WORD_DB.grades.map(g => g.grade);
+      const list = [];
+      WORD_DB.grades.filter(g => activeGrades.includes(g.grade)).forEach(g => {
+        (g.categories || []).forEach(c => {
+          (c.words || []).forEach(w => list.push({ ...w, grade: g.grade }));
+        });
+      });
+      return list;
+    }
+
+    function formatWinnersSummary() {
+      const ws = Array.isArray(state.winners) ? state.winners : [];
+      const seats = ws.map(w => w.seat).join("、") || "無";
+      return `拼字賓果第 ${state.roundId} 局結算\n目標連線數：${state.targetLines} 條\n並列第一獲勝座號：${seats}\n已叫出字母（${state.calledLetters.length}）：${state.calledLetters.join(", ")}`;
+    }
 
     function renderTeacher() {
       const root = document.getElementById("teacherRoot"); root.classList.remove("hidden");
-      const gObj = getGradeObj(currentGrade); const words = getWordsForGrade(currentGrade);
-      if (!currentWordObj || !words.some(w => w.word === currentWordObj.word)) { currentWordObj = words[0]; maskedIndices = applyAutoMask(currentWordObj, "onset"); }
+      const words = getMixedWords();
+      if (!currentWordObj || !words.some(w => w.word === currentWordObj.word)) {
+        currentWordObj = words[0];
+        if (currentWordObj) maskedIndices = applyAutoMask(currentWordObj, DIFFICULTY_PRESETS[currentDifficulty].maskMode);
+      }
+      const preset = DIFFICULTY_PRESETS[currentDifficulty];
+      const usedSet = new Set(Array.isArray(state.usedWords) ? state.usedWords : []);
+      const unusedWords = words.filter(w => !usedSet.has(w.word));
       const joinUrl = getStudentJoinUrl(currentRoom);
       const lockedList = Array.isArray(state.lockedSeats) ? state.lockedSeats : [];
       const calledList = Array.isArray(state.calledLetters) ? state.calledLetters : [];
+      const winners = Array.isArray(state.winners) ? state.winners : [];
 
       root.innerHTML = `
         <div class="room-card">
           <div>
-            <div class="small" style="font-weight:700; color:#9a3412;">房間代碼（學生輸入代碼或開啟下方連結加入）</div>
+            <div class="small" style="font-weight:700; color:#9a3412;">房間代碼｜第 ${state.roundId} 局</div>
             <div class="room-pin">${currentRoom}</div>
             <div class="toolbar" style="justify-content:flex-start; margin-top:10px;">
               <button class="btn btn-primary" id="copyUrlBtn" type="button">複製學生端網址</button>
@@ -543,63 +729,190 @@
             </div>
             <div class="small" id="copyMsg" style="margin-top:6px; color:var(--success); font-weight:700;"></div>
           </div>
-          <div class="qr-box"><canvas id="qrCanvas" width="147" height="147"></canvas><span class="small">房間 ${currentRoom}</span></div>
+          <div class="qr-box">
+            <canvas id="qrCanvas" width="147" height="147"></canvas>
+            <div id="qrFallback" class="hidden small" style="text-align:center; max-width:140px; word-break:break-all;">
+              <div><strong>房號 ${currentRoom}</strong></div>
+              <div>QR 載入失敗，請用左側複製連結</div>
+            </div>
+            <span class="small">房間 ${currentRoom}</span>
+          </div>
         </div>
 
-        <div class="panel">
-          <h2><span>1. 年級與單字選擇（${gObj.stage || ("年級 " + gObj.grade)}）</span></h2>
-          <div class="grade-tabs">${WORD_DB.grades.map(g => `<button class="btn btn-outline ${g.grade === currentGrade ? "active" : ""}" data-grade="${g.grade}">${g.grade} 年級</button>`).join("")}</div>
-          <div class="word-grid">${words.map(w => `<button class="btn btn-outline ${w.word === currentWordObj.word ? "active" : ""}" data-word="${w.word}">${w.word}</button>`).join("")}</div>
-          <div class="mask-stage">
-            <div class="letter-row">${currentWordObj.word.split("").map((ch, idx) => `<div class="letter-box ${maskedIndices.includes(idx) ? "masked" : ""}" data-idx="${idx}">${maskedIndices.includes(idx) ? "_" : ch}</div>`).join("")}</div>
-            <div class="meta-row"><span><strong>音標：</strong>${currentWordObj.phonetic || "-"}</span><span><strong>提示：</strong>${currentWordObj.hint || "-"}</span></div>
-            <div class="toolbar">
-              <button class="btn btn-outline" data-mask="onset">字首</button>
-              <button class="btn btn-outline" data-mask="vowel">母音</button>
-              <button class="btn btn-outline" data-mask="ending">字尾</button>
+        ${state.phase === "FINISHED" ? `
+          <div class="result-card">
+            <div class="badge warn" style="display:inline-block;">本局結算（目標 ${state.targetLines} 條連線）</div>
+            <div class="result-winners">並列第一獲勝座號：${winners.map(w => `${w.seat} 號`).join("、") || "尚無"}</div>
+            <div class="small">已叫出字母（${calledList.length}）：${calledList.join(", ") || "無"}｜已鎖定座號：${lockedList.join(", ") || "無"}</div>
+            <div class="toolbar" style="margin-top:12px;">
+              <button class="btn btn-primary" id="nextRoundBtn" type="button">再來一局（重洗盤面／保留已出單字）</button>
+              <button class="btn btn-outline" id="copySummaryBtn" type="button">複製本局紀錄</button>
             </div>
           </div>
+        ` : ""}
+
+        <div class="panel">
+          <h2>
+            <span>1. 跨年級混合詞庫與難度設定</span>
+            <span class="small">可用單字：${unusedWords.length} / ${words.length}</span>
+          </h2>
+          <div class="grade-checks">
+            ${WORD_DB.grades.map(g => {
+              const checked = selectedGrades.includes(g.grade);
+              return `<label class="grade-chip ${checked ? "checked" : ""}"><input type="checkbox" data-gcheck="${g.grade}" ${checked ? "checked" : ""} />${g.grade} 年級</label>`;
+            }).join("")}
+          </div>
+          <div class="control-row">
+            <label class="small"><strong>難度：</strong>
+              <select class="select" id="difficultySelect">
+                ${Object.entries(DIFFICULTY_PRESETS).map(([k, v]) => `<option value="${k}" ${currentDifficulty === k ? "selected" : ""}>${v.label}（${v.seconds}s）</option>`).join("")}
+              </select>
+            </label>
+            <label class="small"><strong>獲勝連線數：</strong>
+              <select class="select" id="targetLinesSelect">
+                ${Array.from({ length: 12 }, (_, i) => i + 1).map(n => `<option value="${n}" ${state.targetLines === n ? "selected" : ""}>${n} 條連線</option>`).join("")}
+              </select>
+            </label>
+            <button class="btn btn-secondary" id="randomWordBtn" type="button" ${unusedWords.length === 0 ? "disabled" : ""}>隨機抽題（跳過已出）</button>
+            <button class="btn btn-outline" id="clearUsedBtn" type="button">清除已出單字紀錄（${usedSet.size}）</button>
+          </div>
+
+          <div class="word-grid">
+            ${words.map(w => `<button class="btn btn-outline ${w.word === currentWordObj?.word ? "active" : ""} ${usedSet.has(w.word) ? "used" : ""}" data-word="${w.word}">${w.word}${usedSet.has(w.word) ? " ✓" : ""}</button>`).join("")}
+          </div>
+
+          ${currentWordObj ? `
+            <div class="mask-stage">
+              <div class="letter-row">${currentWordObj.word.split("").map((ch, idx) => `<div class="letter-box ${maskedIndices.includes(idx) ? "masked" : ""}" data-idx="${idx}">${maskedIndices.includes(idx) ? "_" : ch}</div>`).join("")}</div>
+              <div class="meta-row">
+                <span><strong>音標：</strong>${preset.showPhonetic ? (currentWordObj.phonetic || "-") : "（難度已隱藏）"}</span>
+                <span><strong>提示：</strong>${preset.showHint ? (currentWordObj.hint || "-") : "（難度已隱藏）"}</span>
+                <span><strong>倒數：</strong>${preset.seconds} 秒</span>
+              </div>
+              <div class="toolbar">
+                <button class="btn btn-outline" data-mask="onset">字首</button>
+                <button class="btn btn-outline" data-mask="vowel">母音</button>
+                <button class="btn btn-outline" data-mask="ending">字尾</button>
+                <button class="btn btn-outline" data-mask="multi">多處</button>
+              </div>
+            </div>
+          ` : ""}
+
           <div class="status-banner ${state.phase}">目前狀態：${roomExpired ? "房間已過期，請換新房間碼" : state.phase}${state.winner ? `｜搶答座號：${state.winner}` : ""}${state.countdown > 0 ? `（${state.countdown}s）` : ""}${lockedList.length ? `｜已鎖定：${lockedList.join(", ")}` : ""}${state.lastFeedback ? `｜${state.lastFeedback}` : ""}</div>
           <div class="toolbar">
-            <button class="btn btn-primary" id="publishBtn" ${roomExpired ? "disabled" : ""}>投影並開放搶答</button>
+            <button class="btn btn-primary" id="publishBtn" ${(roomExpired || state.phase === "FINISHED" || !currentWordObj) ? "disabled" : ""}>投影並開放搶答</button>
             <button class="btn btn-secondary" id="speakWordBtn">白板朗讀單字</button>
-            <button class="btn btn-outline" id="unlockSeatsBtn" type="button" ${roomExpired ? "disabled" : ""}>解除本題鎖定</button>
-            <button class="btn btn-danger" id="resetBtn" ${roomExpired ? "disabled" : ""}>重置本題</button>
+            <button class="btn btn-outline" id="unlockSeatsBtn" type="button" ${(roomExpired || state.phase === "FINISHED") ? "disabled" : ""}>解除本題鎖定</button>
+            <button class="btn btn-danger" id="resetBtn" ${(roomExpired || state.phase === "FINISHED") ? "disabled" : ""}>重置本題</button>
           </div>
         </div>
 
         <div class="panel" style="margin-top:16px;">
           <h2><span>2. 已叫出賓果字母（${calledList.length}）</span></h2>
           <div style="display:flex; flex-wrap:wrap; gap:6px;">
-            ${"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(l => `<button class="btn ${calledList.includes(l) ? "btn-secondary" : "btn-outline"}" style="width:40px; padding:6px 0;" data-call="${l}">${l}</button>`).join("")}
+            ${"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(l => `<button class="btn ${calledList.includes(l) ? "btn-secondary" : "btn-outline"}" style="width:40px; padding:6px 0;" ${state.phase === "FINISHED" ? "disabled" : ""} data-call="${l}">${l}</button>`).join("")}
           </div>
         </div>
       `;
 
-      drawMatrixCode(document.getElementById("qrCanvas"), joinUrl);
+      renderQrCode(document.getElementById("qrCanvas"), joinUrl, document.getElementById("qrFallback"));
       document.getElementById("copyUrlBtn").onclick = async () => { try { await navigator.clipboard.writeText(joinUrl); document.getElementById("copyMsg").textContent = "已複製學生端網址！"; } catch (e) { prompt("複製網址：", joinUrl); } };
       document.getElementById("openStudentTabBtn").onclick = () => window.open(joinUrl, "_blank");
       document.getElementById("newRoomBtn").onclick = async () => {
         clearTimers();
         currentRoom = generateRoomPin(); sessionStorage.setItem("bingo_active_room", currentRoom);
-        state.calledLetters = []; state.lockedSeats = []; state.winner = null; state.countdown = 0; state.phase = "IDLE"; state.lastFeedback = "已建立新房間";
+        state = { ...state, room: currentRoom, roundId: 1, calledLetters: [], lockedSeats: [], winners: [], finishedAt: 0, winner: null, countdown: 0, phase: "IDLE", usedWords: [], lastFeedback: "已建立新房間" };
         await writeRoomMeta(currentRoom); subscribeRoom(currentRoom); broadcastState(); renderTeacher();
       };
-      root.querySelectorAll("[data-grade]").forEach(btn => btn.onclick = () => { currentGrade = Number(btn.dataset.grade); renderTeacher(); });
-      root.querySelectorAll("[data-word]").forEach(btn => btn.onclick = () => { currentWordObj = words.find(w => w.word === btn.dataset.word); maskedIndices = applyAutoMask(currentWordObj, "onset"); renderTeacher(); });
+      root.querySelectorAll("[data-gcheck]").forEach(chk => chk.onchange = () => {
+        const g = Number(chk.dataset.gcheck);
+        if (chk.checked) { if (!selectedGrades.includes(g)) selectedGrades.push(g); }
+        else if (selectedGrades.length > 1) { selectedGrades = selectedGrades.filter(x => x !== g); }
+        renderTeacher();
+      });
+      document.getElementById("difficultySelect").onchange = (e) => {
+        currentDifficulty = e.target.value;
+        if (currentWordObj) maskedIndices = applyAutoMask(currentWordObj, DIFFICULTY_PRESETS[currentDifficulty].maskMode);
+        renderTeacher();
+      };
+      document.getElementById("targetLinesSelect").onchange = (e) => {
+        state.targetLines = Number(e.target.value) || 1;
+        broadcastState();
+        renderTeacher();
+      };
+      document.getElementById("randomWordBtn").onclick = () => {
+        if (!unusedWords.length) return;
+        currentWordObj = unusedWords[Math.floor(Math.random() * unusedWords.length)];
+        maskedIndices = applyAutoMask(currentWordObj, DIFFICULTY_PRESETS[currentDifficulty].maskMode);
+        renderTeacher();
+      };
+      document.getElementById("clearUsedBtn").onclick = () => {
+        state.usedWords = [];
+        state.lastFeedback = "已清除已出單字紀錄";
+        broadcastState();
+        renderTeacher();
+      };
+      const nextRoundBtn = document.getElementById("nextRoundBtn");
+      if (nextRoundBtn) nextRoundBtn.onclick = () => {
+        clearTimers();
+        state = {
+          ...state,
+          roundId: (Number(state.roundId) || 1) + 1,
+          phase: "IDLE",
+          winner: null,
+          winners: [],
+          finishedAt: 0,
+          countdown: 0,
+          lockedSeats: [],
+          calledLetters: [],
+          lastFeedback: "已開新局，學生盤面已重洗（已出單字保留）"
+        };
+        broadcastState();
+        renderTeacher();
+      };
+      const copySummaryBtn = document.getElementById("copySummaryBtn");
+      if (copySummaryBtn) copySummaryBtn.onclick = async () => {
+        const text = formatWinnersSummary();
+        try { await navigator.clipboard.writeText(text); alert("已複製本局紀錄！"); } catch (e) { prompt("複製本局紀錄：", text); }
+      };
+      root.querySelectorAll("[data-word]").forEach(btn => btn.onclick = () => { currentWordObj = words.find(w => w.word === btn.dataset.word); maskedIndices = applyAutoMask(currentWordObj, DIFFICULTY_PRESETS[currentDifficulty].maskMode); renderTeacher(); });
       root.querySelectorAll("[data-idx]").forEach(box => box.onclick = () => { const i = Number(box.dataset.idx); maskedIndices = maskedIndices.includes(i) ? maskedIndices.filter(x => x !== i) : maskedIndices.concat(i); renderTeacher(); });
       root.querySelectorAll("[data-mask]").forEach(btn => btn.onclick = () => { maskedIndices = applyAutoMask(currentWordObj, btn.dataset.mask); renderTeacher(); });
-      root.querySelectorAll("[data-call]").forEach(btn => btn.onclick = () => { const l = btn.dataset.call; if (!state.calledLetters.includes(l)) state.calledLetters.push(l); broadcastState(); renderTeacher(); });
-      document.getElementById("speakWordBtn").onclick = () => speak(currentWordObj.word);
+      root.querySelectorAll("[data-call]").forEach(btn => btn.onclick = () => {
+        if (state.phase === "FINISHED") return;
+        const l = btn.dataset.call;
+        if (!state.calledLetters.includes(l)) state.calledLetters.push(l);
+        broadcastState(); renderTeacher();
+      });
+      document.getElementById("speakWordBtn").onclick = () => currentWordObj && speak(currentWordObj.word);
       document.getElementById("publishBtn").onclick = () => {
-        if (roomExpired) return alert("房間已過期，請換新房間碼。");
+        if (roomExpired || state.phase === "FINISHED") return;
         if (!maskedIndices.length) return alert("請至少挖空一個字母。");
         clearTimers();
-        state = { ...state, room: currentRoom, phase: "BUZZING", word: currentWordObj.word, phonetic: currentWordObj.phonetic || "", hint: currentWordObj.hint || "", phonologicalTask: currentWordObj.phonologicalTask || "", maskedIndices: [...maskedIndices].sort((a,b)=>a-b), winner: null, countdown: 0, lockedSeats: [], lastFeedback: "開放搶答中" };
+        const used = Array.isArray(state.usedWords) ? state.usedWords : [];
+        const nextUsed = used.includes(currentWordObj.word) ? used : used.concat(currentWordObj.word);
+        state = {
+          ...state,
+          room: currentRoom,
+          phase: "BUZZING",
+          word: currentWordObj.word,
+          phonetic: currentWordObj.phonetic || "",
+          hint: currentWordObj.hint || "",
+          phonologicalTask: currentWordObj.phonologicalTask || "",
+          maskedIndices: [...maskedIndices].sort((a,b)=>a-b),
+          difficulty: currentDifficulty,
+          showPhonetic: preset.showPhonetic,
+          showHint: preset.showHint,
+          winner: null,
+          countdown: 0,
+          lockedSeats: [],
+          usedWords: nextUsed,
+          lastFeedback: "開放搶答中"
+        };
         broadcastState(); renderTeacher();
       };
       document.getElementById("unlockSeatsBtn").onclick = () => {
-        if (roomExpired) return alert("房間已過期，請換新房間碼。");
+        if (roomExpired || state.phase === "FINISHED") return;
         clearTimers();
         state = { ...state, lockedSeats: [], winner: null, countdown: 0, phase: "BUZZING", lastFeedback: "已解除本題鎖定，重新開放搶答" };
         broadcastState(); renderTeacher();
@@ -618,10 +931,42 @@
       const winner = state.winner != null ? String(state.winner).trim() : null;
       const called = Array.isArray(state.calledLetters) ? state.calledLetters : [];
 
+      if (msg.type === "BINGO_CLAIM") {
+        const linesCount = Number(msg.linesCount) || 0;
+        const markedCount = Number(msg.markedCount) || 0;
+        if (!seat || linesCount < state.targetLines || markedCount < state.targetLines * 5 - 4 || markedCount > 25) return;
+        const now = Date.now();
+        const winners = Array.isArray(state.winners) ? [...state.winners] : [];
+        if (state.phase !== "FINISHED") {
+          clearTimers();
+          winners.push({ seat, linesCount, markedCount, at: now });
+          state.phase = "FINISHED";
+          state.finishedAt = now;
+          state.winners = winners;
+          state.winner = null;
+          state.countdown = 0;
+          state.lastFeedback = `座號 ${seat} 達成 BINGO！全班結算`;
+          playSound("bingo");
+          broadcastState(); renderTeacher();
+        } else if (now - (state.finishedAt || 0) <= TIE_WINDOW_MS && !winners.some(w => w.seat === seat)) {
+          winners.push({ seat, linesCount, markedCount, at: now });
+          state.winners = winners;
+          state.lastFeedback = `並列第一：${winners.map(w => w.seat).join("、")}`;
+          broadcastState(); renderTeacher();
+        }
+        return;
+      }
+
+      if (state.phase === "FINISHED") return;
+
       if (msg.type === "BUZZ") {
         if (!seat || state.phase !== "BUZZING" || locked.includes(seat)) return;
         state.lockedSeats = locked;
-        state.phase = "ANSWERING"; state.winner = seat; state.countdown = 10; state.lastFeedback = `座號 ${seat} 搶答成功`;
+        state.phase = "ANSWERING";
+        state.winner = seat;
+        state.countdown = DIFFICULTY_PRESETS[state.difficulty]?.seconds || 10;
+        state.lastFeedback = `座號 ${seat} 搶答成功`;
+        playSound("buzz");
         broadcastState(); renderTeacher(); clearTimers();
         answerTimer = setInterval(() => {
           state.countdown--;
@@ -661,11 +1006,18 @@
       }, 1000);
     }
 
-    function getWinningIndices() {
+    function getWinningResult() {
       const wins = new Set();
+      let linesCount = 0;
       const lines = [[0,1,2,3,4],[5,6,7,8,9],[10,11,12,13,14],[15,16,17,18,19],[20,21,22,23,24],[0,5,10,15,20],[1,6,11,16,21],[2,7,12,17,22],[3,8,13,18,23],[4,9,14,19,24],[0,6,12,18,24],[4,8,12,16,20]];
-      for (const line of lines) if (line.every(i => myMarks.has(myBoard[i]))) line.forEach(i => wins.add(i));
-      return wins;
+      for (const line of lines) {
+        if (line.every(i => myMarks.has(myBoard[i]))) {
+          linesCount++;
+          line.forEach(i => wins.add(i));
+        }
+      }
+      const markedCount = myBoard.filter(l => myMarks.has(l)).length;
+      return { wins, linesCount, markedCount };
     }
 
     function showStudentJoinGate() {
@@ -685,16 +1037,22 @@
 
     function renderStudent() {
       const root = document.getElementById("studentRoot"); root.classList.remove("hidden");
-      if (!myBoard.length) initBoard();
+      if (!myBoard.length || myBoardRoundId !== state.roundId) initBoard(state.roundId);
       const calledList = Array.isArray(state.calledLetters) ? state.calledLetters : [];
       const calledSet = new Set(calledList);
-      myMarks = calledSet; const winSet = getWinningIndices();
+      myMarks = calledSet;
+      const { wins: winSet, linesCount, markedCount } = getWinningResult();
+      if (linesCount > prevObservedLines && state.phase !== "FINISHED") playSound("line");
+      prevObservedLines = linesCount;
+
       const mySeat = String(studentSeat || "").trim();
       const winnerSeat = state.winner != null ? String(state.winner).trim() : null;
       const lockedSeats = Array.isArray(state.lockedSeats) ? state.lockedSeats.map(x => String(x).trim()) : [];
       const maskedIdx = Array.isArray(state.maskedIndices) ? state.maskedIndices : [];
       const isMe = Boolean(mySeat && winnerSeat === mySeat);
       const isLocked = Boolean(mySeat && lockedSeats.includes(mySeat));
+      const canClaimBingo = Boolean(mySeat && state.phase !== "FINISHED" && linesCount >= state.targetLines);
+      const winnersList = Array.isArray(state.winners) ? state.winners.map(w => `${w.seat} 號`).join("、") : "";
       const maskedArr = getMaskedWordDisplay(state.word, maskedIdx);
       const activeInput = document.activeElement, wasFocused = activeInput && activeInput.id === "answerInput";
       const prevStart = wasFocused ? activeInput.selectionStart : null, prevEnd = wasFocused ? activeInput.selectionEnd : null;
@@ -702,10 +1060,21 @@
       const enteredMe = state.phase === "ANSWERING" && isMe && prevPhaseForMe !== myPhaseKey;
       if (myPhaseKey !== prevPhaseForMe) { answerDraft = ""; prevPhaseForMe = myPhaseKey; }
 
+      const boardUniqueLetters = [...new Set(myBoard)];
+      const availableBoardLetters = boardUniqueLetters.filter(l => !calledSet.has(l));
+      const pickCandidates = availableBoardLetters.length > 0 ? boardUniqueLetters : "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
       root.innerHTML = `
+        ${state.phase === "FINISHED" ? `
+          <div class="result-card">
+            <div class="badge warn" style="display:inline-block;">第 ${state.roundId} 局已結束（目標 ${state.targetLines} 條連線）</div>
+            <div class="result-winners">獲勝座號：${winnersList || "無"}</div>
+            <div class="small">等待老師按「再來一局」後自動重洗新盤面。</div>
+          </div>
+        ` : ""}
         <div class="grid-2">
           <div class="panel">
-            <h2><span>作答區（房間 ${currentRoom}）</span><span class="small">座號：${mySeat || "未輸入"}</span></h2>
+            <h2><span>作答區（房間 ${currentRoom}｜第 ${state.roundId} 局）</span><span class="small">座號：${mySeat || "未輸入"}</span></h2>
             <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
               <input class="input" id="seatInput" inputmode="numeric" placeholder="輸入座號" value="${mySeat}" style="width:120px;" />
               <button class="btn btn-outline" id="saveSeatBtn" type="button">鎖定座號</button>
@@ -713,22 +1082,35 @@
             </div>
             <div class="status-banner ${state.phase}">
               ${roomExpired ? "房間已過期，請點切換房間重新加入" : ""}
-              ${!roomExpired && state.phase === "IDLE" ? "等待老師出題" : ""}
+              ${!roomExpired && state.phase === "IDLE" ? `等待老師出題（目標 ${state.targetLines} 條連線）` : ""}
               ${!roomExpired && state.phase === "BUZZING" ? (isLocked ? "本題已鎖定，請等老師解鎖" : "搶答開始，請按搶答鍵") : ""}
               ${!roomExpired && state.phase === "ANSWERING" ? (isMe ? `輪到你作答（${state.countdown}s）` : `座號 ${winnerSeat} 作答中`) : ""}
               ${!roomExpired && state.phase === "COUNTDOWN_RETRY" ? `${state.countdown}s 後重搶` : ""}
-              ${!roomExpired && state.phase === "CALLING_LETTER" ? (isMe ? "答對了，請選字母" : `座號 ${winnerSeat} 選字母中`) : ""}
+              ${!roomExpired && state.phase === "CALLING_LETTER" ? (isMe ? "答對了，請選你盤面上的字母鎖定全班" : `座號 ${winnerSeat} 選字母中`) : ""}
+              ${!roomExpired && state.phase === "FINISHED" ? "本局已結算" : ""}
             </div>
             <div class="mask-stage">
               <div class="letter-row">${maskedArr.map(ch => `<div class="letter-box static ${ch === "_" ? "masked" : ""}">${ch}</div>`).join("")}</div>
-              <div class="meta-row"><span>${state.hint || ""}</span></div>
+              <div class="meta-row">
+                ${state.showPhonetic && state.phonetic ? `<span>${state.phonetic}</span>` : ""}
+                ${state.showHint && state.hint ? `<span>${state.hint}</span>` : ""}
+              </div>
             </div>
-            <div class="toolbar"><button class="btn btn-primary" id="buzzBtn" type="button" ${(roomExpired || state.phase !== "BUZZING" || !mySeat || isLocked) ? "disabled" : ""} style="padding:12px 28px; font-size:1.1rem;">搶答</button></div>
+            <div class="toolbar">
+              <button class="btn btn-primary" id="buzzBtn" type="button" ${(roomExpired || state.phase !== "BUZZING" || !mySeat || isLocked) ? "disabled" : ""} style="padding:12px 28px; font-size:1.1rem;">搶答</button>
+              ${canClaimBingo ? `<button class="btn btn-bingo" id="claimBingoBtn" type="button">BINGO!</button>` : ""}
+            </div>
             ${(!roomExpired && state.phase === "ANSWERING" && isMe) ? `<form class="toolbar" id="answerForm" style="margin-top:14px;"><input class="input" id="answerInput" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="輸入挖空字母" maxlength="10" value="${answerDraft}" style="width:190px; text-align:center;" /><button class="btn btn-secondary" type="submit">送出答案</button></form>` : ""}
-            ${(!roomExpired && state.phase === "CALLING_LETTER" && isMe) ? `<div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:12px;">${"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(l => `<button class="btn ${calledSet.has(l) ? "btn-outline" : "btn-accent"}" type="button" style="width:38px; padding:6px 0;" ${calledSet.has(l) ? "disabled" : ""} data-pick="${l}">${l}</button>`).join("")}</div>` : ""}
+            ${(!roomExpired && state.phase === "CALLING_LETTER" && isMe) ? `
+              <div class="small" style="text-align:center; margin-top:12px;">${availableBoardLetters.length > 0 ? "請從你的 5×5 盤面字母中挑 1 個鎖定：" : "盤面字母已全數鎖定，改由 A–Z 挑選："}</div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:8px;">
+                ${pickCandidates.map(l => `<button class="btn ${calledSet.has(l) ? "btn-outline" : "btn-accent"}" type="button" style="width:38px; padding:6px 0;" ${calledSet.has(l) ? "disabled" : ""} data-pick="${l}">${l}</button>`).join("")}
+              </div>
+            ` : ""}
           </div>
           <div class="panel">
-            <h2><span>我的 5×5 賓果盤</span><button class="btn btn-outline" id="shuffleBoardBtn" type="button" style="padding:4px 10px; font-size:0.8rem;">重洗盤面</button></h2>
+            <h2><span>我的 5×5 賓果盤</span><span class="small">目標 ${state.targetLines} 條</span></h2>
+            <div class="bingo-banner ${linesCount >= state.targetLines ? "win" : ""}">${linesCount >= state.targetLines ? `已達標！${linesCount} 條連線（快按 BINGO!）` : `目前連線 ${linesCount} / ${state.targetLines} 條`}</div>
             <div class="bingo-board">${myBoard.map((l, idx) => `<div class="bingo-cell ${myMarks.has(l) ? "called" : ""} ${winSet.has(idx) ? "line-win" : ""}">${l}</div>`).join("")}</div>
           </div>
         </div>
@@ -741,14 +1123,22 @@
       }
       const ansForm = document.getElementById("answerForm");
       if (ansForm) ansForm.onsubmit = (e) => { e.preventDefault(); const val = (document.getElementById("answerInput")?.value || "").trim(); answerDraft = ""; sendStudentEvent({ type: "SUBMIT_ANSWER", seat: mySeat, answer: val }); };
+      const claimBtn = document.getElementById("claimBingoBtn");
+      if (claimBtn) claimBtn.onclick = () => { playSound("bingo"); sendStudentEvent({ type: "BINGO_CLAIM", seat: mySeat, linesCount, markedCount }); };
       document.getElementById("saveSeatBtn").onclick = () => { studentSeat = (document.getElementById("seatInput").value || "").trim(); localStorage.setItem("bingo_seat", studentSeat); renderStudent(); };
       document.getElementById("changeRoomBtn").onclick = () => { clearRoomSubscriptions(); root.classList.add("hidden"); showStudentJoinGate(); };
-      document.getElementById("shuffleBoardBtn").onclick = () => { initBoard(); renderStudent(); };
       document.getElementById("buzzBtn").onclick = () => { if (!mySeat) return alert("請先輸入座號。"); sendStudentEvent({ type: "BUZZ", seat: mySeat }); };
       root.querySelectorAll("[data-pick]").forEach(btn => btn.onclick = () => sendStudentEvent({ type: "CALL_LETTER", seat: mySeat, letter: btn.dataset.pick }));
     }
 
-    channel.onmessage = (e) => { if (fbDb) return; const msg = e.data; if (msg.type === "STATE_UPDATE" && ROLE === "student" && msg.room === currentRoom) { state = msg.payload; renderStudent(); } else handleStudentEvent(msg); };
+    // 頂部音效開關綁定
+    document.getElementById("sndBuzzBtn").onclick = () => { audioPrefs.buzz = !audioPrefs.buzz; saveAudioPrefs(); };
+    document.getElementById("sndLineBtn").onclick = () => { audioPrefs.line = !audioPrefs.line; saveAudioPrefs(); };
+    document.getElementById("sndBingoBtn").onclick = () => { audioPrefs.bingo = !audioPrefs.bingo; saveAudioPrefs(); };
+    document.getElementById("sndMuteBtn").onclick = () => { audioPrefs.muted = !audioPrefs.muted; saveAudioPrefs(); };
+    renderAudioBar();
+
+    channel.onmessage = (e) => { if (fbDb) return; const msg = e.data; if (msg.type === "STATE_UPDATE" && ROLE === "student" && msg.room === currentRoom) { state = normalizeState(msg.payload); renderStudent(); } else handleStudentEvent(msg); };
     document.getElementById("speakBtn").onclick = () => speak(ROLE === "teacher" && currentWordObj ? currentWordObj.word : state.word);
 
     (async function boot() {
@@ -756,7 +1146,7 @@
       await initFirebase();
       if (ROLE === "student") {
         document.getElementById("dbBadge").textContent = "作答模式"; document.getElementById("dbBadge").className = "badge ok";
-        if (currentRoom && studentSeat) { const snap = loadSnapshot(currentRoom); if (snap) state = snap; subscribeRoom(currentRoom); renderStudent(); }
+        if (currentRoom && studentSeat) { const snap = loadSnapshot(currentRoom); if (snap) state = normalizeState(snap); subscribeRoom(currentRoom); renderStudent(); }
         else showStudentJoinGate();
         return;
       }
