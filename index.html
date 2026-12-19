@@ -254,9 +254,9 @@
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      min-width: 154px;
+      min-width: 164px;
     }
-    .qr-box canvas { width: 132px; height: 132px; display: block; border-radius: 6px; }
+    .qr-box canvas, .qr-box img { width: 136px; height: 136px; display: block; border-radius: 6px; object-fit: contain; }
     .small { font-size: 0.85rem; color: var(--muted); }
   </style>
 </head>
@@ -274,7 +274,7 @@
         <button class="audio-toggle on" id="sndLineBtn" type="button">連線音</button>
         <button class="audio-toggle on" id="sndBingoBtn" type="button">BINGO音</button>
         <button class="audio-toggle" id="sndMuteBtn" type="button">靜音：關</button>
-        <button class="btn btn-outline" id="speakBtn" type="button" style="padding:5px 10px; font-size:0.82rem;">朗讀單字</button>
+        <button class="btn btn-outline" id="speakBtn" type="button" style="padding:5px 10px; font-size:0.82rem;">重播單字</button>
       </div>
     </div>
 
@@ -305,8 +305,6 @@
     <div id="studentRoot" class="hidden"></div>
   </div>
 
-  <!-- QRCode 函式庫 -->
-  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
   <!-- Firebase Compat SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -326,6 +324,7 @@
     const ROOM_TTL_MS = 6 * 60 * 60 * 1000;
     const TEACHER_PIN = "1234";
     const TIE_WINDOW_MS = 1500;
+    const LOCAL_WORDS_KEY = "bingo_custom_words_v1";
 
     const DIFFICULTY_PRESETS = {
       basic: { label: "基礎", seconds: 12, maskMode: "onset", showPhonetic: true, showHint: true },
@@ -333,7 +332,6 @@
       challenge: { label: "挑戰", seconds: 8, maskMode: "multi", showPhonetic: false, showHint: false }
     };
 
-    // 音效偏好（各自本機獨立儲存）
     const defaultAudioPrefs = { muted: false, buzz: true, line: true, bingo: true };
     let audioPrefs = { ...defaultAudioPrefs };
     try {
@@ -473,6 +471,15 @@
     const channel = new BroadcastChannel("bingo-spelling-v60");
 
     let WORD_DB = FALLBACK_DB;
+    let customWordsByGrade = {};
+    try {
+      const savedCustom = JSON.parse(localStorage.getItem(LOCAL_WORDS_KEY) || "{}");
+      if (savedCustom && typeof savedCustom === "object") customWordsByGrade = savedCustom;
+    } catch (e) {}
+    function saveCustomWords() {
+      try { localStorage.setItem(LOCAL_WORDS_KEY, JSON.stringify(customWordsByGrade)); } catch (e) {}
+    }
+
     let selectedGrades = [1];
     let currentDifficulty = "basic";
     let currentWordObj = null;
@@ -514,15 +521,42 @@
       retryTimer = null;
     }
 
-    async function renderQrCode(canvas, text, fallbackEl) {
+    function loadScriptWithFallback(urls) {
+      return new Promise((resolve) => {
+        let idx = 0;
+        const tryNext = () => {
+          if (idx >= urls.length) return resolve(false);
+          const s = document.createElement("script");
+          s.src = urls[idx++];
+          s.async = true;
+          s.onload = () => resolve(true);
+          s.onerror = tryNext;
+          document.head.appendChild(s);
+        };
+        tryNext();
+      });
+    }
+
+    async function renderQrCode(canvas, imgEl, text, fallbackEl) {
       if (!canvas) return;
       if (typeof QRCode !== "undefined" && typeof QRCode.toCanvas === "function") {
         try {
           canvas.classList.remove("hidden");
+          if (imgEl) imgEl.classList.add("hidden");
           if (fallbackEl) fallbackEl.classList.add("hidden");
-          await QRCode.toCanvas(canvas, text, { width: 147, margin: 1, color: { dark: "#2d3142", light: "#ffffff" } });
+          await QRCode.toCanvas(canvas, text, { width: 136, margin: 2, color: { dark: "#2d3142", light: "#ffffff" } });
           return;
-        } catch (e) { console.warn("QRCode 渲染失敗", e); }
+        } catch (e) {}
+      }
+      if (imgEl) {
+        canvas.classList.add("hidden");
+        imgEl.classList.remove("hidden");
+        imgEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=6&data=${encodeURIComponent(text)}`;
+        imgEl.onerror = () => {
+          imgEl.classList.add("hidden");
+          if (fallbackEl) fallbackEl.classList.remove("hidden");
+        };
+        return;
       }
       canvas.classList.add("hidden");
       if (fallbackEl) fallbackEl.classList.remove("hidden");
@@ -692,8 +726,40 @@
         (g.categories || []).forEach(c => {
           (c.words || []).forEach(w => list.push({ ...w, grade: g.grade }));
         });
+        const localAdded = Array.isArray(customWordsByGrade[g.grade]) ? customWordsByGrade[g.grade] : [];
+        localAdded.forEach(w => list.push({ ...w, grade: g.grade, isLocal: true }));
       });
       return list;
+    }
+
+    function syncWordToBoard(wordObj, autoSpeak = true) {
+      if (!wordObj) return;
+      currentWordObj = wordObj;
+      const preset = DIFFICULTY_PRESETS[currentDifficulty];
+      maskedIndices = applyAutoMask(wordObj, preset.maskMode);
+      const used = Array.isArray(state.usedWords) ? state.usedWords : [];
+      const nextUsed = used.includes(wordObj.word) ? used : used.concat(wordObj.word);
+      state = {
+        ...state,
+        room: currentRoom,
+        phase: "IDLE",
+        word: wordObj.word,
+        phonetic: wordObj.phonetic || "",
+        hint: wordObj.hint || "",
+        phonologicalTask: wordObj.phonologicalTask || "",
+        maskedIndices: [...maskedIndices].sort((a,b)=>a-b),
+        difficulty: currentDifficulty,
+        showPhonetic: preset.showPhonetic,
+        showHint: preset.showHint,
+        winner: null,
+        countdown: 0,
+        lockedSeats: [],
+        usedWords: nextUsed,
+        lastFeedback: `已選題：${wordObj.word}（等待開放搶答）`
+      };
+      broadcastState();
+      renderTeacher();
+      if (autoSpeak) speak(wordObj.word);
     }
 
     function formatWinnersSummary() {
@@ -730,7 +796,8 @@
             <div class="small" id="copyMsg" style="margin-top:6px; color:var(--success); font-weight:700;"></div>
           </div>
           <div class="qr-box">
-            <canvas id="qrCanvas" width="147" height="147"></canvas>
+            <canvas id="qrCanvas" width="136" height="136"></canvas>
+            <img id="qrImg" class="hidden" alt="QR Code" />
             <div id="qrFallback" class="hidden small" style="text-align:center; max-width:140px; word-break:break-all;">
               <div><strong>房號 ${currentRoom}</strong></div>
               <div>QR 載入失敗，請用左側複製連結</div>
@@ -773,12 +840,23 @@
                 ${Array.from({ length: 12 }, (_, i) => i + 1).map(n => `<option value="${n}" ${state.targetLines === n ? "selected" : ""}>${n} 條連線</option>`).join("")}
               </select>
             </label>
-            <button class="btn btn-secondary" id="randomWordBtn" type="button" ${unusedWords.length === 0 ? "disabled" : ""}>隨機抽題（跳過已出）</button>
+            <button class="btn btn-secondary" id="nextRandomWordBtn" type="button" ${(roomExpired || state.phase === "FINISHED" || unusedWords.length === 0) ? "disabled" : ""}>下一題（抽題＋自動朗讀）</button>
             <button class="btn btn-outline" id="clearUsedBtn" type="button">清除已出單字紀錄（${usedSet.size}）</button>
           </div>
 
           <div class="word-grid">
-            ${words.map(w => `<button class="btn btn-outline ${w.word === currentWordObj?.word ? "active" : ""} ${usedSet.has(w.word) ? "used" : ""}" data-word="${w.word}">${w.word}${usedSet.has(w.word) ? " ✓" : ""}</button>`).join("")}
+            ${words.map(w => `<button class="btn btn-outline ${w.word === currentWordObj?.word ? "active" : ""} ${usedSet.has(w.word) ? "used" : ""}" data-word="${w.word}">${w.word}${w.isLocal ? "*" : ""}${usedSet.has(w.word) ? " ✓" : ""}</button>`).join("")}
+          </div>
+
+          <div class="control-row">
+            <span class="small"><strong>本機暫存加字（不上傳 Firebase）：</strong></span>
+            <select class="select" id="customGradeSelect">
+              ${WORD_DB.grades.map(g => `<option value="${g.grade}">${g.grade} 年級</option>`).join("")}
+            </select>
+            <input class="input" id="customWordInput" placeholder="英文單字" style="width:120px;" />
+            <input class="input" id="customPhoneticInput" placeholder="音標（選填）" style="width:110px;" />
+            <input class="input" id="customHintInput" placeholder="中文提示" style="width:150px;" />
+            <button class="btn btn-accent" id="addCustomWordBtn" type="button">加入本機</button>
           </div>
 
           ${currentWordObj ? `
@@ -800,8 +878,7 @@
 
           <div class="status-banner ${state.phase}">目前狀態：${roomExpired ? "房間已過期，請換新房間碼" : state.phase}${state.winner ? `｜搶答座號：${state.winner}` : ""}${state.countdown > 0 ? `（${state.countdown}s）` : ""}${lockedList.length ? `｜已鎖定：${lockedList.join(", ")}` : ""}${state.lastFeedback ? `｜${state.lastFeedback}` : ""}</div>
           <div class="toolbar">
-            <button class="btn btn-primary" id="publishBtn" ${(roomExpired || state.phase === "FINISHED" || !currentWordObj) ? "disabled" : ""}>投影並開放搶答</button>
-            <button class="btn btn-secondary" id="speakWordBtn">白板朗讀單字</button>
+            <button class="btn btn-primary" id="openBuzzBtn" ${(roomExpired || state.phase === "FINISHED" || !currentWordObj) ? "disabled" : ""}>開放搶答</button>
             <button class="btn btn-outline" id="unlockSeatsBtn" type="button" ${(roomExpired || state.phase === "FINISHED") ? "disabled" : ""}>解除本題鎖定</button>
             <button class="btn btn-danger" id="resetBtn" ${(roomExpired || state.phase === "FINISHED") ? "disabled" : ""}>重置本題</button>
           </div>
@@ -815,7 +892,7 @@
         </div>
       `;
 
-      renderQrCode(document.getElementById("qrCanvas"), joinUrl, document.getElementById("qrFallback"));
+      renderQrCode(document.getElementById("qrCanvas"), document.getElementById("qrImg"), joinUrl, document.getElementById("qrFallback"));
       document.getElementById("copyUrlBtn").onclick = async () => { try { await navigator.clipboard.writeText(joinUrl); document.getElementById("copyMsg").textContent = "已複製學生端網址！"; } catch (e) { prompt("複製網址：", joinUrl); } };
       document.getElementById("openStudentTabBtn").onclick = () => window.open(joinUrl, "_blank");
       document.getElementById("newRoomBtn").onclick = async () => {
@@ -840,16 +917,33 @@
         broadcastState();
         renderTeacher();
       };
-      document.getElementById("randomWordBtn").onclick = () => {
+      document.getElementById("nextRandomWordBtn").onclick = () => {
         if (!unusedWords.length) return;
-        currentWordObj = unusedWords[Math.floor(Math.random() * unusedWords.length)];
-        maskedIndices = applyAutoMask(currentWordObj, DIFFICULTY_PRESETS[currentDifficulty].maskMode);
-        renderTeacher();
+        const picked = unusedWords[Math.floor(Math.random() * unusedWords.length)];
+        syncWordToBoard(picked, true);
       };
       document.getElementById("clearUsedBtn").onclick = () => {
         state.usedWords = [];
         state.lastFeedback = "已清除已出單字紀錄";
         broadcastState();
+        renderTeacher();
+      };
+      document.getElementById("addCustomWordBtn").onclick = () => {
+        const g = Number(document.getElementById("customGradeSelect").value) || 1;
+        const w = (document.getElementById("customWordInput").value || "").trim();
+        const phonetic = (document.getElementById("customPhoneticInput").value || "").trim();
+        const hint = (document.getElementById("customHintInput").value || "").trim() || "老師本機新增單字";
+        if (!w) return alert("請輸入英文單字。");
+        if (!Array.isArray(customWordsByGrade[g])) customWordsByGrade[g] = [];
+        customWordsByGrade[g].push({
+          word: w,
+          phonetic,
+          hint,
+          phonologicalTask: "聽辨拼讀",
+          chunkMasks: { onset: [0], vowel: [Math.min(1, w.length - 1)], ending: [w.length - 1] }
+        });
+        saveCustomWords();
+        if (!selectedGrades.includes(g)) selectedGrades.push(g);
         renderTeacher();
       };
       const nextRoundBtn = document.getElementById("nextRoundBtn");
@@ -875,22 +969,33 @@
         const text = formatWinnersSummary();
         try { await navigator.clipboard.writeText(text); alert("已複製本局紀錄！"); } catch (e) { prompt("複製本局紀錄：", text); }
       };
-      root.querySelectorAll("[data-word]").forEach(btn => btn.onclick = () => { currentWordObj = words.find(w => w.word === btn.dataset.word); maskedIndices = applyAutoMask(currentWordObj, DIFFICULTY_PRESETS[currentDifficulty].maskMode); renderTeacher(); });
-      root.querySelectorAll("[data-idx]").forEach(box => box.onclick = () => { const i = Number(box.dataset.idx); maskedIndices = maskedIndices.includes(i) ? maskedIndices.filter(x => x !== i) : maskedIndices.concat(i); renderTeacher(); });
-      root.querySelectorAll("[data-mask]").forEach(btn => btn.onclick = () => { maskedIndices = applyAutoMask(currentWordObj, btn.dataset.mask); renderTeacher(); });
+      root.querySelectorAll("[data-word]").forEach(btn => btn.onclick = () => {
+        const found = words.find(w => w.word === btn.dataset.word);
+        if (found) syncWordToBoard(found, true);
+      });
+      root.querySelectorAll("[data-idx]").forEach(box => box.onclick = () => {
+        const i = Number(box.dataset.idx);
+        maskedIndices = maskedIndices.includes(i) ? maskedIndices.filter(x => x !== i) : maskedIndices.concat(i);
+        state.maskedIndices = [...maskedIndices].sort((a,b)=>a-b);
+        broadcastState();
+        renderTeacher();
+      });
+      root.querySelectorAll("[data-mask]").forEach(btn => btn.onclick = () => {
+        maskedIndices = applyAutoMask(currentWordObj, btn.dataset.mask);
+        state.maskedIndices = [...maskedIndices].sort((a,b)=>a-b);
+        broadcastState();
+        renderTeacher();
+      });
       root.querySelectorAll("[data-call]").forEach(btn => btn.onclick = () => {
         if (state.phase === "FINISHED") return;
         const l = btn.dataset.call;
         if (!state.calledLetters.includes(l)) state.calledLetters.push(l);
         broadcastState(); renderTeacher();
       });
-      document.getElementById("speakWordBtn").onclick = () => currentWordObj && speak(currentWordObj.word);
-      document.getElementById("publishBtn").onclick = () => {
-        if (roomExpired || state.phase === "FINISHED") return;
+      document.getElementById("openBuzzBtn").onclick = () => {
+        if (roomExpired || state.phase === "FINISHED" || !currentWordObj) return;
         if (!maskedIndices.length) return alert("請至少挖空一個字母。");
         clearTimers();
-        const used = Array.isArray(state.usedWords) ? state.usedWords : [];
-        const nextUsed = used.includes(currentWordObj.word) ? used : used.concat(currentWordObj.word);
         state = {
           ...state,
           room: currentRoom,
@@ -906,7 +1011,6 @@
           winner: null,
           countdown: 0,
           lockedSeats: [],
-          usedWords: nextUsed,
           lastFeedback: "開放搶答中"
         };
         broadcastState(); renderTeacher();
@@ -1082,7 +1186,7 @@
             </div>
             <div class="status-banner ${state.phase}">
               ${roomExpired ? "房間已過期，請點切換房間重新加入" : ""}
-              ${!roomExpired && state.phase === "IDLE" ? `等待老師出題（目標 ${state.targetLines} 條連線）` : ""}
+              ${!roomExpired && state.phase === "IDLE" ? `等待老師開放搶答（目標 ${state.targetLines} 條連線）` : ""}
               ${!roomExpired && state.phase === "BUZZING" ? (isLocked ? "本題已鎖定，請等老師解鎖" : "搶答開始，請按搶答鍵") : ""}
               ${!roomExpired && state.phase === "ANSWERING" ? (isMe ? `輪到你作答（${state.countdown}s）` : `座號 ${winnerSeat} 作答中`) : ""}
               ${!roomExpired && state.phase === "COUNTDOWN_RETRY" ? `${state.countdown}s 後重搶` : ""}
@@ -1131,7 +1235,6 @@
       root.querySelectorAll("[data-pick]").forEach(btn => btn.onclick = () => sendStudentEvent({ type: "CALL_LETTER", seat: mySeat, letter: btn.dataset.pick }));
     }
 
-    // 頂部音效開關綁定
     document.getElementById("sndBuzzBtn").onclick = () => { audioPrefs.buzz = !audioPrefs.buzz; saveAudioPrefs(); };
     document.getElementById("sndLineBtn").onclick = () => { audioPrefs.line = !audioPrefs.line; saveAudioPrefs(); };
     document.getElementById("sndBingoBtn").onclick = () => { audioPrefs.bingo = !audioPrefs.bingo; saveAudioPrefs(); };
@@ -1143,6 +1246,12 @@
 
     (async function boot() {
       document.getElementById("roleBadge").textContent = ROLE === "teacher" ? "教師白板端" : "學生平板端";
+      if (ROLE === "teacher") {
+        await loadScriptWithFallback([
+          "https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js",
+          "https://unpkg.com/qrcode@1.5.4/build/qrcode.min.js"
+        ]);
+      }
       await initFirebase();
       if (ROLE === "student") {
         document.getElementById("dbBadge").textContent = "作答模式"; document.getElementById("dbBadge").className = "badge ok";
