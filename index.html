@@ -354,8 +354,15 @@
     let answerTimer = null, retryTimer = null;
     let prevPhaseForMe = "", answerDraft = "";
     let seenEventKeys = new Set();
-    let studentSeat = localStorage.getItem("bingo_seat") || "";
+    let studentSeat = (localStorage.getItem("bingo_seat") || "").trim();
     let myBoard = [], myMarks = new Set();
+
+    function clearTimers() {
+      clearInterval(answerTimer);
+      clearInterval(retryTimer);
+      answerTimer = null;
+      retryTimer = null;
+    }
 
     function drawMatrixCode(canvas, text) {
       if (!canvas) return;
@@ -455,7 +462,12 @@
       const stateCb = (snap) => {
         const s = snap.val();
         if (!s || ROLE !== "student") return;
-        state = s; renderStudent();
+        state = {
+          ...s,
+          winner: s.winner != null ? String(s.winner).trim() : null,
+          lockedSeats: Array.isArray(s.lockedSeats) ? s.lockedSeats.map(x => String(x).trim()) : []
+        };
+        renderStudent();
       };
       const evCb = (snap) => {
         if (ROLE !== "teacher" || seenEventKeys.has(snap.key)) return;
@@ -480,7 +492,8 @@
 
     function sendStudentEvent(msg) {
       if (roomExpired) return alert("此房間已過期，請請老師換新房號。");
-      const ev = { ...msg, ts: Date.now(), uid: currentUid || "local" };
+      const seat = String(msg.seat || "").trim();
+      const ev = { ...msg, seat, ts: Date.now(), uid: currentUid || "local" };
       channel.postMessage({ ...ev, room: currentRoom });
       if (fbDb && currentUid) {
         fbDb.ref(`rooms/${currentRoom}/events`).push(ev).catch(() => alert("送出失敗，請確認房間效期。"));
@@ -513,6 +526,7 @@
       const gObj = getGradeObj(currentGrade); const words = getWordsForGrade(currentGrade);
       if (!currentWordObj || !words.some(w => w.word === currentWordObj.word)) { currentWordObj = words[0]; maskedIndices = applyAutoMask(currentWordObj, "onset"); }
       const joinUrl = getStudentJoinUrl(currentRoom);
+      const lockedList = Array.isArray(state.lockedSeats) ? state.lockedSeats : [];
 
       root.innerHTML = `
         <div class="room-card">
@@ -542,10 +556,11 @@
               <button class="btn btn-outline" data-mask="ending">字尾</button>
             </div>
           </div>
-          <div class="status-banner ${state.phase}">目前狀態：${roomExpired ? "房間已過期，請換新房間碼" : state.phase}${state.winner ? `｜搶答座號：${state.winner}` : ""}${state.countdown > 0 ? `（${state.countdown}s）` : ""}${state.lastFeedback ? `｜${state.lastFeedback}` : ""}</div>
+          <div class="status-banner ${state.phase}">目前狀態：${roomExpired ? "房間已過期，請換新房間碼" : state.phase}${state.winner ? `｜搶答座號：${state.winner}` : ""}${state.countdown > 0 ? `（${state.countdown}s）` : ""}${lockedList.length ? `｜已鎖定：${lockedList.join(", ")}` : ""}${state.lastFeedback ? `｜${state.lastFeedback}` : ""}</div>
           <div class="toolbar">
             <button class="btn btn-primary" id="publishBtn" ${roomExpired ? "disabled" : ""}>投影並開放搶答</button>
             <button class="btn btn-secondary" id="speakWordBtn">白板朗讀單字</button>
+            <button class="btn btn-outline" id="unlockSeatsBtn" type="button" ${roomExpired ? "disabled" : ""}>解除本題鎖定</button>
             <button class="btn btn-danger" id="resetBtn" ${roomExpired ? "disabled" : ""}>重置本題</button>
           </div>
         </div>
@@ -562,9 +577,9 @@
       document.getElementById("copyUrlBtn").onclick = async () => { try { await navigator.clipboard.writeText(joinUrl); document.getElementById("copyMsg").textContent = "已複製學生端網址！"; } catch (e) { prompt("複製網址：", joinUrl); } };
       document.getElementById("openStudentTabBtn").onclick = () => window.open(joinUrl, "_blank");
       document.getElementById("newRoomBtn").onclick = async () => {
-        clearInterval(answerTimer); clearInterval(retryTimer);
+        clearTimers();
         currentRoom = generateRoomPin(); sessionStorage.setItem("bingo_active_room", currentRoom);
-        state.calledLetters = []; state.lockedSeats = []; state.winner = null; state.phase = "IDLE";
+        state.calledLetters = []; state.lockedSeats = []; state.winner = null; state.countdown = 0; state.phase = "IDLE"; state.lastFeedback = "已建立新房間";
         await writeRoomMeta(currentRoom); subscribeRoom(currentRoom); broadcastState(); renderTeacher();
       };
       root.querySelectorAll("[data-grade]").forEach(btn => btn.onclick = () => { currentGrade = Number(btn.dataset.grade); renderTeacher(); });
@@ -576,39 +591,69 @@
       document.getElementById("publishBtn").onclick = () => {
         if (roomExpired) return alert("房間已過期，請換新房間碼。");
         if (!maskedIndices.length) return alert("請至少挖空一個字母。");
-        clearInterval(answerTimer); clearInterval(retryTimer);
+        clearTimers();
         state = { ...state, room: currentRoom, phase: "BUZZING", word: currentWordObj.word, phonetic: currentWordObj.phonetic || "", hint: currentWordObj.hint || "", phonologicalTask: currentWordObj.phonologicalTask || "", maskedIndices: [...maskedIndices].sort((a,b)=>a-b), winner: null, countdown: 0, lockedSeats: [], lastFeedback: "開放搶答中" };
         broadcastState(); renderTeacher();
       };
-      document.getElementById("resetBtn").onclick = () => { clearInterval(answerTimer); clearInterval(retryTimer); state = { ...state, phase: "IDLE", winner: null, countdown: 0, lockedSeats: [], lastFeedback: "已重置本題" }; broadcastState(); renderTeacher(); };
+      document.getElementById("unlockSeatsBtn").onclick = () => {
+        if (roomExpired) return alert("房間已過期，請換新房間碼。");
+        clearTimers();
+        state = { ...state, lockedSeats: [], winner: null, countdown: 0, phase: "BUZZING", lastFeedback: "已解除本題鎖定，重新開放搶答" };
+        broadcastState(); renderTeacher();
+      };
+      document.getElementById("resetBtn").onclick = () => {
+        clearTimers();
+        state = { ...state, phase: "IDLE", winner: null, countdown: 0, lockedSeats: [], lastFeedback: "已重置本題" };
+        broadcastState(); renderTeacher();
+      };
     }
 
     function handleStudentEvent(msg) {
       if (ROLE !== "teacher" || msg.room !== currentRoom || roomExpired) return;
+      const seat = String(msg.seat || "").trim();
+      const locked = Array.isArray(state.lockedSeats) ? state.lockedSeats.map(x => String(x).trim()) : [];
+      const winner = state.winner != null ? String(state.winner).trim() : null;
+
       if (msg.type === "BUZZ") {
-        const seat = msg.seat;
-        if (state.phase !== "BUZZING" || state.lockedSeats.includes(seat)) return;
+        if (!seat || state.phase !== "BUZZING" || locked.includes(seat)) return;
+        state.lockedSeats = locked;
         state.phase = "ANSWERING"; state.winner = seat; state.countdown = 10; state.lastFeedback = `座號 ${seat} 搶答成功`;
-        broadcastState(); renderTeacher(); clearInterval(answerTimer);
-        answerTimer = setInterval(() => { state.countdown--; if (state.countdown <= 0) { clearInterval(answerTimer); triggerWrongOrTimeout(seat, "作答超時"); } else { broadcastState(); renderTeacher(); } }, 1000);
+        broadcastState(); renderTeacher(); clearTimers();
+        answerTimer = setInterval(() => {
+          state.countdown--;
+          if (state.countdown <= 0) { clearTimers(); triggerWrongOrTimeout(seat, "作答超時"); }
+          else { broadcastState(); renderTeacher(); }
+        }, 1000);
       } else if (msg.type === "SUBMIT_ANSWER") {
-        if (state.phase !== "ANSWERING" || msg.seat !== state.winner) return;
-        clearInterval(answerTimer);
+        if (state.phase !== "ANSWERING" || seat !== winner) return;
+        clearTimers();
         if ((msg.answer || "").trim().toLowerCase() === getExpectedAnswer(state.word, state.maskedIndices)) {
-          state.phase = "CALLING_LETTER"; state.countdown = 0; state.lastFeedback = `座號 ${msg.seat} 答對了`; broadcastState(); renderTeacher();
-        } else { triggerWrongOrTimeout(msg.seat, "拼字錯誤"); }
+          state.phase = "CALLING_LETTER"; state.countdown = 0; state.lastFeedback = `座號 ${seat} 答對了`;
+          broadcastState(); renderTeacher();
+        } else { triggerWrongOrTimeout(seat, "拼字錯誤"); }
       } else if (msg.type === "CALL_LETTER") {
-        if (state.phase !== "CALLING_LETTER" || msg.seat !== state.winner) return;
+        if (state.phase !== "CALLING_LETTER" || seat !== winner) return;
         const l = msg.letter; if (!state.calledLetters.includes(l)) state.calledLetters.push(l);
-        state.phase = "IDLE"; state.winner = null; state.lastFeedback = `座號 ${msg.seat} 叫出 ${l}`; broadcastState(); renderTeacher();
+        state.phase = "IDLE"; state.winner = null; state.countdown = 0; state.lastFeedback = `座號 ${seat} 叫出 ${l}`;
+        broadcastState(); renderTeacher();
       }
     }
 
     function triggerWrongOrTimeout(seat, reason) {
-      if (!state.lockedSeats.includes(seat)) state.lockedSeats.push(seat);
-      state.phase = "COUNTDOWN_RETRY"; state.countdown = 3; state.lastFeedback = `座號 ${seat} ${reason}`;
-      broadcastState(); renderTeacher(); clearInterval(retryTimer);
-      retryTimer = setInterval(() => { state.countdown--; if (state.countdown <= 0) { clearInterval(retryTimer); state.phase = "BUZZING"; state.winner = null; state.lastFeedback = "重新開放搶答"; } broadcastState(); renderTeacher(); }, 1000);
+      const cleanSeat = String(seat || "").trim();
+      const locked = Array.isArray(state.lockedSeats) ? [...state.lockedSeats] : [];
+      if (cleanSeat && !locked.includes(cleanSeat)) locked.push(cleanSeat);
+      state.lockedSeats = locked;
+      state.phase = "COUNTDOWN_RETRY"; state.countdown = 3; state.lastFeedback = `座號 ${cleanSeat} ${reason}`;
+      broadcastState(); renderTeacher(); clearTimers();
+      retryTimer = setInterval(() => {
+        state.countdown--;
+        if (state.countdown <= 0) {
+          clearTimers();
+          state.phase = "BUZZING"; state.winner = null; state.countdown = 0; state.lastFeedback = "重新開放搶答";
+        }
+        broadcastState(); renderTeacher();
+      }, 1000);
     }
 
     function getWinningIndices() {
@@ -637,7 +682,11 @@
       const root = document.getElementById("studentRoot"); root.classList.remove("hidden");
       if (!myBoard.length) initBoard();
       myMarks = new Set(state.calledLetters); const winSet = getWinningIndices();
-      const isMe = studentSeat && state.winner === studentSeat, isLocked = studentSeat && state.lockedSeats.includes(studentSeat);
+      const mySeat = String(studentSeat || "").trim();
+      const winnerSeat = state.winner != null ? String(state.winner).trim() : null;
+      const lockedSeats = Array.isArray(state.lockedSeats) ? state.lockedSeats.map(x => String(x).trim()) : [];
+      const isMe = Boolean(mySeat && winnerSeat === mySeat);
+      const isLocked = Boolean(mySeat && lockedSeats.includes(mySeat));
       const maskedArr = getMaskedWordDisplay(state.word, state.maskedIndices);
       const activeInput = document.activeElement, wasFocused = activeInput && activeInput.id === "answerInput";
       const prevStart = wasFocused ? activeInput.selectionStart : null, prevEnd = wasFocused ? activeInput.selectionEnd : null;
@@ -648,25 +697,25 @@
       root.innerHTML = `
         <div class="grid-2">
           <div class="panel">
-            <h2><span>作答區（房間 ${currentRoom}）</span><span class="small">座號：${studentSeat || "未輸入"}</span></h2>
+            <h2><span>作答區（房間 ${currentRoom}）</span><span class="small">座號：${mySeat || "未輸入"}</span></h2>
             <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
-              <input class="input" id="seatInput" inputmode="numeric" placeholder="輸入座號" value="${studentSeat}" style="width:120px;" />
+              <input class="input" id="seatInput" inputmode="numeric" placeholder="輸入座號" value="${mySeat}" style="width:120px;" />
               <button class="btn btn-outline" id="saveSeatBtn" type="button">鎖定座號</button>
               <button class="btn btn-outline" id="changeRoomBtn" type="button">切換房間</button>
             </div>
             <div class="status-banner ${state.phase}">
               ${roomExpired ? "房間已過期，請點切換房間重新加入" : ""}
               ${!roomExpired && state.phase === "IDLE" ? "等待老師出題" : ""}
-              ${!roomExpired && state.phase === "BUZZING" ? (isLocked ? "本題已暫停" : "搶答開始，請按搶答鍵") : ""}
-              ${!roomExpired && state.phase === "ANSWERING" ? (isMe ? `輪到你作答（${state.countdown}s）` : `座號 ${state.winner} 作答中`) : ""}
+              ${!roomExpired && state.phase === "BUZZING" ? (isLocked ? "本題已鎖定，請等老師解鎖" : "搶答開始，請按搶答鍵") : ""}
+              ${!roomExpired && state.phase === "ANSWERING" ? (isMe ? `輪到你作答（${state.countdown}s）` : `座號 ${winnerSeat} 作答中`) : ""}
               ${!roomExpired && state.phase === "COUNTDOWN_RETRY" ? `${state.countdown}s 後重搶` : ""}
-              ${!roomExpired && state.phase === "CALLING_LETTER" ? (isMe ? "答對了，請選字母" : `座號 ${state.winner} 選字母中`) : ""}
+              ${!roomExpired && state.phase === "CALLING_LETTER" ? (isMe ? "答對了，請選字母" : `座號 ${winnerSeat} 選字母中`) : ""}
             </div>
             <div class="mask-stage">
               <div class="letter-row">${maskedArr.map(ch => `<div class="letter-box static ${ch === "_" ? "masked" : ""}">${ch}</div>`).join("")}</div>
               <div class="meta-row"><span>${state.hint || ""}</span></div>
             </div>
-            <div class="toolbar"><button class="btn btn-primary" id="buzzBtn" type="button" ${(roomExpired || state.phase !== "BUZZING" || !studentSeat || isLocked) ? "disabled" : ""} style="padding:12px 28px; font-size:1.1rem;">搶答</button></div>
+            <div class="toolbar"><button class="btn btn-primary" id="buzzBtn" type="button" ${(roomExpired || state.phase !== "BUZZING" || !mySeat || isLocked) ? "disabled" : ""} style="padding:12px 28px; font-size:1.1rem;">搶答</button></div>
             ${(!roomExpired && state.phase === "ANSWERING" && isMe) ? `<form class="toolbar" id="answerForm" style="margin-top:14px;"><input class="input" id="answerInput" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="輸入挖空字母" maxlength="10" value="${answerDraft}" style="width:190px; text-align:center;" /><button class="btn btn-secondary" type="submit">送出答案</button></form>` : ""}
             ${(!roomExpired && state.phase === "CALLING_LETTER" && isMe) ? `<div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:12px;">${"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(l => `<button class="btn ${state.calledLetters.includes(l) ? "btn-outline" : "btn-accent"}" type="button" style="width:38px; padding:6px 0;" ${state.calledLetters.includes(l) ? "disabled" : ""} data-pick="${l}">${l}</button>`).join("")}</div>` : ""}
           </div>
@@ -683,12 +732,12 @@
         if (wasFocused || enteredMe) { ansInput.focus({ preventScroll: true }); if (wasFocused && prevStart !== null && prevEnd !== null) { try { ansInput.setSelectionRange(prevStart, prevEnd); } catch (e) {} } }
       }
       const ansForm = document.getElementById("answerForm");
-      if (ansForm) ansForm.onsubmit = (e) => { e.preventDefault(); const val = (document.getElementById("answerInput")?.value || "").trim(); answerDraft = ""; sendStudentEvent({ type: "SUBMIT_ANSWER", seat: studentSeat, answer: val }); };
-      document.getElementById("saveSeatBtn").onclick = () => { studentSeat = document.getElementById("seatInput").value.trim(); localStorage.setItem("bingo_seat", studentSeat); renderStudent(); };
+      if (ansForm) ansForm.onsubmit = (e) => { e.preventDefault(); const val = (document.getElementById("answerInput")?.value || "").trim(); answerDraft = ""; sendStudentEvent({ type: "SUBMIT_ANSWER", seat: mySeat, answer: val }); };
+      document.getElementById("saveSeatBtn").onclick = () => { studentSeat = (document.getElementById("seatInput").value || "").trim(); localStorage.setItem("bingo_seat", studentSeat); renderStudent(); };
       document.getElementById("changeRoomBtn").onclick = () => { clearRoomSubscriptions(); root.classList.add("hidden"); showStudentJoinGate(); };
       document.getElementById("shuffleBoardBtn").onclick = () => { initBoard(); renderStudent(); };
-      document.getElementById("buzzBtn").onclick = () => { if (!studentSeat) return alert("請先輸入座號。"); sendStudentEvent({ type: "BUZZ", seat: studentSeat }); };
-      root.querySelectorAll("[data-pick]").forEach(btn => btn.onclick = () => sendStudentEvent({ type: "CALL_LETTER", seat: studentSeat, letter: btn.dataset.pick }));
+      document.getElementById("buzzBtn").onclick = () => { if (!mySeat) return alert("請先輸入座號。"); sendStudentEvent({ type: "BUZZ", seat: mySeat }); };
+      root.querySelectorAll("[data-pick]").forEach(btn => btn.onclick = () => sendStudentEvent({ type: "CALL_LETTER", seat: mySeat, letter: btn.dataset.pick }));
     }
 
     channel.onmessage = (e) => { if (fbDb) return; const msg = e.data; if (msg.type === "STATE_UPDATE" && ROLE === "student" && msg.room === currentRoom) { state = msg.payload; renderStudent(); } else handleStudentEvent(msg); };
