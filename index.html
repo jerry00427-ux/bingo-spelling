@@ -166,7 +166,7 @@
         <div class="control-row">
           <span class="small" id="wordPoolStats"></span>
           <button class="btn btn-outline" id="clearUsedBtn" type="button">清除已出紀錄</button>
-          <button class="btn btn-outline" id="exportSubmissionsBtn" type="button">匯出收件匣 JSON</button>
+          <button class="btn btn-outline hidden" id="exportSubmissionsBtn" type="button">匯出收件匣 JSON</button>
         </div>
         <div class="control-row">
           <select class="select" id="customGradeSelect"></select>
@@ -198,6 +198,7 @@
     const ROOM_TTL_MS = 6 * 60 * 60 * 1000;
     const TIE_WINDOW_MS = 1500;
     const LOCAL_WORDS_KEY = "bingo_custom_words_v1";
+    const MAINTAINER_EMAIL = "jerry00427@gmail.com";
 
     const DIFFICULTY_PRESETS = {
       basic: { label: "基礎", seconds: 12, maskMode: "onset", showPhonetic: true, showHint: true },
@@ -307,6 +308,17 @@
       return Boolean(fbDb && currentUid && user && !user.isAnonymous);
     }
 
+    function isMaintainerEmail() {
+      const email = fbAuth && fbAuth.currentUser && fbAuth.currentUser.email;
+      return typeof email === "string" && email.trim().toLowerCase() === MAINTAINER_EMAIL;
+    }
+
+    function syncExportButtonVisibility() {
+      const btn = document.getElementById("exportSubmissionsBtn");
+      if (!btn) return;
+      btn.classList.toggle("hidden", !isMaintainerEmail());
+    }
+
     async function submitWordToInbox(entry) {
       const msgEl = document.getElementById("customWordMsg");
       if (!canUseTeacherInbox()) return;
@@ -330,8 +342,8 @@
 
     async function exportSubmissionsJson() {
       const msgEl = document.getElementById("customWordMsg");
-      if (!canUseTeacherInbox()) {
-        if (msgEl) msgEl.textContent = "請先以 Google 教師帳號登入後再匯出收件匣。";
+      if (!canUseTeacherInbox() || !isMaintainerEmail()) {
+        if (msgEl) msgEl.textContent = "僅限維護者帳號可匯出收件匣。";
         return;
       }
       const snap = await fbDb.ref("submissions").once("value");
@@ -348,8 +360,12 @@
       const a = document.createElement("a");
       a.href = url;
       a.download = `bingo-submissions-${exportedAt}.json`;
+      document.body.appendChild(a);
       a.click();
-      URL.revokeObjectURL(url);
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 1000);
       if (msgEl) msgEl.textContent = `已匯出 ${count} 筆收件匣資料（${a.download}）`;
     }
 
@@ -551,6 +567,7 @@
     }
 
     function openWordSettingsModal() {
+      syncExportButtonVisibility();
       const modal = document.getElementById("wordSettingsModal");
       const words = getMixedWords();
       const usedSet = new Set(Array.isArray(state.usedWords) ? state.usedWords : []);
@@ -934,6 +951,7 @@
 
     async function startTeacherSession(user) {
       currentUid = user.uid;
+      syncExportButtonVisibility();
       document.getElementById("authGate").classList.add("hidden");
       document.getElementById("teacherLogoutBtn").classList.remove("hidden");
       setSyncBadge(`教師已登入（${user.email || "Google帳號"}）`, "ok");
@@ -973,6 +991,7 @@
         clearTimers(); clearRoomSubscriptions(); teacherBooted = false;
         document.getElementById("teacherRoot").classList.add("hidden");
         logoutBtn.classList.add("hidden");
+        syncExportButtonVisibility();
         if (fbAuth) await fbAuth.signOut().catch(() => {});
         authGate.classList.remove("hidden");
       };
@@ -999,6 +1018,7 @@
         if (user && !user.isAnonymous) await startTeacherSession(user);
         else {
           currentUid = null; teacherBooted = false; logoutBtn.classList.add("hidden");
+          syncExportButtonVisibility();
           authGate.classList.remove("hidden"); setSyncBadge("請登入教師帳號", "warn");
         }
       });
