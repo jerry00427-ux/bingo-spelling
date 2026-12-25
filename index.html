@@ -211,6 +211,10 @@
     .modal-backdrop { position: fixed; inset: 0; background: rgba(45, 49, 66, 0.45); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
     .modal-card { width: 100%; max-width: 680px; max-height: 85vh; overflow: auto; background: #fff; border-radius: 20px; padding: 20px; border: 2px solid var(--border); box-shadow: var(--shadow); }
     .small { font-size: 0.85rem; color: var(--muted); }
+    .choice-btn {
+      min-width: 96px; padding: 12px 18px; font-size: 1.15rem; font-weight: 800; letter-spacing: 0.06em;
+      border: 2px solid #f59e0b; box-shadow: 0 3px 8px rgba(245, 158, 11, 0.2);
+    }
   </style>
 </head>
 <body>
@@ -285,6 +289,7 @@
         </div>
         <div class="control-row">
           <select class="select" id="customGradeSelect"></select>
+          <select class="select" id="customPhonicsSelect" style="max-width:190px;"></select>
           <input class="input" id="customWordInput" placeholder="英文單字" style="width:120px;" />
           <input class="input" id="customPhoneticInput" placeholder="音標（選填）" style="width:110px;" />
           <input class="input" id="customHintInput" placeholder="中文提示" style="width:150px;" />
@@ -323,6 +328,19 @@
       intermediate: { label: "4年級／常態", seconds: 10, maskMode: "vowel", showPhonetic: false, showHint: true, speechRate: 0.85 },
       challenge: { label: "5年級／進階", seconds: 8, maskMode: "multi", showPhonetic: false, showHint: false, speechRate: 0.95 }
     };
+
+    const PHONICS_GROUPS = [
+      { id: "all", label: "全部發音（相容舊詞庫）" },
+      { id: "alphabet_sounds", label: "字母與首音（康軒三上／翰林三上）" },
+      { id: "short_vowels_cvc", label: "短母音 CVC（康軒三下／翰林三下）" },
+      { id: "initial_consonants_contrast", label: "起始子音對照（翰林四上）" },
+      { id: "magic_e_contrast", label: "短音 vs. Magic E（康軒四上／翰林四下）" },
+      { id: "digraphs_and_nasals", label: "複合子音與鼻音（康軒四下／翰林五下）" },
+      { id: "vowel_teams", label: "母音組合（康軒五上／翰林五上）" },
+      { id: "consonant_blends", label: "混合子音 Blends（康軒五下／翰林六下）" },
+      { id: "r_controlled_diphthongs", label: "r 控制與雙母音（康軒六上／翰林六上）" },
+      { id: "silent_soft_cg_ph", label: "靜音／軟硬 C,G（康軒六下）" }
+    ];
 
     const defaultAudioPrefs = { muted: false, buzz: true, line: true, bingo: true, reducedMotion: false };
     let audioPrefs = { ...defaultAudioPrefs };
@@ -457,7 +475,18 @@
 
     const FALLBACK_DB = {
       version: "fallback",
-      grades: [{ grade: 3, categories: [{ name: "Basics", words: [{ word: "Cat", phonetic: "/kæt/", hint: "一隻可愛的小貓", phonologicalTask: "聽辨字首音 /k/", chunkMasks: { onset: [0], vowel: [1], ending: [2] } }] }] }]
+      grades: [{
+        grade: 3,
+        categories: [{
+          name: "Basics",
+          words: [
+            { word: "Cat", phonicsGroup: "short_vowels_cvc", phonetic: "/kæt/", hint: "一隻可愛的小貓", phonologicalTask: "聽辨短母音 /æ/", chunkMasks: { onset: [0], vowel: [1], ending: [2] } },
+            { word: "Bat", phonicsGroup: "alphabet_sounds", phonetic: "/bæt/", hint: "蝙蝠／球棒", phonologicalTask: "聽辨字首音 /b/", chunkMasks: { onset: [0], vowel: [1], ending: [2] } },
+            { word: "Pen", phonicsGroup: "alphabet_sounds", phonetic: "/pen/", hint: "原子筆", phonologicalTask: "聽辨字首音 /p/", chunkMasks: { onset: [0], vowel: [1], ending: [2] } },
+            { word: "Dog", phonicsGroup: "short_vowels_cvc", phonetic: "/dɔg/", hint: "小狗", phonologicalTask: "聽辨短母音 /ɔ/", chunkMasks: { onset: [0], vowel: [1], ending: [2] } }
+          ]
+        }]
+      }]
     };
 
     function generateRoomPin() { return String(Math.floor(100000 + Math.random() * 900000)); }
@@ -485,9 +514,13 @@
       if (!canUseTeacherInbox()) return;
       const user = fbAuth.currentUser;
       const payload = {
-        grade: Number(entry.grade) || 3, word: String(entry.word || "").trim().slice(0, 40),
-        phonetic: String(entry.phonetic || "").trim().slice(0, 40), hint: String(entry.hint || "").trim().slice(0, 80),
-        submittedBy: user.email || currentUid, ts: Date.now()
+        grade: Number(entry.grade) || 3,
+        phonicsGroup: String(entry.phonicsGroup || "all"),
+        word: String(entry.word || "").trim().slice(0, 40),
+        phonetic: String(entry.phonetic || "").trim().slice(0, 40),
+        hint: String(entry.hint || "").trim().slice(0, 80),
+        submittedBy: user.email || currentUid,
+        ts: Date.now()
       };
       if (!payload.word) return;
       try { await fbDb.ref("submissions").push(payload); if (msgEl) msgEl.textContent = `已新增「${payload.word}」至 ${payload.grade} 年級並送出收件匣`; }
@@ -507,20 +540,22 @@
     }
 
     let selectedGrades = [3];
+    let selectedPhonicsGroup = "all";
     let currentDifficulty = "basic";
     let currentWordObj = null;
     let maskedIndices = [];
     let state = {
       room: currentRoom, roundId: 1, phase: "LOBBY", word: "Cat", phonetic: "/kæt/", hint: "一隻可愛的小貓",
-      phonologicalTask: "聽辨字首音 /k/", maskedIndices: [0], clueIndices: [], maskPresetMode: "onset",
+      phonologicalTask: "聽辨短母音 /æ/", maskedIndices: [0], clueIndices: [], maskPresetMode: "onset",
       maskCurtainActive: false, maskRevealNonce: 0, softRetryHint: true, retryHintText: "",
       difficulty: "basic", showPhonetic: true, showHint: true,
+      promptMode: "tap_choice", phonicsGroup: "all", choiceOptions: [],
       targetLines: 1, winner: null, winners: [], finishedAt: 0, countdown: 0, lockedSeats: [], calledLetters: [],
       usedWords: [], lastFeedback: "等候學生進入教室", updatedAt: Date.now()
     };
 
     let answerTimer = null, retryTimer = null, startTimer = null;
-    let prevPhaseForMe = "", prevObservedPhase = "", prevObservedLines = 0, answerDraft = "";
+    let prevPhaseForMe = "", prevObservedPhase = "", prevObservedLines = 0;
     let seenEventKeys = new Set();
     let studentSeat = (localStorage.getItem("bingo_seat") || "").trim();
     let studentName = (localStorage.getItem("bingo_name") || "").trim();
@@ -613,6 +648,66 @@
       return vowelIndices.length > 0 ? vowelIndices : [Math.min(1, word.length - 1)];
     }
 
+    function getWordPhonicsGroup(wordObj) {
+      if (wordObj && wordObj.phonicsGroup) return String(wordObj.phonicsGroup);
+      return "all";
+    }
+
+    function buildTapChoiceOptions(targetWordObj, poolWords, expectedAnswer) {
+      const targetGroup = getWordPhonicsGroup(targetWordObj);
+      const answerText = String(expectedAnswer || "").trim().toLowerCase();
+      if (!answerText) return [];
+      const maskMode = state.maskPresetMode || DIFFICULTY_PRESETS[currentDifficulty].maskMode;
+
+      const candidates = (poolWords || [])
+        .filter(w => w && w.word && w.word.toLowerCase() !== String(targetWordObj.word || "").toLowerCase())
+        .map(w => {
+          const m = applyAutoMask(w, maskMode);
+          return { text: getExpectedAnswer(w.word, m, []).toLowerCase(), group: getWordPhonicsGroup(w) };
+        })
+        .filter(x => x.text && x.text !== answerText);
+
+      const sameGroup = shuffle(candidates.filter(x => targetGroup !== "all" && x.group === targetGroup));
+      const farGroup = shuffle(candidates.filter(x => x.group !== targetGroup));
+
+      const picked = [];
+      const usedTexts = new Set([answerText]);
+      const takeUnique = (list, n, kind) => {
+        for (const item of list) {
+          if (picked.length >= 3 || n <= 0) break;
+          if (usedTexts.has(item.text)) continue;
+          usedTexts.add(item.text);
+          picked.push({ id: `opt_${picked.length + 1}`, label: item.text, kind, isCorrect: false });
+          n--;
+        }
+      };
+
+      takeUnique(sameGroup, 2, "same_group");
+      takeUnique(farGroup, 3 - picked.length, "far_group");
+      if (picked.length < 3) takeUnique(sameGroup, 3 - picked.length, "same_group");
+
+      const fallbackPool = answerText.length === 1
+        ? ["b", "p", "d", "t", "m", "n", "s", "k", "a", "e", "i", "o", "u"]
+        : ["sh", "ch", "th", "br", "pr", "ai", "ee", "oa", "ar", "or"];
+      for (const fb of shuffle(fallbackPool)) {
+        if (picked.length >= 3) break;
+        if (usedTexts.has(fb)) continue;
+        usedTexts.add(fb);
+        picked.push({ id: `fb_${picked.length + 1}`, label: fb, kind: "fallback", isCorrect: false });
+      }
+
+      const options = [{ id: "correct", label: answerText, kind: "correct", isCorrect: true }, ...picked];
+      return shuffle(options).map((o, i) => ({ ...o, id: `c_${i}` }));
+    }
+
+    function refreshChoiceOptionsForCurrent(clueIndices = state.clueIndices || []) {
+      if (!currentWordObj) return [];
+      const pool = getMixedWords();
+      const sortedMasks = [...maskedIndices].sort((a, b) => a - b);
+      const expected = getExpectedAnswer(currentWordObj.word, sortedMasks, clueIndices);
+      return buildTapChoiceOptions(currentWordObj, pool, expected);
+    }
+
     function normalizeState(s) {
       return {
         ...state, ...s,
@@ -624,6 +719,9 @@
         calledLetters: Array.isArray(s.calledLetters) ? s.calledLetters : [],
         maskedIndices: Array.isArray(s.maskedIndices) ? s.maskedIndices : [],
         clueIndices: Array.isArray(s.clueIndices) ? s.clueIndices : [],
+        choiceOptions: Array.isArray(s.choiceOptions) ? s.choiceOptions : [],
+        promptMode: s.promptMode || "tap_choice",
+        phonicsGroup: s.phonicsGroup || "all",
         softRetryHint: s.softRetryHint !== false,
         retryHintText: String(s.retryHintText || ""),
         maskCurtainActive: Boolean(s.maskCurtainActive),
@@ -712,7 +810,9 @@
         (g.categories || []).forEach(c => (c.words || []).forEach(w => list.push({ ...w, grade: g.grade })));
         (customWordsByGrade[g.grade] || []).forEach(w => list.push({ ...w, grade: g.grade, isLocal: true }));
       });
-      return list;
+      if (selectedPhonicsGroup === "all") return list;
+      const filtered = list.filter(w => getWordPhonicsGroup(w) === selectedPhonicsGroup);
+      return filtered.length ? filtered : list;
     }
 
     function syncWordToBoard(wordObj, autoSpeak = true) {
@@ -721,12 +821,16 @@
       const preset = DIFFICULTY_PRESETS[currentDifficulty];
       const mode = state.maskPresetMode || preset.maskMode;
       maskedIndices = applyAutoMask(wordObj, mode);
+      const sortedMasks = [...maskedIndices].sort((a, b) => a - b);
+      const expected = getExpectedAnswer(wordObj.word, sortedMasks, []);
+      const choiceOptions = buildTapChoiceOptions(wordObj, getMixedWords(), expected);
       const used = Array.isArray(state.usedWords) ? state.usedWords : [];
       const nextUsed = used.includes(wordObj.word) ? used : used.concat(wordObj.word);
       state = {
         ...state, room: currentRoom, phase: "IDLE", word: wordObj.word, phonetic: wordObj.phonetic || "",
         hint: wordObj.hint || "", phonologicalTask: wordObj.phonologicalTask || "",
-        maskedIndices: [...maskedIndices].sort((a, b) => a - b), clueIndices: [], retryHintText: "",
+        maskedIndices: sortedMasks, clueIndices: [], retryHintText: "",
+        promptMode: "tap_choice", phonicsGroup: selectedPhonicsGroup, choiceOptions,
         maskCurtainActive: false, difficulty: currentDifficulty, showPhonetic: preset.showPhonetic, showHint: preset.showHint,
         winner: null, countdown: 0, lockedSeats: [], usedWords: nextUsed, lastFeedback: "題目已同步（等待開放搶答）"
       };
@@ -759,6 +863,7 @@
         return `<label class="grade-chip ${checked ? "checked" : ""}"><input type="checkbox" data-mgcheck="${g.grade}" ${checked ? "checked" : ""} />${g.grade} 年級</label>`;
       }).join("");
       document.getElementById("customGradeSelect").innerHTML = WORD_DB.grades.map(g => `<option value="${g.grade}">${g.grade} 年級</option>`).join("");
+      document.getElementById("customPhonicsSelect").innerHTML = PHONICS_GROUPS.map(p => `<option value="${p.id}">${p.label}</option>`).join("");
       document.getElementById("wordPoolStats").textContent = `目前勾選題庫：剩餘 ${unusedCount} / ${words.length} 題`;
       document.getElementById("customWordMsg").textContent = "";
       document.querySelectorAll("[data-mgcheck]").forEach(chk => chk.onchange = () => {
@@ -839,6 +944,11 @@
         <div class="panel">
           <h2><span>1. 題目與回合控制</span><span class="small">剩餘題數：${unusedWords.length}</span></h2>
           <div class="control-row">
+            <label class="small"><strong>發音分類：</strong>
+              <select class="select" id="phonicsGroupSelect" style="max-width:250px;">
+                ${PHONICS_GROUPS.map(p => `<option value="${p.id}" ${selectedPhonicsGroup === p.id ? "selected" : ""}>${p.label}</option>`).join("")}
+              </select>
+            </label>
             <label class="small"><strong>學段難度：</strong>
               <select class="select" id="difficultySelect">
                 ${Object.entries(DIFFICULTY_PRESETS).map(([k, v]) => `<option value="${k}" ${currentDifficulty === k ? "selected" : ""}>${v.label}（${v.seconds}s）</option>`).join("")}
@@ -885,6 +995,7 @@
                   <span><strong>音標：</strong>${preset.showPhonetic ? (currentWordObj.phonetic || "-") : "（難度已隱藏）"}</span>
                   <span><strong>提示：</strong>${preset.showHint ? (currentWordObj.hint || "-") : "（難度已隱藏）"}</span>
                   <span><strong>倒數：</strong>${preset.seconds} 秒</span>
+                  <span><strong>作答模式：</strong>點按選擇（${(state.choiceOptions || []).length || 4} 選 1）</span>
                 </div>
                 ${state.retryHintText ? `<div class="hint-pill">💡 重搶提示：${state.retryHintText}</div>` : ""}
                 <div class="toolbar">
@@ -921,45 +1032,77 @@
       document.getElementById("openWordSettingsBtn").onclick = openWordSettingsModal;
       document.getElementById("newRoomBtn").onclick = async () => {
         clearTimers(); clearStandbyTimers(); currentRoom = generateRoomPin(); sessionStorage.setItem("bingo_active_room", currentRoom); playersMap = {};
-        state = { ...state, room: currentRoom, roundId: 1, calledLetters: [], lockedSeats: [], winners: [], finishedAt: 0, winner: null, countdown: 0, phase: "LOBBY", maskCurtainActive: false, clueIndices: [], retryHintText: "", usedWords: [], lastFeedback: "已建立新房間，等候學生進入" };
+        state = { ...state, room: currentRoom, roundId: 1, calledLetters: [], lockedSeats: [], winners: [], finishedAt: 0, winner: null, countdown: 0, phase: "LOBBY", maskCurtainActive: false, clueIndices: [], retryHintText: "", choiceOptions: [], usedWords: [], lastFeedback: "已建立新房間，等候學生進入" };
         await writeRoomMeta(currentRoom); subscribeRoom(currentRoom); broadcastState(); renderTeacher();
       };
       root.querySelectorAll("[data-kick]").forEach(btn => btn.onclick = async () => { const key = btn.dataset.kick; if (key && fbDb && confirm("確定要釋放／移除這個座號嗎？")) await fbDb.ref(`rooms/${currentRoom}/players/${key}`).remove().catch(() => {}); });
       const startGameBtn = document.getElementById("startGameBtn"); if (startGameBtn) startGameBtn.onclick = startGameWithCountdown;
-      document.getElementById("difficultySelect").onchange = (e) => { currentDifficulty = e.target.value; state.maskPresetMode = DIFFICULTY_PRESETS[currentDifficulty].maskMode; if (currentWordObj) maskedIndices = applyAutoMask(currentWordObj, state.maskPresetMode); renderTeacher(); };
+      document.getElementById("phonicsGroupSelect").onchange = (e) => {
+        selectedPhonicsGroup = e.target.value;
+        state.phonicsGroup = selectedPhonicsGroup;
+        const pool = getMixedWords();
+        if (pool.length) {
+          currentWordObj = pool[0];
+          maskedIndices = applyAutoMask(currentWordObj, state.maskPresetMode || DIFFICULTY_PRESETS[currentDifficulty].maskMode);
+          state.choiceOptions = refreshChoiceOptionsForCurrent([]);
+        }
+        state.lastFeedback = `已切換發音分類：${PHONICS_GROUPS.find(p => p.id === selectedPhonicsGroup)?.label || selectedPhonicsGroup}`;
+        broadcastState(); renderTeacher();
+      };
+      document.getElementById("difficultySelect").onchange = (e) => {
+        currentDifficulty = e.target.value;
+        state.maskPresetMode = DIFFICULTY_PRESETS[currentDifficulty].maskMode;
+        if (currentWordObj) {
+          maskedIndices = applyAutoMask(currentWordObj, state.maskPresetMode);
+          state.choiceOptions = refreshChoiceOptionsForCurrent([]);
+        }
+        renderTeacher();
+      };
       document.getElementById("targetLinesSelect").onchange = (e) => { state.targetLines = Number(e.target.value) || 1; broadcastState(); renderTeacher(); };
       document.getElementById("toggleSoftRetryBtn").onclick = () => { state.softRetryHint = !state.softRetryHint; state.lastFeedback = state.softRetryHint ? "已開啟：答錯給提示再重搶" : "已關閉：答錯直接重搶"; broadcastState(); renderTeacher(); };
       const nextRandomBtn = document.getElementById("nextRandomWordBtn"); if (nextRandomBtn) nextRandomBtn.onclick = () => { if (unusedWords.length) syncWordToBoard(unusedWords[Math.floor(Math.random() * unusedWords.length)], true); };
       const replayBtn = document.getElementById("replayWordBtn"); if (replayBtn) replayBtn.onclick = () => { if (currentWordObj) speak(currentWordObj.word); };
-      const nextRoundBtn = document.getElementById("nextRoundBtn"); if (nextRoundBtn) nextRoundBtn.onclick = () => { clearTimers(); state = { ...state, roundId: (Number(state.roundId) || 1) + 1, phase: "LOBBY", maskCurtainActive: false, clueIndices: [], retryHintText: "", winner: null, winners: [], finishedAt: 0, countdown: 0, lockedSeats: [], calledLetters: [], lastFeedback: "已開新局，回到等候室等待老師開始" }; broadcastState(); renderTeacher(); };
+      const nextRoundBtn = document.getElementById("nextRoundBtn"); if (nextRoundBtn) nextRoundBtn.onclick = () => { clearTimers(); state = { ...state, roundId: (Number(state.roundId) || 1) + 1, phase: "LOBBY", maskCurtainActive: false, clueIndices: [], retryHintText: "", winner: null, winners: [], finishedAt: 0, countdown: 0, lockedSeats: [], calledLetters: [], choiceOptions: [], lastFeedback: "已開新局，回到等候室等待老師開始" }; broadcastState(); renderTeacher(); };
       const copySummaryBtn = document.getElementById("copySummaryBtn"); if (copySummaryBtn) copySummaryBtn.onclick = async () => { const text = formatWinnersSummary(); try { await navigator.clipboard.writeText(text); alert("已複製本局紀錄！"); } catch (e) { prompt("複製本局紀錄：", text); } };
 
       root.querySelectorAll("[data-preset-mask]").forEach(btn => btn.onclick = () => {
         if (!currentWordObj) return; const mode = btn.dataset.presetMask; state.maskPresetMode = mode;
         maskedIndices = applyAutoMask(currentWordObj, mode); state.maskedIndices = [...maskedIndices].sort((a, b) => a - b); state.clueIndices = []; state.retryHintText = "";
+        state.choiceOptions = refreshChoiceOptionsForCurrent([]);
         if (state.phase !== "LOBBY") { state.maskCurtainActive = true; state.lastFeedback = "已切換遮罩設定，投影遮蔽幕已啟動（請按揭曉同步）"; }
         else state.lastFeedback = `已設定開局預設遮罩（${btn.textContent}）`;
         broadcastState(); renderTeacher();
       });
       const toggleCurtainBtn = document.getElementById("toggleCurtainBtn"); if (toggleCurtainBtn) toggleCurtainBtn.onclick = () => { state.maskCurtainActive = true; state.lastFeedback = "投影遮蔽幕已啟動，學生端暫不顯示原字"; broadcastState(); renderTeacher(); };
-      const revealBtn = document.getElementById("revealMaskedWordBtn"); if (revealBtn) revealBtn.onclick = () => { if (!maskedIndices.length) return alert("請至少遮罩一個字母。"); state.maskCurtainActive = false; state.maskRevealNonce = (Number(state.maskRevealNonce) || 0) + 1; state.maskedIndices = [...maskedIndices].sort((a, b) => a - b); state.lastFeedback = "已揭曉新遮罩並同步學生端"; broadcastState(); renderTeacher(); };
+      const revealBtn = document.getElementById("revealMaskedWordBtn"); if (revealBtn) revealBtn.onclick = () => { if (!maskedIndices.length) return alert("請至少遮罩一個字母。"); state.maskCurtainActive = false; state.maskRevealNonce = (Number(state.maskRevealNonce) || 0) + 1; state.maskedIndices = [...maskedIndices].sort((a, b) => a - b); state.choiceOptions = refreshChoiceOptionsForCurrent([]); state.lastFeedback = "已揭曉新遮罩並同步學生端"; broadcastState(); renderTeacher(); };
       const cancelCurtainBtn = document.getElementById("cancelCurtainBtn"); if (cancelCurtainBtn) cancelCurtainBtn.onclick = () => { state.maskCurtainActive = false; state.lastFeedback = "已取消遮蔽幕"; broadcastState(); renderTeacher(); };
       root.querySelectorAll("[data-idx]").forEach(box => box.onclick = () => {
         const i = Number(box.dataset.idx); maskedIndices = maskedIndices.includes(i) ? maskedIndices.filter(x => x !== i) : maskedIndices.concat(i);
         state.maskedIndices = [...maskedIndices].sort((a, b) => a - b); state.clueIndices = [];
+        state.choiceOptions = refreshChoiceOptionsForCurrent([]);
         if (state.phase !== "LOBBY" && !state.maskCurtainActive) { state.maskCurtainActive = true; state.lastFeedback = "調整遮罩中，已自動蓋上遮蔽幕防偷看"; }
         broadcastState(); renderTeacher();
       });
       root.querySelectorAll("[data-mask]").forEach(btn => btn.onclick = () => {
         if (!currentWordObj) return; maskedIndices = applyAutoMask(currentWordObj, btn.dataset.mask);
         state.maskedIndices = [...maskedIndices].sort((a, b) => a - b); state.clueIndices = [];
+        state.choiceOptions = refreshChoiceOptionsForCurrent([]);
         if (state.phase !== "LOBBY") { state.maskCurtainActive = true; state.lastFeedback = "已產生隨機遮罩，請按揭曉同步學生端"; }
         broadcastState(); renderTeacher();
       });
       root.querySelectorAll("[data-call]").forEach(btn => btn.onclick = () => { if (state.phase === "FINISHED") return; const l = btn.dataset.call; if (!state.calledLetters.includes(l)) state.calledLetters.push(l); broadcastState(); renderTeacher(); });
       const openBuzzBtn = document.getElementById("openBuzzBtn"); if (openBuzzBtn) openBuzzBtn.onclick = () => {
         if (roomExpired || state.phase === "FINISHED" || !currentWordObj) return; if (!maskedIndices.length) return alert("請至少挖空一個字母。"); clearTimers();
-        state = { ...state, room: currentRoom, phase: "BUZZING", maskCurtainActive: false, word: currentWordObj.word, phonetic: currentWordObj.phonetic || "", hint: currentWordObj.hint || "", phonologicalTask: currentWordObj.phonologicalTask || "", maskedIndices: [...maskedIndices].sort((a, b) => a - b), clueIndices: [], retryHintText: "", difficulty: currentDifficulty, showPhonetic: preset.showPhonetic, showHint: preset.showHint, winner: null, countdown: 0, lockedSeats: [], lastFeedback: "開放搶答中" };
+        const sortedMasks = [...maskedIndices].sort((a, b) => a - b);
+        const choiceOptions = refreshChoiceOptionsForCurrent([]);
+        state = {
+          ...state, room: currentRoom, phase: "BUZZING", maskCurtainActive: false, word: currentWordObj.word,
+          phonetic: currentWordObj.phonetic || "", hint: currentWordObj.hint || "", phonologicalTask: currentWordObj.phonologicalTask || "",
+          maskedIndices: sortedMasks, clueIndices: [], retryHintText: "",
+          promptMode: "tap_choice", phonicsGroup: selectedPhonicsGroup, choiceOptions,
+          difficulty: currentDifficulty, showPhonetic: preset.showPhonetic, showHint: preset.showHint,
+          winner: null, countdown: 0, lockedSeats: [], lastFeedback: "開放搶答中"
+        };
         broadcastState(); renderTeacher();
       };
       const unlockBtn = document.getElementById("unlockSeatsBtn"); if (unlockBtn) unlockBtn.onclick = () => { if (roomExpired || state.phase === "FINISHED") return; clearTimers(); state = { ...state, lockedSeats: [], winner: null, countdown: 0, phase: "BUZZING", lastFeedback: "已解除本題鎖定，重新開放搶答" }; broadcastState(); renderTeacher(); };
@@ -994,7 +1137,11 @@
         if (state.phase !== "ANSWERING" || seat !== winner) return;
         clearTimers();
         const expected = getExpectedAnswer(state.word, state.maskedIndices, state.clueIndices);
-        if ((msg.answer || "").trim().toLowerCase() === expected) {
+        const picked = String(msg.answer || "").trim().toLowerCase();
+        const opts = Array.isArray(state.choiceOptions) ? state.choiceOptions : [];
+        const matchedOpt = opts.find(o => o.label === picked);
+        const isRight = matchedOpt ? Boolean(matchedOpt.isCorrect) : (picked === expected);
+        if (isRight) {
           state.phase = "CALLING_LETTER"; state.countdown = 0; state.lastFeedback = `座號 ${seat} 答對了`; broadcastState(); renderTeacher();
         } else triggerWrongOrTimeout(seat, "拼字錯誤");
       } else if (msg.type === "CALL_LETTER") {
@@ -1021,7 +1168,9 @@
           hintMsg = `這個單字共有 ${state.word.length} 個字母`;
         }
       }
-      state.clueIndices = nextClues; state.retryHintText = hintMsg;
+      state.clueIndices = nextClues;
+      state.retryHintText = hintMsg;
+      state.choiceOptions = refreshChoiceOptionsForCurrent(nextClues);
       state.lockedSeats = locked; state.phase = "COUNTDOWN_RETRY"; state.countdown = 3;
       state.lastFeedback = `座號 ${cleanSeat} ${reason}${hintMsg ? `（${hintMsg}）` : ""}`;
       broadcastState(); renderTeacher(); clearTimers();
@@ -1093,14 +1242,14 @@
       const canClaimBingo = Boolean(!isStandby && mySeat && state.phase !== "FINISHED" && state.phase !== "LOBBY" && state.phase !== "COUNTDOWN_START" && linesCount >= state.targetLines);
       const winnersList = Array.isArray(state.winners) ? state.winners.map(w => `${w.seat} 號`).join("、") : "";
       const maskedItems = getMaskedWordDisplay(state.word, maskedIdx, state.clueIndices);
-      const activeInput = document.activeElement, wasFocused = activeInput && activeInput.id === "answerInput";
-      const prevStart = wasFocused ? activeInput.selectionStart : null, prevEnd = wasFocused ? activeInput.selectionEnd : null;
       const myPhaseKey = `${state.phase}:${isMe ? 1 : 0}:${state.word}:${state.maskRevealNonce}:${(state.clueIndices || []).length}`;
-      const enteredMe = state.phase === "ANSWERING" && isMe && prevPhaseForMe !== myPhaseKey;
-      if (myPhaseKey !== prevPhaseForMe) { answerDraft = ""; prevPhaseForMe = myPhaseKey; }
+      if (myPhaseKey !== prevPhaseForMe) prevPhaseForMe = myPhaseKey;
       const boardUniqueLetters = [...new Set(myBoard)], availableBoardLetters = boardUniqueLetters.filter(l => !calledSet.has(l));
       const pickCandidates = availableBoardLetters.length > 0 ? boardUniqueLetters : "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
       const hideWordStage = state.phase === "LOBBY" || state.phase === "COUNTDOWN_START";
+      const tapOptions = (Array.isArray(state.choiceOptions) && state.choiceOptions.length)
+        ? state.choiceOptions
+        : [{ label: getExpectedAnswer(state.word, maskedIdx, state.clueIndices) }];
 
       root.innerHTML = `
         ${isStandby ? `<div class="standby-banner"><span><strong>已進入省電待機</strong>（${standbyReason || "連線已暫時釋放"}）</span><button class="btn btn-primary" id="reconnectBtn" type="button">重新連線</button></div>` : ""}
@@ -1119,7 +1268,7 @@
               ${!isStandby && !roomExpired && state.phase === "COUNTDOWN_START" ? `遊戲即將開始！${state.countdown} 秒後顯示題目` : ""}
               ${!isStandby && !roomExpired && state.phase === "IDLE" ? `請先看題聽音，等待老師開放搶答（目標 ${state.targetLines} 條連線）` : ""}
               ${!isStandby && !roomExpired && state.phase === "BUZZING" ? (isLocked ? "本題已鎖定，請等老師解鎖" : "搶答開始，請按搶答鍵") : ""}
-              ${!isStandby && !roomExpired && state.phase === "ANSWERING" ? (isMe ? `輪到你作答（${state.countdown}s）` : `座號 ${winnerSeat} 作答中`) : ""}
+              ${!isStandby && !roomExpired && state.phase === "ANSWERING" ? (isMe ? `輪到你點選答案！（${state.countdown}s）` : `座號 ${winnerSeat} 作答中`) : ""}
               ${!isStandby && !roomExpired && state.phase === "COUNTDOWN_RETRY" ? `${state.countdown}s 後給提示重搶` : ""}
               ${!isStandby && !roomExpired && state.phase === "CALLING_LETTER" ? (isMe ? "答對了，請選你盤面上的字母鎖定全班" : `座號 ${winnerSeat} 選字母中`) : ""}
               ${!isStandby && !roomExpired && state.phase === "FINISHED" ? "本局已結算" : ""}
@@ -1139,7 +1288,13 @@
               <button class="btn btn-primary" id="buzzBtn" type="button" ${(isStandby || roomExpired || state.phase !== "BUZZING" || !mySeat || isLocked) ? "disabled" : ""} style="padding:12px 28px; font-size:1.1rem;">搶答</button>
               ${canClaimBingo ? `<button class="btn btn-bingo" id="claimBingoBtn" type="button">BINGO!</button>` : ""}
             </div>
-            ${(!isStandby && !roomExpired && state.phase === "ANSWERING" && isMe) ? `<form class="toolbar" id="answerForm" style="margin-top:14px;"><input class="input" id="answerInput" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="輸入挖空字母" maxlength="10" value="${answerDraft}" style="width:190px; text-align:center;" /><button class="btn btn-secondary" type="submit">送出答案</button></form>` : ""}
+            ${(!isStandby && !roomExpired && state.phase === "ANSWERING" && isMe) ? `
+              <div class="toolbar" id="choiceOptionsBar" style="margin-top:14px; gap:10px;">
+                ${tapOptions.map(opt => `
+                  <button class="btn btn-accent choice-btn" type="button" data-choice="${opt.label}">${opt.label}</button>
+                `).join("")}
+              </div>
+            ` : ""}
             ${(!isStandby && !roomExpired && state.phase === "CALLING_LETTER" && isMe) ? `<div class="small" style="text-align:center; margin-top:12px;">${availableBoardLetters.length > 0 ? "請從你的 5×5 盤面字母中挑 1 個鎖定：" : "盤面字母已全數鎖定，改由 A–Z 挑選："}</div><div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:8px;">${pickCandidates.map(l => `<button class="btn ${calledSet.has(l) ? "btn-outline" : "btn-accent"}" type="button" style="width:38px; padding:6px 0;" ${calledSet.has(l) ? "disabled" : ""} data-pick="${l}">${l}</button>`).join("")}</div>` : ""}
           </div>
           <div class="panel">
@@ -1150,8 +1305,9 @@
         </div>
       `;
       const reconnectBtn = document.getElementById("reconnectBtn"); if (reconnectBtn) reconnectBtn.onclick = resumeStudentConnection;
-      const ansInput = document.getElementById("answerInput"); if (ansInput) { ansInput.oninput = () => { answerDraft = ansInput.value; }; if (wasFocused || enteredMe) { ansInput.focus({ preventScroll: true }); if (wasFocused && prevStart !== null && prevEnd !== null) { try { ansInput.setSelectionRange(prevStart, prevEnd); } catch (e) {} } } }
-      const ansForm = document.getElementById("answerForm"); if (ansForm) ansForm.onsubmit = (e) => { e.preventDefault(); const val = (document.getElementById("answerInput")?.value || "").trim(); answerDraft = ""; sendStudentEvent({ type: "SUBMIT_ANSWER", seat: mySeat, answer: val }); };
+      root.querySelectorAll("[data-choice]").forEach(btn => {
+        btn.onclick = () => sendStudentEvent({ type: "SUBMIT_ANSWER", seat: mySeat, answer: btn.dataset.choice });
+      });
       const claimBtn = document.getElementById("claimBingoBtn"); if (claimBtn) claimBtn.onclick = () => { playSound("bingo"); sendStudentEvent({ type: "BINGO_CLAIM", seat: mySeat, linesCount, markedCount }); };
       document.getElementById("changeRoomBtn").onclick = () => { clearStandbyTimers(); clearRoomSubscriptions(); isStandby = false; root.classList.add("hidden"); showStudentJoinGate(); };
       document.getElementById("buzzBtn").onclick = () => { if (!mySeat) return alert("請先確認座號。"); sendStudentEvent({ type: "BUZZ", seat: mySeat }); };
@@ -1169,15 +1325,18 @@
     document.getElementById("clearUsedBtn").onclick = () => { state.usedWords = []; state.lastFeedback = "已清除已出紀錄"; broadcastState(); openWordSettingsModal(); renderTeacher(); };
     document.getElementById("exportSubmissionsBtn").onclick = () => { exportSubmissionsJson().catch(() => { const msgEl = document.getElementById("customWordMsg"); if (msgEl) msgEl.textContent = "匯出失敗，請檢查 Firebase 權限或網路。"; }); };
     document.getElementById("addCustomWordBtn").onclick = async () => {
-      const g = Number(document.getElementById("customGradeSelect").value) || 3, w = (document.getElementById("customWordInput").value || "").trim();
-      const phonetic = (document.getElementById("customPhoneticInput").value || "").trim(), hint = (document.getElementById("customHintInput").value || "").trim() || "老師自訂單字";
+      const g = Number(document.getElementById("customGradeSelect").value) || 3;
+      const pg = document.getElementById("customPhonicsSelect").value || "all";
+      const w = (document.getElementById("customWordInput").value || "").trim();
+      const phonetic = (document.getElementById("customPhoneticInput").value || "").trim();
+      const hint = (document.getElementById("customHintInput").value || "").trim() || "老師自訂單字";
       if (!w) return alert("請輸入英文單字。");
       if (!Array.isArray(customWordsByGrade[g])) customWordsByGrade[g] = [];
-      customWordsByGrade[g].push({ word: w, phonetic, hint, phonologicalTask: "聽辨拼讀", chunkMasks: { onset: [0], vowel: [Math.min(1, w.length - 1)], ending: [w.length - 1] } });
+      customWordsByGrade[g].push({ word: w, phonicsGroup: pg, phonetic, hint, phonologicalTask: "聽辨拼讀", chunkMasks: { onset: [0], vowel: [Math.min(1, w.length - 1)], ending: [w.length - 1] } });
       saveCustomWords(); if (!selectedGrades.includes(g)) selectedGrades.push(g);
       document.getElementById("customWordInput").value = ""; document.getElementById("customPhoneticInput").value = ""; document.getElementById("customHintInput").value = "";
       openWordSettingsModal(); document.getElementById("customWordMsg").textContent = `已新增「${w}」至 ${g} 年級`;
-      await submitWordToInbox({ grade: g, word: w, phonetic, hint }); renderTeacher();
+      await submitWordToInbox({ grade: g, phonicsGroup: pg, word: w, phonetic, hint }); renderTeacher();
     };
 
     channel.onmessage = (e) => { if (fbDb) return; const msg = e.data; if (msg.type === "STATE_UPDATE" && ROLE === "student" && msg.room === currentRoom) { state = normalizeState(msg.payload); renderStudent(); } else handleStudentEvent(msg); };
