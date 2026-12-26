@@ -32,6 +32,7 @@
     .audio-toggle {
       border: 2px solid var(--border); background: #fff; color: var(--muted);
       border-radius: 999px; padding: 4px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
     }
     .audio-toggle.on { background: #e6f7f5; border-color: var(--secondary); color: #0f766e; }
     .audio-toggle.muted { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
@@ -59,9 +60,9 @@
     .phonics-pill {
       border: 2px solid var(--border); background: #fff; color: var(--text);
       border-radius: 999px; padding: 6px 12px; font-size: 0.86rem; font-weight: 700;
-      cursor: pointer; transition: all 0.12s ease; touch-action: manipulation;
+      cursor: pointer; transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease; touch-action: manipulation;
     }
-    .phonics-pill:hover { border-color: var(--primary); }
+    .phonics-pill:hover { border-color: var(--primary); background: #fff7f2; }
     .phonics-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
     .phonics-pill.mix-btn { border-color: var(--secondary); color: #0f766e; background: #f0fdfa; }
     .phonics-pill.mix-btn.active { background: var(--secondary); border-color: var(--secondary); color: #fff; }
@@ -87,15 +88,20 @@
     .tag-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
     .btn {
       border: none; border-radius: 12px; padding: 8px 14px; font-weight: 700;
-      cursor: pointer; transition: transform 0.08s ease, background 0.15s ease; font-size: 0.92rem; touch-action: manipulation;
+      cursor: pointer; transition: background-color 0.12s ease, border-color 0.12s ease, opacity 0.12s ease;
+      font-size: 0.92rem; touch-action: manipulation;
     }
-    .btn:active { transform: scale(0.97); }
+    .btn:active { opacity: 0.88; }
+    .btn:focus-visible, .phonics-pill:focus-visible, .audio-toggle:focus-visible {
+      outline: 3px solid rgba(255, 122, 89, 0.45); outline-offset: 2px;
+    }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
     .btn-secondary { background: var(--secondary); color: #fff; }
     .btn-accent { background: var(--accent); color: #2d3142; }
     .btn-outline { background: #fff; border: 2px solid var(--border); color: var(--text); }
+    .btn-outline:hover:not(:disabled) { border-color: #d6c7ad; background: #fffaf2; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-bingo {
       background: linear-gradient(135deg, #f59e0b, #ff7a59); color: #fff; font-size: 1.25rem;
@@ -104,10 +110,10 @@
     }
     @keyframes pulseBingo { from { transform: scale(1); } to { transform: scale(1.04); } }
     @keyframes focalZoomIn {
-      from { transform: scale(0.94); opacity: 0.85; }
-      to { transform: scale(1); opacity: 1; }
+      from { opacity: 0.92; }
+      to { opacity: 1; }
     }
-    .focal-enter { animation: focalZoomIn 0.22s ease-out both; }
+    .focal-enter { animation: focalZoomIn 0.18s ease-out both; }
     .mask-stage { background: #fffaf2; border: 2px dashed var(--accent); border-radius: 16px; padding: 16px; text-align: center; margin: 12px 0; }
     .curtain-stage {
       background: linear-gradient(135deg, #2d3142, #3f4663);
@@ -145,9 +151,8 @@
     .status-banner.FINISHED { background: #fef3c7; border: 2px solid #f59e0b; color: #92400e; }
     .countdown-giant {
       font-size: 4.2rem; font-weight: 900; color: var(--primary-dark);
-      line-height: 1.1; margin: 12px 0; animation: popScale 0.5s ease;
+      line-height: 1.1; margin: 12px 0;
     }
-    @keyframes popScale { from { transform: scale(0.75); opacity: 0.6; } to { transform: scale(1); opacity: 1; } }
     .player-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .player-chip {
       display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
@@ -184,25 +189,19 @@
       animation: linePulse 0.9s ease-in-out infinite alternate;
     }
     @keyframes linePulse {
-      from { transform: scale(1); box-shadow: 0 0 0 2px #f59e0b; }
-      to { transform: scale(1.06); box-shadow: 0 0 14px rgba(245, 158, 11, 0.85); }
+      from { box-shadow: 0 0 0 2px #f59e0b; }
+      to { box-shadow: 0 0 12px rgba(245, 158, 11, 0.75); }
     }
     .bingo-banner { margin-bottom: 10px; padding: 8px 12px; border-radius: 12px; text-align: center; font-weight: 800; background: #f3f4f6; color: var(--muted); }
     .bingo-banner.win {
       background: linear-gradient(135deg, #fef3c7, #fde68a);
       border: 2px solid #f59e0b; color: #92400e;
-      animation: pulseBingo 0.9s infinite alternate;
     }
     .line-toast {
       position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
       background: linear-gradient(135deg, #ff7a59, #f59e0b); color: #fff;
       padding: 12px 24px; border-radius: 999px; font-weight: 900; font-size: 1.05rem;
       box-shadow: 0 10px 28px rgba(224, 93, 59, 0.35); z-index: 80;
-      animation: toastPop 0.35s ease;
-    }
-    @keyframes toastPop {
-      from { transform: translate(-50%, -16px) scale(0.9); opacity: 0; }
-      to { transform: translate(-50%, 0) scale(1); opacity: 1; }
     }
     body.calm-motion .btn-bingo,
     body.calm-motion .countdown-giant,
@@ -254,6 +253,44 @@
       min-width: 96px; padding: 12px 18px; font-size: 1.15rem; font-weight: 800; letter-spacing: 0.06em;
       border: 2px solid #f59e0b; box-shadow: 0 3px 8px rgba(245, 158, 11, 0.2);
     }
+    .room-card.compact {
+      padding: 10px 16px; gap: 10px;
+    }
+    .drawer-box {
+      border: 1px solid var(--border); border-radius: 12px; background: #fffaf2;
+      margin-bottom: 12px; overflow: hidden;
+    }
+    .drawer-toggle {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 9px 12px; background: transparent; border: none;
+      color: var(--text); font-weight: 800; font-size: 0.9rem; cursor: pointer;
+      text-align: left; transition: background-color 0.12s ease;
+    }
+    .drawer-toggle:hover { background: #fff3e0; }
+    .drawer-body { padding: 10px 12px; border-top: 1px solid var(--border); }
+    .drawer-body.hidden { display: none; }
+    .roster-summary {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .qr-box { cursor: zoom-in; }
+    .qr-lightbox-backdrop {
+      position: fixed; inset: 0; background: rgba(45, 49, 66, 0.78);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px; z-index: 90;
+    }
+    .qr-lightbox-card {
+      background: #fff; border-radius: 24px; padding: 24px 28px;
+      text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      border: 3px solid var(--accent); max-width: 92vw;
+    }
+    .qr-lightbox-card canvas, .qr-lightbox-card img {
+      width: min(360px, 72vw); height: min(360px, 72vw);
+      display: block; margin: 12px auto; border-radius: 12px;
+    }
+    .qr-lightbox-pin {
+      font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 900;
+      letter-spacing: 0.16em; color: var(--primary-dark); line-height: 1.1;
+    }
   </style>
 </head>
 <body>
@@ -266,9 +303,6 @@
         <span class="badge warn" id="syncBadge">連線中…</span>
       </div>
       <div class="audio-bar">
-        <button class="audio-toggle on" id="sndBuzzBtn" type="button">搶答音</button>
-        <button class="audio-toggle on" id="sndLineBtn" type="button">連線音</button>
-        <button class="audio-toggle on" id="sndBingoBtn" type="button">BINGO音</button>
         <button class="audio-toggle" id="sndMuteBtn" type="button">靜音：關</button>
         <button class="audio-toggle" id="motionToggleBtn" type="button">動畫：跳動中</button>
         <button class="btn btn-outline hidden" id="teacherLogoutBtn" type="button" style="padding:5px 10px; font-size:0.82rem;">登出</button>
@@ -314,6 +348,18 @@
     <div id="teacherRoot" class="hidden"></div>
     <div id="studentRoot" class="hidden"></div>
 
+    <div class="qr-lightbox-backdrop hidden" id="qrLightboxModal" role="dialog" aria-modal="true" aria-label="QR Code 放大預覽">
+      <div class="qr-lightbox-card">
+        <div class="small" style="font-weight:800; color:#9a3412;">請學生掃描加入拼字賓果</div>
+        <div class="qr-lightbox-pin" id="qrLightboxPin">------</div>
+        <canvas id="qrLightboxCanvas" width="360" height="360"></canvas>
+        <img id="qrLightboxImg" class="hidden" alt="QR Code 放大圖" />
+        <div id="qrLightboxFallback" class="hidden small" style="margin:12px 0;">QR 載入失敗，請學生直接輸入上方 6 碼房號</div>
+        <div class="toolbar" style="margin-top:12px;">
+          <button class="btn btn-primary" id="closeQrLightboxBtn" type="button" style="padding:10px 24px;">關閉放大（Esc）</button>
+        </div>
+      </div>
+    </div>
     <div class="modal-backdrop hidden" id="wordSettingsModal" role="dialog" aria-modal="true" aria-labelledby="wordModalTitle">
       <div class="modal-card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -367,7 +413,6 @@
     const STUDENT_BG_STANDBY_MS = 5 * 60 * 1000;
     const STUDENT_FINISHED_STANDBY_MS = 2 * 60 * 1000;
 
-    // 難度只管秒數與語速，不綁定遮罩模式／中文提示／音標
     const DIFFICULTY_PRESETS = {
       basic: { label: "基礎", seconds: 12, speechRate: 0.75 },
       intermediate: { label: "中等", seconds: 10, speechRate: 0.85 },
@@ -451,7 +496,8 @@
     const ROLE = params.get("role") === "student" ? "student" : "teacher";
     const URL_ROOM = (params.get("room") || "").trim();
 
-    let fbDb = null, fbAuth = null, currentUid = null, roomExpired = false, unsubs = [];
+    let fbDb = null, fbAuth = null, currentUid = null, roomExpired = false, unsubs = [], qrRenderedRoom = "";
+    let isRoomCardCollapsed = false, isTagDrawerOpen = false, isAdvancedOpen = false, isRosterExpanded = false;
     let wordDbLoaded = false, teacherBooted = false;
     let isStandby = false, standbyReason = "", bgStandbyTimer = null, endStandbyTimer = null;
     let playersMap = {};
@@ -588,8 +634,8 @@
     }
 
     let selectedGrades = [3];
-    let selectedPhonicsTags = []; // 空陣列 = 混抽（全部）
-    let phonicsFilterLogic = "OR"; // OR（聯集預設） / AND（交集）
+    let selectedPhonicsTags = [];
+    let phonicsFilterLogic = "OR";
     let currentDifficulty = "basic";
     let currentWordObj = null;
     let maskedIndices = [];
@@ -610,7 +656,35 @@
     let studentName = (localStorage.getItem("bingo_name") || "").trim();
     let myBoard = [], myMarks = new Set(), myBoardRoundId = 0;
 
-    function clearTimers() { clearInterval(answerTimer); answerTimer = null; clearInterval(retryTimer); retryTimer = null; clearInterval(startTimer); startTimer = null; }
+    function clearTimers() { clearInterval(answerTimer); answerTimer = null; clearInterval(retryTimer); retryTimer = null; clearInterval(startTimer); startTimer = null; if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }
+    async function openQrLightbox(room, joinUrl) {
+      const modal = document.getElementById("qrLightboxModal");
+      const pinEl = document.getElementById("qrLightboxPin");
+      const canvas = document.getElementById("qrLightboxCanvas");
+      const imgEl = document.getElementById("qrLightboxImg");
+      const fallbackEl = document.getElementById("qrLightboxFallback");
+      if (!modal || !canvas) return;
+      if (pinEl) pinEl.textContent = room || "";
+      modal.classList.remove("hidden");
+      if (typeof QRCode !== "undefined" && typeof QRCode.toCanvas === "function") {
+        try {
+          canvas.classList.remove("hidden"); imgEl?.classList.add("hidden"); fallbackEl?.classList.add("hidden");
+          await QRCode.toCanvas(canvas, joinUrl, { width: 360, margin: 2, color: { dark: "#2d3142", light: "#ffffff" } });
+          return;
+        } catch (e) {}
+      }
+      if (imgEl) {
+        canvas.classList.add("hidden"); imgEl.classList.remove("hidden");
+        imgEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=8&data=${encodeURIComponent(joinUrl)}`;
+        imgEl.onerror = () => { imgEl.classList.add("hidden"); fallbackEl?.classList.remove("hidden"); };
+        return;
+      }
+      canvas.classList.add("hidden"); fallbackEl?.classList.remove("hidden");
+    }
+    function closeQrLightbox() {
+      const modal = document.getElementById("qrLightboxModal");
+      if (modal) modal.classList.add("hidden");
+    }
     function loadScriptWithFallback(urls) {
       return new Promise((resolve) => {
         let idx = 0;
@@ -698,7 +772,6 @@
       return vowelIndices.length > 0 ? vowelIndices : [Math.min(1, word.length - 1)];
     }
 
-    // 正規化單字標籤：優先讀 word.tags -> word.phonicsGroup -> 依拼寫/chunkMasks/syllables 推導備援標籤
     function deriveFallbackTags(wordObj) {
       const derived = new Set();
       const lower = String(wordObj?.word || "").toLowerCase();
@@ -728,13 +801,7 @@
       return deriveFallbackTags(wordObj);
     }
 
-    function getWordPhonicsGroup(wordObj) {
-      const tags = getWordTags(wordObj);
-      return tags[0] || "all";
-    }
-    function getPhonicsGroupMeta(id) {
-      return PHONICS_GROUPS.find(p => p.id === id) || null;
-    }
+    function getPhonicsGroupMeta(id) { return PHONICS_GROUPS.find(p => p.id === id) || null; }
     function formatPhonicsLabel(groupObj) {
       if (!groupObj) return "混抽（全部）";
       return groupObj.sample ? `${groupObj.label}（${groupObj.sample}）` : groupObj.label;
@@ -752,7 +819,6 @@
       const answerText = String(expectedAnswer || "").trim().toLowerCase();
       if (!answerText) return [];
       const maskMode = state.maskPresetMode || "onset";
-
       const candidates = (poolWords || [])
         .filter(w => w && w.word && w.word.toLowerCase() !== String(targetWordObj.word || "").toLowerCase())
         .map(w => {
@@ -762,10 +828,8 @@
           return { text: getExpectedAnswer(w.word, m, []).toLowerCase(), sharesTag };
         })
         .filter(x => x.text && x.text !== answerText);
-
       const sameGroup = shuffle(candidates.filter(x => x.sharesTag));
       const farGroup = shuffle(candidates.filter(x => !x.sharesTag));
-
       const picked = [];
       const usedTexts = new Set([answerText]);
       const takeUnique = (list, n, kind) => {
@@ -777,11 +841,9 @@
           n--;
         }
       };
-
       takeUnique(sameGroup, 2, "same_group");
       takeUnique(farGroup, 3 - picked.length, "far_group");
       if (picked.length < 3) takeUnique(sameGroup, 3 - picked.length, "same_group");
-
       const fallbackPool = answerText.length === 1
         ? ["b", "p", "d", "t", "m", "n", "s", "k", "a", "e", "i", "o", "u"]
         : ["sh", "ch", "th", "br", "pr", "ai", "ee", "oa", "ar", "or"];
@@ -791,7 +853,6 @@
         usedTexts.add(fb);
         picked.push({ id: `fb_${picked.length + 1}`, label: fb, kind: "fallback", isCorrect: false });
       }
-
       const options = [{ id: "correct", label: answerText, kind: "correct", isCorrect: true }, ...picked];
       return shuffle(options).map((o, i) => ({ ...o, id: `c_${i}` }));
     }
@@ -940,7 +1001,7 @@
         winner: null, countdown: 0, lockedSeats: [], usedWords: nextUsed, lastFeedback: "題目已同步（等待開放搶答）"
       };
       broadcastState(); renderTeacher();
-      if (autoSpeak) speak(wordObj.word);
+      if (autoSpeak) requestAnimationFrame(() => setTimeout(() => speak(wordObj.word), 60));
     }
 
     function startGameWithCountdown() {
@@ -1028,29 +1089,45 @@
       const wordBankRef = getWordBankRefText();
 
       root.innerHTML = `
-        <div class="room-card">
-          <div>
-            <div class="small" style="font-weight:700; color:#9a3412;">房間代碼｜第 ${state.roundId} 局</div>
-            <div class="room-pin">${currentRoom}</div>
-            <div class="toolbar" style="justify-content:flex-start; margin-top:10px;">
-              <button class="btn btn-primary" id="copyUrlBtn" type="button">複製學生端網址</button>
-              <button class="btn btn-outline" id="openStudentTabBtn" type="button">開啟學生端視窗</button>
-              <button class="btn btn-outline" id="openWordSettingsBtn" type="button">詞庫設定（${selectedGrades.join(",")}年級）</button>
-              <button class="btn btn-outline" id="newRoomBtn" type="button">換新房間碼</button>
+        <div class="room-card ${isRoomCardCollapsed ? "compact" : ""}">
+          <div style="flex:1; min-width:220px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <div>
+                <span class="small" style="font-weight:700; color:#9a3412;">房間代碼｜第 ${state.roundId} 局</span>
+                ${isRoomCardCollapsed ? `<span class="badge ok" style="margin-left:6px; font-size:0.9rem; letter-spacing:0.1em;">${currentRoom}</span>` : ""}
+              </div>
+              <button class="btn btn-outline" id="toggleRoomCardBtn" type="button" style="padding:4px 10px; font-size:0.8rem;">${isRoomCardCollapsed ? "展開房號／QR" : "收合房號列"}</button>
             </div>
-            <div class="small" id="copyMsg" style="margin-top:6px; color:var(--success); font-weight:700;"></div>
+            ${isRoomCardCollapsed ? "" : `
+              <div class="room-pin">${currentRoom}</div>
+              <div class="toolbar" style="justify-content:flex-start; margin-top:10px;">
+                <button class="btn btn-primary" id="copyUrlBtn" type="button">複製學生端網址</button>
+                <button class="btn btn-outline" id="openStudentTabBtn" type="button">開啟學生端視窗</button>
+                <button class="btn btn-outline" id="openWordSettingsBtn" type="button">詞庫設定（${selectedGrades.join(",")}年級）</button>
+                <button class="btn btn-outline" id="newRoomBtn" type="button">換新房間碼</button>
+              </div>
+              <div class="small" id="copyMsg" style="margin-top:6px; color:var(--success); font-weight:700;"></div>
+            `}
           </div>
-          <div class="qr-box">
-            <canvas id="qrCanvas" width="136" height="136"></canvas>
-            <img id="qrImg" class="hidden" alt="QR Code" />
-            <div id="qrFallback" class="hidden small" style="text-align:center; max-width:140px; word-break:break-all;"><div><strong>房號 ${currentRoom}</strong></div><div>QR 載入失敗，請用左側複製連結</div></div>
-            <span class="small">房間 ${currentRoom}</span>
-          </div>
+          ${isRoomCardCollapsed ? "" : `
+            <div class="qr-box" id="qrZoomTrigger" title="點擊放大 QR Code 投影給全班掃描">
+              <canvas id="qrCanvas" width="136" height="136"></canvas>
+              <img id="qrImg" class="hidden" alt="QR Code" />
+              <div id="qrFallback" class="hidden small" style="text-align:center; max-width:140px; word-break:break-all;"><div><strong>房號 ${currentRoom}</strong></div><div>QR 載入失敗，請用左側複製連結</div></div>
+              <span class="small" style="font-weight:700; color:var(--primary-dark);">🔍 點擊放大投影</span>
+            </div>
+          `}
         </div>
 
         <div class="panel" style="margin-bottom:16px;">
-          <h2><span>線上學生名單（已連線：${playersList.length} 人）</span><span class="small">${state.phase === "LOBBY" ? "確認人數齊全後，按下方「開始遊戲」" : "可隨時移除異常佔位座號"}</span></h2>
-          ${playersList.length === 0 ? `<div class="small">目前尚無學生進入房間，請學生掃描 QR Code 或輸入房間代碼。</div>` : `<div class="player-list">${playersList.map(p => `<span class="player-chip"><span>${p.seat}${p.name ? `・${p.name}` : ""}</span><button class="kick-btn" type="button" title="釋放／移除此座號" data-kick="${p.key}">×</button></span>`).join("")}</div>`}
+          <h2 class="roster-summary">
+            <span>線上學生名單（已連線：${playersList.length} 人）</span>
+            <span style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="small">${state.phase === "LOBBY" ? "確認人數齊全後，按下方「開始遊戲」" : "可隨時移除異常佔位座號"}</span>
+              ${playersList.length > 8 ? `<button class="btn btn-outline" id="toggleRosterBtn" type="button" style="padding:4px 10px; font-size:0.8rem;">${isRosterExpanded ? "收合名單" : "展開名單"}</button>` : ""}
+            </span>
+          </h2>
+          ${playersList.length === 0 ? `<div class="small">目前尚無學生進入房間，請學生掃描 QR Code 或輸入房間代碼。</div>` : (playersList.length > 8 && !isRosterExpanded ? `<div class="small">已自動折疊（${playersList.length} 人在線），點右上角「展開名單」檢視或移除座號。</div>` : `<div class="player-list">${playersList.map(p => `<span class="player-chip"><span>${p.seat}${p.name ? `・${p.name}` : ""}</span><button class="kick-btn" type="button" title="釋放／移除此座號" data-kick="${p.key}">×</button></span>`).join("")}</div>`)}
         </div>
 
         ${state.phase === "FINISHED" ? `
@@ -1075,54 +1152,65 @@
             <span class="small">剩餘題數：${unusedWords.length}</span>
           </h2>
 
-          <div class="phonics-pills-wrap">
-            <div class="phonics-pills-header">
-              <span class="small"><strong>發音分類標籤（支援多選）：</strong>點「混抽（全部）」可一鍵清空篩選</span>
-              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <span class="small">目前：<strong>${isMixed ? "混抽（全部）" : `已選 ${selectedPhonicsTags.length} 個標籤`}</strong></span>
+          <div class="drawer-box">
+            <button type="button" class="drawer-toggle" id="toggleTagDrawerBtn">
+              <span>發音標籤篩選：${isMixed ? "混抽（全部）" : `已選 ${selectedPhonicsTags.length} 個標籤（${phonicsFilterLogic}）`}</span>
+              <span class="small">${isTagDrawerOpen ? "▲ 收合" : "▼ 展開篩選"}</span>
+            </button>
+            <div class="drawer-body ${isTagDrawerOpen ? "" : "hidden"}">
+              <div class="phonics-pills-header" style="margin-bottom:8px;">
+                <span class="small">點「混抽（全部）」可一鍵清空篩選</span>
                 <div class="logic-switch" role="group" aria-label="篩選邏輯">
                   <button type="button" class="logic-btn ${phonicsFilterLogic === "OR" ? "active" : ""}" data-logic="OR" title="包含任一已選標籤">聯集 OR</button>
                   <button type="button" class="logic-btn ${phonicsFilterLogic === "AND" ? "active" : ""}" data-logic="AND" title="同時包含所有已選標籤">交集 AND</button>
                 </div>
               </div>
+              <div class="phonics-pills" role="group" aria-label="發音分類">
+                <button type="button" class="phonics-pill mix-btn ${isMixed ? "active" : ""}" id="mixAllPhonicsBtn">混抽（全部）</button>
+                ${PHONICS_GROUPS.map(p => `
+                  <button
+                    type="button"
+                    class="phonics-pill ${selectedPhonicsTags.includes(p.id) ? "active" : ""}"
+                    data-phonics-pill="${p.id}"
+                    title="${formatPhonicsLabel(p)}"
+                  >${p.label}</button>
+                `).join("")}
+              </div>
+              ${isMixed ? `<div class="mix-hint" style="margin-top:8px;">目前：混抽模式（跨年級／跨發音群組抽題，相容舊詞庫）。</div>` : `<div class="mix-hint" style="margin-top:8px;">目前篩選：${selectedPhonicsTags.map(id => getPhonicsGroupMeta(id)?.label || id).join(phonicsFilterLogic === "AND" ? " 且 " : " 或 ")}（點上方「混抽（全部）」可一鍵回混抽）</div>`}
             </div>
-            <div class="phonics-pills" role="group" aria-label="發音分類">
-              <button type="button" class="phonics-pill mix-btn ${isMixed ? "active" : ""}" id="mixAllPhonicsBtn">混抽（全部）</button>
-              ${PHONICS_GROUPS.map(p => `
-                <button
-                  type="button"
-                  class="phonics-pill ${selectedPhonicsTags.includes(p.id) ? "active" : ""}"
-                  data-phonics-pill="${p.id}"
-                  title="${formatPhonicsLabel(p)}"
-                >${p.label}</button>
-              `).join("")}
-            </div>
-            ${isMixed ? `<div class="mix-hint">目前：混抽模式（跨年級／跨發音群組抽題，相容舊詞庫）。</div>` : `<div class="mix-hint">目前篩選：${selectedPhonicsTags.map(id => getPhonicsGroupMeta(id)?.label || id).join(phonicsFilterLogic === "AND" ? " 且 " : " 或 ")}（點上方「混抽（全部）」可一鍵回混抽）</div>`}
           </div>
 
-          <div class="control-row">
-            <label class="small"><strong>難度（秒數／語速）：</strong>
-              <select class="select" id="difficultySelect">
-                ${Object.entries(DIFFICULTY_PRESETS).map(([k, v]) => `<option value="${k}" ${currentDifficulty === k ? "selected" : ""}>${v.label}（${v.seconds} 秒）</option>`).join("")}
-              </select>
-            </label>
-            <label class="small"><strong>獲勝連線數：</strong>
-              <select class="select" id="targetLinesSelect">
-                ${Array.from({ length: 5 }, (_, i) => i + 1).map(n => `<option value="${n}" ${state.targetLines === n ? "selected" : ""}>${n} 條連線</option>`).join("")}
-              </select>
-            </label>
-            <button class="btn ${state.maskEnabled ? "btn-secondary" : "btn-outline"}" id="toggleMaskEnabledBtn" type="button">
-              預設遮罩：${state.maskEnabled ? "開" : "關"}
+          <div class="drawer-box">
+            <button type="button" class="drawer-toggle" id="toggleAdvancedBtn">
+              <span>進階出題設定：${preset.label}（${preset.seconds}秒）・${state.targetLines}條連線・遮罩${state.maskEnabled ? "開" : "關"}</span>
+              <span class="small">${isAdvancedOpen ? "▲ 收合" : "▼ 展開設定"}</span>
             </button>
-            <button class="btn ${state.showHint ? "btn-secondary" : "btn-outline"}" id="toggleShowHintBtn" type="button">
-              中文提示：${state.showHint ? "開" : "關"}
-            </button>
-            <button class="btn ${state.showPhonetic ? "btn-secondary" : "btn-outline"}" id="toggleShowPhoneticBtn" type="button" title="預設關閉，避免低中年級 CVC 單字洩題">
-              音標顯示：${state.showPhonetic ? "開" : "關"}
-            </button>
-            <button class="btn ${state.softRetryHint ? "btn-secondary" : "btn-outline"}" id="toggleSoftRetryBtn" type="button">
-              答錯給提示再重搶：${state.softRetryHint ? "開" : "關"}
-            </button>
+            <div class="drawer-body ${isAdvancedOpen ? "" : "hidden"}">
+              <div class="control-row" style="margin-bottom:0; border:none; padding:0;">
+                <label class="small"><strong>難度（秒數／語速）：</strong>
+                  <select class="select" id="difficultySelect">
+                    ${Object.entries(DIFFICULTY_PRESETS).map(([k, v]) => `<option value="${k}" ${currentDifficulty === k ? "selected" : ""}>${v.label}（${v.seconds} 秒）</option>`).join("")}
+                  </select>
+                </label>
+                <label class="small"><strong>獲勝連線數：</strong>
+                  <select class="select" id="targetLinesSelect">
+                    ${Array.from({ length: 5 }, (_, i) => i + 1).map(n => `<option value="${n}" ${state.targetLines === n ? "selected" : ""}>${n} 條連線</option>`).join("")}
+                  </select>
+                </label>
+                <button class="btn ${state.maskEnabled ? "btn-secondary" : "btn-outline"}" id="toggleMaskEnabledBtn" type="button">
+                  預設遮罩：${state.maskEnabled ? "開" : "關"}
+                </button>
+                <button class="btn ${state.showHint ? "btn-secondary" : "btn-outline"}" id="toggleShowHintBtn" type="button">
+                  中文提示：${state.showHint ? "開" : "關"}
+                </button>
+                <button class="btn ${state.showPhonetic ? "btn-secondary" : "btn-outline"}" id="toggleShowPhoneticBtn" type="button" title="預設關閉，避免低中年級 CVC 單字洩題">
+                  音標顯示：${state.showPhonetic ? "開" : "關"}
+                </button>
+                <button class="btn ${state.softRetryHint ? "btn-secondary" : "btn-outline"}" id="toggleSoftRetryBtn" type="button">
+                  答錯給提示再重搶：${state.softRetryHint ? "開" : "關"}
+                </button>
+              </div>
+            </div>
           </div>
 
           ${state.phase === "COUNTDOWN_START" ? `
@@ -1187,12 +1275,37 @@
         </div>
       `;
 
-      renderQrCode(document.getElementById("qrCanvas"), document.getElementById("qrImg"), joinUrl, document.getElementById("qrFallback"));
-      document.getElementById("copyUrlBtn").onclick = async () => { try { await navigator.clipboard.writeText(joinUrl); document.getElementById("copyMsg").textContent = "已複製學生端網址！"; } catch (e) { prompt("複製網址：", joinUrl); } };
-      document.getElementById("openStudentTabBtn").onclick = () => window.open(joinUrl, "_blank");
-      document.getElementById("openWordSettingsBtn").onclick = openWordSettingsModal;
-      document.getElementById("newRoomBtn").onclick = async () => {
-        clearTimers(); clearStandbyTimers(); currentRoom = generateRoomPin(); sessionStorage.setItem("bingo_active_room", currentRoom); playersMap = {};
+      if (!isRoomCardCollapsed) {
+        const qrCanvas = document.getElementById("qrCanvas");
+        if (qrCanvas && qrRenderedRoom !== currentRoom) {
+          renderQrCode(qrCanvas, document.getElementById("qrImg"), joinUrl, document.getElementById("qrFallback"));
+          qrRenderedRoom = currentRoom;
+        }
+        const qrZoomTrigger = document.getElementById("qrZoomTrigger");
+        if (qrZoomTrigger) qrZoomTrigger.onclick = () => openQrLightbox(currentRoom, joinUrl);
+      }
+      const toggleRoomCardBtn = document.getElementById("toggleRoomCardBtn");
+      if (toggleRoomCardBtn) toggleRoomCardBtn.onclick = () => {
+        isRoomCardCollapsed = !isRoomCardCollapsed;
+        if (!isRoomCardCollapsed) qrRenderedRoom = "";
+        renderTeacher();
+      };
+      const toggleRosterBtn = document.getElementById("toggleRosterBtn");
+      if (toggleRosterBtn) toggleRosterBtn.onclick = () => { isRosterExpanded = !isRosterExpanded; renderTeacher(); };
+      const toggleTagDrawerBtn = document.getElementById("toggleTagDrawerBtn");
+      if (toggleTagDrawerBtn) toggleTagDrawerBtn.onclick = () => { isTagDrawerOpen = !isTagDrawerOpen; renderTeacher(); };
+      const toggleAdvancedBtn = document.getElementById("toggleAdvancedBtn");
+      if (toggleAdvancedBtn) toggleAdvancedBtn.onclick = () => { isAdvancedOpen = !isAdvancedOpen; renderTeacher(); };
+
+      const copyUrlBtn = document.getElementById("copyUrlBtn");
+      if (copyUrlBtn) copyUrlBtn.onclick = async () => { try { await navigator.clipboard.writeText(joinUrl); document.getElementById("copyMsg").textContent = "已複製學生端網址！"; } catch (e) { prompt("複製網址：", joinUrl); } };
+      const openStudentTabBtn = document.getElementById("openStudentTabBtn");
+      if (openStudentTabBtn) openStudentTabBtn.onclick = () => window.open(joinUrl, "_blank");
+      const openWordSettingsBtn = document.getElementById("openWordSettingsBtn");
+      if (openWordSettingsBtn) openWordSettingsBtn.onclick = openWordSettingsModal;
+      const newRoomBtn = document.getElementById("newRoomBtn");
+      if (newRoomBtn) newRoomBtn.onclick = async () => {
+        clearTimers(); clearStandbyTimers(); currentRoom = generateRoomPin(); qrRenderedRoom = ""; sessionStorage.setItem("bingo_active_room", currentRoom); playersMap = {};
         state = { ...state, room: currentRoom, roundId: 1, calledLetters: [], lockedSeats: [], winners: [], finishedAt: 0, winner: null, countdown: 0, phase: "LOBBY", maskCurtainActive: false, clueIndices: [], retryHintText: "", choiceOptions: [], usedWords: [], lastFeedback: "已建立新房間，等候學生進入" };
         await writeRoomMeta(currentRoom); subscribeRoom(currentRoom); broadcastState(); renderTeacher();
       };
@@ -1534,13 +1647,13 @@
       root.querySelectorAll("[data-pick]").forEach(btn => btn.onclick = () => sendStudentEvent({ type: "CALL_LETTER", seat: mySeat, letter: btn.dataset.pick }));
     }
 
-    document.getElementById("sndBuzzBtn").onclick = () => { audioPrefs.buzz = !audioPrefs.buzz; saveAudioPrefs(); };
-    document.getElementById("sndLineBtn").onclick = () => { audioPrefs.line = !audioPrefs.line; saveAudioPrefs(); };
-    document.getElementById("sndBingoBtn").onclick = () => { audioPrefs.bingo = !audioPrefs.bingo; saveAudioPrefs(); };
     document.getElementById("sndMuteBtn").onclick = () => { audioPrefs.muted = !audioPrefs.muted; saveAudioPrefs(); };
     document.getElementById("motionToggleBtn").onclick = () => { audioPrefs.reducedMotion = !audioPrefs.reducedMotion; saveAudioPrefs(); };
     applyMotionClass(); renderAudioBar();
 
+    document.getElementById("closeQrLightboxBtn").onclick = closeQrLightbox;
+    document.getElementById("qrLightboxModal").onclick = (e) => { if (e.target.id === "qrLightboxModal") closeQrLightbox(); };
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeQrLightbox(); });
     document.getElementById("closeWordModalBtn").onclick = () => document.getElementById("wordSettingsModal").classList.add("hidden");
     document.getElementById("clearUsedBtn").onclick = () => { state.usedWords = []; state.lastFeedback = "已清除已出紀錄"; broadcastState(); openWordSettingsModal(); renderTeacher(); };
     document.getElementById("exportSubmissionsBtn").onclick = () => { exportSubmissionsJson().catch(() => { const msgEl = document.getElementById("customWordMsg"); if (msgEl) msgEl.textContent = "匯出失敗，請檢查 Firebase 權限或網路。"; }); };
