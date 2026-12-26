@@ -949,7 +949,7 @@
       if (wordDbLoaded) return;
       const dbBadge = document.getElementById("dbBadge");
       try {
-        const res = await fetch("./words.json?v=" + Date.now());
+        const res = await fetch("./words.json?v=2.2.0&t=" + Date.now());
         if (!res.ok) throw new Error();
         const data = await res.json();
         if (data && Array.isArray(data.grades) && data.grades.length > 0) {

@@ -1,5 +1,5 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "curriculumStandard": "台灣教育部十二年國教英語文領綱（國小一至六年級分級）",
   "description": "英文拼字與音韻覺識遊戲教師端分級詞庫",
   "grades": [
@@ -16390,6 +16390,68 @@
           ]
         }
       ]
+    }
+  ],
+  "publisherAlignment": {
+    "strategy": "cross-publisher-union-with-9-phonics-groups",
+    "recommendedPreset": "kangxuan-aligned-with-hanlin-contrast-support",
+    "publishers": [
+      {
+        "publisher": "康軒 (Kangxuan)",
+        "grades": "3上-6下",
+        "highlights": [
+          "3上 ABCs",
+          "3下 CVC rimes (-ad/-at, -en/-et, -ig/-it, -ot/-ox, -ug/-un)",
+          "4上 Magic E (V/V_e)",
+          "4下 H Brothers & th/ng/nk/wh/ph/sh/ch",
+          "5上 Vowel Teams",
+          "5下 Blends",
+          "6上 R-controlled & Diphthongs",
+          "6下 Silent letters & hard/soft c, g"
+        ]
+      },
+      {
+        "publisher": "翰林 (Hanlin)",
+        "grades": "3上-6下",
+        "highlights": [
+          "3上 ABCs",
+          "3下 CVC rimes (-ad/-at, -ed/-et, -ig/-ick, -op/-ot, -ub/-ut)",
+          "4上 Initial consonants contrast",
+          "4下 Short/Long vowel contrast",
+          "5上 Vowel Teams",
+          "5下 The H Brothers & voiced/voiceless th",
+          "6上 R-controlled & Diphthongs",
+          "6下 Blends & Short/Long Vowels review"
+        ]
+      }
+    ]
+  },
+  "sourceRefs": [
+    {
+      "id": "kx-3u-6d",
+      "publisher": "康軒",
+      "series": "國小英語 Phonics",
+      "grades": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "verified": true,
+      "notes": "依據 3上～6下 Phonics 截圖整理"
+    },
+    {
+      "id": "hl-3u-6d",
+      "publisher": "翰林",
+      "series": "國小英語 Phonics",
+      "grades": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "verified": true,
+      "notes": "依據 3上～6下 Phonics 截圖整理"
     }
   ]
 }
