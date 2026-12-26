@@ -40,14 +40,30 @@
     .badge.ok { background: #e6f7f5; color: var(--success); }
     .badge.warn { background: #fff4d6; color: #b45309; }
     .badge.err { background: #fee2e2; color: #991b1b; }
+    .badge.ref { background: #f1f5f9; color: #475569; }
     .panel { background: var(--card); border: 2px solid var(--border); border-radius: 20px; padding: 18px 20px; box-shadow: var(--shadow); }
     .panel h2 { margin: 0 0 12px; font-size: 1.05rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .title-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .grade-checks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .grade-chip {
       display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
       border-radius: 999px; border: 2px solid var(--border); background: #fff; font-weight: 700; font-size: 0.88rem; cursor: pointer; user-select: none;
     }
     .grade-chip.checked { background: #fff1e6; border-color: var(--primary); color: var(--primary-dark); }
+    .phonics-pills-wrap {
+      display: flex; flex-direction: column; gap: 8px;
+      margin-bottom: 12px; padding: 10px 12px; background: #fffaf2; border: 1px solid var(--border); border-radius: 12px;
+    }
+    .phonics-pills-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .phonics-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .phonics-pill {
+      border: 2px solid var(--border); background: #fff; color: var(--text);
+      border-radius: 999px; padding: 6px 12px; font-size: 0.86rem; font-weight: 700;
+      cursor: pointer; transition: all 0.12s ease; touch-action: manipulation;
+    }
+    .phonics-pill:hover { border-color: var(--primary); }
+    .phonics-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .mix-hint { font-size: 0.82rem; color: #92400e; background: #fef3c7; border-radius: 8px; padding: 5px 10px; font-weight: 700; }
     .control-row {
       display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
       margin-bottom: 12px; padding: 10px 12px; background: #fffaf2; border: 1px solid var(--border); border-radius: 12px;
@@ -289,7 +305,7 @@
         </div>
         <div class="control-row">
           <select class="select" id="customGradeSelect"></select>
-          <select class="select" id="customPhonicsSelect" style="max-width:190px;"></select>
+          <select class="select" id="customPhonicsSelect" style="max-width:220px;"></select>
           <input class="input" id="customWordInput" placeholder="英文單字" style="width:120px;" />
           <input class="input" id="customPhoneticInput" placeholder="音標（選填）" style="width:110px;" />
           <input class="input" id="customHintInput" placeholder="中文提示" style="width:150px;" />
@@ -330,16 +346,16 @@
     };
 
     const PHONICS_GROUPS = [
-      { id: "all", label: "全部發音（相容舊詞庫）" },
-      { id: "alphabet_sounds", label: "字母與首音（康軒三上／翰林三上）" },
-      { id: "short_vowels_cvc", label: "短母音 CVC（康軒三下／翰林三下）" },
-      { id: "initial_consonants_contrast", label: "起始子音對照（翰林四上）" },
-      { id: "magic_e_contrast", label: "短音 vs. Magic E（康軒四上／翰林四下）" },
-      { id: "digraphs_and_nasals", label: "複合子音與鼻音（康軒四下／翰林五下）" },
-      { id: "vowel_teams", label: "母音組合（康軒五上／翰林五上）" },
-      { id: "consonant_blends", label: "混合子音 Blends（康軒五下／翰林六下）" },
-      { id: "r_controlled_diphthongs", label: "r 控制與雙母音（康軒六上／翰林六上）" },
-      { id: "silent_soft_cg_ph", label: "靜音／軟硬 C,G（康軒六下）" }
+      { id: "all", label: "全部發音", sample: "混抽", isMixed: true },
+      { id: "alphabet_sounds", label: "字母與首音", sample: "bat, pen" },
+      { id: "short_vowels_cvc", label: "短母音 CVC", sample: "cat, dog" },
+      { id: "initial_consonants_contrast", label: "起始子音對照", sample: "b / d / p" },
+      { id: "magic_e_contrast", label: "短音 vs. Magic E", sample: "cap / cape" },
+      { id: "digraphs_and_nasals", label: "複合子音與鼻音", sample: "sh, ch, ng" },
+      { id: "vowel_teams", label: "母音組合", sample: "ee, oa, ai" },
+      { id: "consonant_blends", label: "混合子音 Blends", sample: "tr, bl, gr" },
+      { id: "r_controlled_diphthongs", label: "r 控制與雙母音", sample: "ar, oi, ou" },
+      { id: "silent_soft_cg_ph", label: "靜音／軟硬 C,G", sample: "city, gem, ph" }
     ];
 
     const defaultAudioPrefs = { muted: false, buzz: true, line: true, bingo: true, reducedMotion: false };
@@ -475,6 +491,7 @@
 
     const FALLBACK_DB = {
       version: "fallback",
+      source: "內建備援",
       grades: [{
         grade: 3,
         categories: [{
@@ -651,6 +668,20 @@
     function getWordPhonicsGroup(wordObj) {
       if (wordObj && wordObj.phonicsGroup) return String(wordObj.phonicsGroup);
       return "all";
+    }
+    function getPhonicsGroupMeta(id) {
+      return PHONICS_GROUPS.find(p => p.id === id) || PHONICS_GROUPS[0];
+    }
+    function formatPhonicsLabel(groupObj) {
+      if (!groupObj) return "全部發音";
+      return groupObj.sample ? `${groupObj.label}（${groupObj.sample}）` : groupObj.label;
+    }
+    function getWordBankRefText() {
+      const parts = [];
+      if (WORD_DB?.source) parts.push(String(WORD_DB.source));
+      if (WORD_DB?.version) parts.push(`v${WORD_DB.version}`);
+      if (WORD_DB?.updatedAt) parts.push(String(WORD_DB.updatedAt));
+      return parts.length ? `詞庫參考：${parts.join("・")}` : "";
     }
 
     function buildTapChoiceOptions(targetWordObj, poolWords, expectedAnswer) {
@@ -863,7 +894,7 @@
         return `<label class="grade-chip ${checked ? "checked" : ""}"><input type="checkbox" data-mgcheck="${g.grade}" ${checked ? "checked" : ""} />${g.grade} 年級</label>`;
       }).join("");
       document.getElementById("customGradeSelect").innerHTML = WORD_DB.grades.map(g => `<option value="${g.grade}">${g.grade} 年級</option>`).join("");
-      document.getElementById("customPhonicsSelect").innerHTML = PHONICS_GROUPS.map(p => `<option value="${p.id}">${p.label}</option>`).join("");
+      document.getElementById("customPhonicsSelect").innerHTML = PHONICS_GROUPS.map(p => `<option value="${p.id}">${formatPhonicsLabel(p)}</option>`).join("");
       document.getElementById("wordPoolStats").textContent = `目前勾選題庫：剩餘 ${unusedCount} / ${words.length} 題`;
       document.getElementById("customWordMsg").textContent = "";
       document.querySelectorAll("[data-mgcheck]").forEach(chk => chk.onchange = () => {
@@ -901,6 +932,8 @@
       const winners = Array.isArray(state.winners) ? state.winners : [];
       const playersList = getOnlinePlayersList();
       const clueSet = new Set(state.clueIndices || []);
+      const activeGroupMeta = getPhonicsGroupMeta(selectedPhonicsGroup);
+      const wordBankRef = getWordBankRefText();
 
       root.innerHTML = `
         <div class="room-card">
@@ -942,13 +975,33 @@
         ` : ""}
 
         <div class="panel">
-          <h2><span>1. 題目與回合控制</span><span class="small">剩餘題數：${unusedWords.length}</span></h2>
+          <h2>
+            <span class="title-group">
+              <span>1. 題目與回合控制</span>
+              ${wordBankRef ? `<span class="badge ref">${wordBankRef}</span>` : ""}
+            </span>
+            <span class="small">剩餘題數：${unusedWords.length}</span>
+          </h2>
+
+          <div class="phonics-pills-wrap">
+            <div class="phonics-pills-header">
+              <span class="small"><strong>發音分類標籤：</strong>點選後自動帶入預設遮罩（下方仍可手動微調）</span>
+              <span class="small">目前：<strong>${formatPhonicsLabel(activeGroupMeta)}</strong></span>
+            </div>
+            <div class="phonics-pills" role="group" aria-label="發音分類">
+              ${PHONICS_GROUPS.map(p => `
+                <button
+                  type="button"
+                  class="phonics-pill ${selectedPhonicsGroup === p.id ? "active" : ""}"
+                  data-phonics-pill="${p.id}"
+                  title="${formatPhonicsLabel(p)}"
+                >${formatPhonicsLabel(p)}</button>
+              `).join("")}
+            </div>
+            ${activeGroupMeta.isMixed ? `<div class="mix-hint">混抽模式：目前會跨發音群組抽題（相容舊詞庫）；想聚焦單一音韻請點上方任一發音標籤。</div>` : ""}
+          </div>
+
           <div class="control-row">
-            <label class="small"><strong>發音分類：</strong>
-              <select class="select" id="phonicsGroupSelect" style="max-width:250px;">
-                ${PHONICS_GROUPS.map(p => `<option value="${p.id}" ${selectedPhonicsGroup === p.id ? "selected" : ""}>${p.label}</option>`).join("")}
-              </select>
-            </label>
             <label class="small"><strong>學段難度：</strong>
               <select class="select" id="difficultySelect">
                 ${Object.entries(DIFFICULTY_PRESETS).map(([k, v]) => `<option value="${k}" ${currentDifficulty === k ? "selected" : ""}>${v.label}（${v.seconds}s）</option>`).join("")}
@@ -969,7 +1022,7 @@
           ` : (currentWordObj ? `
             <div class="mask-stage">
               <div class="mask-mode-bar">
-                <span class="small"><strong>開局前預設遮罩：</strong></span>
+                <span class="small"><strong>遮罩覆蓋：</strong></span>
                 <button class="btn ${state.maskPresetMode === "onset" ? "btn-primary" : "btn-outline"}" data-preset-mask="onset">字首</button>
                 <button class="btn ${state.maskPresetMode === "vowel" ? "btn-primary" : "btn-outline"}" data-preset-mask="vowel">母音</button>
                 <button class="btn ${state.maskPresetMode === "ending" ? "btn-primary" : "btn-outline"}" data-preset-mask="ending">字尾</button>
@@ -1037,8 +1090,8 @@
       };
       root.querySelectorAll("[data-kick]").forEach(btn => btn.onclick = async () => { const key = btn.dataset.kick; if (key && fbDb && confirm("確定要釋放／移除這個座號嗎？")) await fbDb.ref(`rooms/${currentRoom}/players/${key}`).remove().catch(() => {}); });
       const startGameBtn = document.getElementById("startGameBtn"); if (startGameBtn) startGameBtn.onclick = startGameWithCountdown;
-      document.getElementById("phonicsGroupSelect").onchange = (e) => {
-        selectedPhonicsGroup = e.target.value;
+      root.querySelectorAll("[data-phonics-pill]").forEach(btn => btn.onclick = () => {
+        selectedPhonicsGroup = btn.dataset.phonicsPill;
         state.phonicsGroup = selectedPhonicsGroup;
         const pool = getMixedWords();
         if (pool.length) {
@@ -1046,9 +1099,10 @@
           maskedIndices = applyAutoMask(currentWordObj, state.maskPresetMode || DIFFICULTY_PRESETS[currentDifficulty].maskMode);
           state.choiceOptions = refreshChoiceOptionsForCurrent([]);
         }
-        state.lastFeedback = `已切換發音分類：${PHONICS_GROUPS.find(p => p.id === selectedPhonicsGroup)?.label || selectedPhonicsGroup}`;
+        const meta = getPhonicsGroupMeta(selectedPhonicsGroup);
+        state.lastFeedback = meta.isMixed ? "已切換為混抽模式（全部發音）" : `已切換發音：${formatPhonicsLabel(meta)}`;
         broadcastState(); renderTeacher();
-      };
+      });
       document.getElementById("difficultySelect").onchange = (e) => {
         currentDifficulty = e.target.value;
         state.maskPresetMode = DIFFICULTY_PRESETS[currentDifficulty].maskMode;
@@ -1070,7 +1124,7 @@
         maskedIndices = applyAutoMask(currentWordObj, mode); state.maskedIndices = [...maskedIndices].sort((a, b) => a - b); state.clueIndices = []; state.retryHintText = "";
         state.choiceOptions = refreshChoiceOptionsForCurrent([]);
         if (state.phase !== "LOBBY") { state.maskCurtainActive = true; state.lastFeedback = "已切換遮罩設定，投影遮蔽幕已啟動（請按揭曉同步）"; }
-        else state.lastFeedback = `已設定開局預設遮罩（${btn.textContent}）`;
+        else state.lastFeedback = `已設定預設遮罩（${btn.textContent}）`;
         broadcastState(); renderTeacher();
       });
       const toggleCurtainBtn = document.getElementById("toggleCurtainBtn"); if (toggleCurtainBtn) toggleCurtainBtn.onclick = () => { state.maskCurtainActive = true; state.lastFeedback = "投影遮蔽幕已啟動，學生端暫不顯示原字"; broadcastState(); renderTeacher(); };
