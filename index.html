@@ -55,7 +55,7 @@
       margin-bottom: 12px; padding: 10px 12px; background: #fffaf2; border: 1px solid var(--border); border-radius: 12px;
     }
     .phonics-pills-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-    .phonics-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .phonics-pills { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
     .phonics-pill {
       border: 2px solid var(--border); background: #fff; color: var(--text);
       border-radius: 999px; padding: 6px 12px; font-size: 0.86rem; font-weight: 700;
@@ -63,11 +63,28 @@
     }
     .phonics-pill:hover { border-color: var(--primary); }
     .phonics-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .phonics-pill.mix-btn { border-color: var(--secondary); color: #0f766e; background: #f0fdfa; }
+    .phonics-pill.mix-btn.active { background: var(--secondary); border-color: var(--secondary); color: #fff; }
+    .logic-switch {
+      display: inline-flex; align-items: center; gap: 4px; background: #fff; border: 1px solid var(--border);
+      border-radius: 999px; padding: 2px;
+    }
+    .logic-btn {
+      border: none; background: transparent; color: var(--muted); font-size: 0.78rem; font-weight: 800;
+      padding: 4px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .logic-btn.active { background: var(--primary); color: #fff; }
     .mix-hint { font-size: 0.82rem; color: #92400e; background: #fef3c7; border-radius: 8px; padding: 5px 10px; font-weight: 700; }
     .control-row {
       display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
       margin-bottom: 12px; padding: 10px 12px; background: #fffaf2; border: 1px solid var(--border); border-radius: 12px;
     }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .tag-chip {
+      border: 2px solid var(--border); background: #fff; color: var(--text);
+      border-radius: 999px; padding: 4px 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .tag-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
     .btn {
       border: none; border-radius: 12px; padding: 8px 14px; font-weight: 700;
       cursor: pointer; transition: transform 0.08s ease, background 0.15s ease; font-size: 0.92rem; touch-action: manipulation;
@@ -86,6 +103,11 @@
       animation: pulseBingo 1s infinite alternate;
     }
     @keyframes pulseBingo { from { transform: scale(1); } to { transform: scale(1.04); } }
+    @keyframes focalZoomIn {
+      from { transform: scale(0.94); opacity: 0.85; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .focal-enter { animation: focalZoomIn 0.22s ease-out both; }
     .mask-stage { background: #fffaf2; border: 2px dashed var(--accent); border-radius: 16px; padding: 16px; text-align: center; margin: 12px 0; }
     .curtain-stage {
       background: linear-gradient(135deg, #2d3142, #3f4663);
@@ -187,12 +209,13 @@
     body.calm-motion .bingo-cell.line-win,
     body.calm-motion .bingo-banner.win,
     body.calm-motion .line-toast,
-    body.calm-motion .confetti-piece {
+    body.calm-motion .confetti-piece,
+    body.calm-motion .focal-enter {
       animation: none !important;
     }
     body.calm-motion .confetti-piece { display: none !important; }
     @media (prefers-reduced-motion: reduce) {
-      .btn-bingo, .countdown-giant, .bingo-cell.line-win, .bingo-banner.win, .line-toast, .confetti-piece {
+      .btn-bingo, .countdown-giant, .bingo-cell.line-win, .bingo-banner.win, .line-toast, .confetti-piece, .focal-enter {
         animation: none !important;
       }
       .confetti-piece { display: none !important; }
@@ -303,13 +326,18 @@
           <button class="btn btn-outline" id="clearUsedBtn" type="button">清除已出紀錄</button>
           <button class="btn btn-outline hidden" id="exportSubmissionsBtn" type="button">匯出收件匣 JSON</button>
         </div>
-        <div class="control-row">
-          <select class="select" id="customGradeSelect"></select>
-          <select class="select" id="customPhonicsSelect" style="max-width:220px;"></select>
-          <input class="input" id="customWordInput" placeholder="英文單字" style="width:120px;" />
-          <input class="input" id="customPhoneticInput" placeholder="音標（選填）" style="width:110px;" />
-          <input class="input" id="customHintInput" placeholder="中文提示" style="width:150px;" />
-          <button class="btn btn-accent" id="addCustomWordBtn" type="button">新增單字</button>
+        <div class="control-row" style="flex-direction:column; align-items:stretch;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <select class="select" id="customGradeSelect"></select>
+            <input class="input" id="customWordInput" placeholder="英文單字" style="width:120px;" />
+            <input class="input" id="customPhoneticInput" placeholder="音標（選填）" style="width:110px;" />
+            <input class="input" id="customHintInput" placeholder="中文提示" style="flex:1; min-width:140px;" />
+            <button class="btn btn-accent" id="addCustomWordBtn" type="button">新增單字</button>
+          </div>
+          <div>
+            <div class="small" style="font-weight:700;">選擇發音標籤（可複選，未選則預設為全部／混抽）：</div>
+            <div class="chip-group" id="customTagsChips"></div>
+          </div>
         </div>
         <div class="small" id="customWordMsg" style="color:var(--success); font-weight:700;"></div>
       </div>
@@ -339,14 +367,14 @@
     const STUDENT_BG_STANDBY_MS = 5 * 60 * 1000;
     const STUDENT_FINISHED_STANDBY_MS = 2 * 60 * 1000;
 
+    // 難度只管秒數與語速，不綁定遮罩模式／中文提示／音標
     const DIFFICULTY_PRESETS = {
-      basic: { label: "3年級／扶助", seconds: 12, maskMode: "onset", showPhonetic: true, showHint: true, speechRate: 0.75 },
-      intermediate: { label: "4年級／常態", seconds: 10, maskMode: "vowel", showPhonetic: false, showHint: true, speechRate: 0.85 },
-      challenge: { label: "5年級／進階", seconds: 8, maskMode: "multi", showPhonetic: false, showHint: false, speechRate: 0.95 }
+      basic: { label: "基礎", seconds: 12, speechRate: 0.75 },
+      intermediate: { label: "中等", seconds: 10, speechRate: 0.85 },
+      challenge: { label: "進階", seconds: 8, speechRate: 0.95 }
     };
 
     const PHONICS_GROUPS = [
-      { id: "all", label: "全部發音", sample: "混抽", isMixed: true },
       { id: "alphabet_sounds", label: "字母與首音", sample: "bat, pen" },
       { id: "short_vowels_cvc", label: "短母音 CVC", sample: "cat, dog" },
       { id: "initial_consonants_contrast", label: "起始子音對照", sample: "b / d / p" },
@@ -497,10 +525,10 @@
         categories: [{
           name: "Basics",
           words: [
-            { word: "Cat", phonicsGroup: "short_vowels_cvc", phonetic: "/kæt/", hint: "一隻可愛的小貓", phonologicalTask: "聽辨短母音 /æ/", chunkMasks: { onset: [0], vowel: [1], ending: [2] } },
-            { word: "Bat", phonicsGroup: "alphabet_sounds", phonetic: "/bæt/", hint: "蝙蝠／球棒", phonologicalTask: "聽辨字首音 /b/", chunkMasks: { onset: [0], vowel: [1], ending: [2] } },
-            { word: "Pen", phonicsGroup: "alphabet_sounds", phonetic: "/pen/", hint: "原子筆", phonologicalTask: "聽辨字首音 /p/", chunkMasks: { onset: [0], vowel: [1], ending: [2] } },
-            { word: "Dog", phonicsGroup: "short_vowels_cvc", phonetic: "/dɔg/", hint: "小狗", phonologicalTask: "聽辨短母音 /ɔ/", chunkMasks: { onset: [0], vowel: [1], ending: [2] } }
+            { word: "Cat", tags: ["short_vowels_cvc"], phonicsGroup: "short_vowels_cvc", phonetic: "/kæt/", hint: "一隻可愛的小貓", phonologicalTask: "聽辨短母音 /æ/", chunkMasks: { onset: [0], vowel: [1], ending: [2] } },
+            { word: "Bat", tags: ["alphabet_sounds", "short_vowels_cvc"], phonicsGroup: "alphabet_sounds", phonetic: "/bæt/", hint: "蝙蝠／球棒", phonologicalTask: "聽辨字首音 /b/", chunkMasks: { onset: [0], vowel: [1], ending: [2] } },
+            { word: "Pen", tags: ["alphabet_sounds", "short_vowels_cvc"], phonicsGroup: "alphabet_sounds", phonetic: "/pen/", hint: "原子筆", phonologicalTask: "聽辨字首音 /p/", chunkMasks: { onset: [0], vowel: [1], ending: [2] } },
+            { word: "Dog", tags: ["short_vowels_cvc"], phonicsGroup: "short_vowels_cvc", phonetic: "/dɔg/", hint: "小狗", phonologicalTask: "聽辨短母音 /ɔ/", chunkMasks: { onset: [0], vowel: [1], ending: [2] } }
           ]
         }]
       }]
@@ -519,6 +547,7 @@
     const channel = new BroadcastChannel("bingo-spelling-v60");
     let WORD_DB = FALLBACK_DB;
     let customWordsByGrade = {};
+    let selectedCustomTags = [];
     try { const savedCustom = JSON.parse(localStorage.getItem(LOCAL_WORDS_KEY) || "{}"); if (savedCustom && typeof savedCustom === "object") customWordsByGrade = savedCustom; } catch (e) {}
     function saveCustomWords() { try { localStorage.setItem(LOCAL_WORDS_KEY, JSON.stringify(customWordsByGrade)); } catch (e) {} }
 
@@ -530,9 +559,11 @@
       const msgEl = document.getElementById("customWordMsg");
       if (!canUseTeacherInbox()) return;
       const user = fbAuth.currentUser;
+      const tags = Array.isArray(entry.tags) ? entry.tags.filter(t => t && t !== "all") : [];
       const payload = {
         grade: Number(entry.grade) || 3,
-        phonicsGroup: String(entry.phonicsGroup || "all"),
+        phonicsGroup: String(entry.phonicsGroup || tags[0] || "all"),
+        tags,
         word: String(entry.word || "").trim().slice(0, 40),
         phonetic: String(entry.phonetic || "").trim().slice(0, 40),
         hint: String(entry.hint || "").trim().slice(0, 80),
@@ -557,17 +588,18 @@
     }
 
     let selectedGrades = [3];
-    let selectedPhonicsGroup = "all";
+    let selectedPhonicsTags = []; // 空陣列 = 混抽（全部）
+    let phonicsFilterLogic = "OR"; // OR（聯集預設） / AND（交集）
     let currentDifficulty = "basic";
     let currentWordObj = null;
     let maskedIndices = [];
     let state = {
       room: currentRoom, roundId: 1, phase: "LOBBY", word: "Cat", phonetic: "/kæt/", hint: "一隻可愛的小貓",
-      phonologicalTask: "聽辨短母音 /æ/", maskedIndices: [0], clueIndices: [], maskPresetMode: "onset",
+      phonologicalTask: "聽辨短母音 /æ/", maskedIndices: [0], clueIndices: [], maskEnabled: true, maskPresetMode: "onset",
       maskCurtainActive: false, maskRevealNonce: 0, softRetryHint: true, retryHintText: "",
-      difficulty: "basic", showPhonetic: true, showHint: true,
-      promptMode: "tap_choice", phonicsGroup: "all", choiceOptions: [],
-      targetLines: 1, winner: null, winners: [], finishedAt: 0, countdown: 0, lockedSeats: [], calledLetters: [],
+      difficulty: "basic", showPhonetic: false, showHint: true,
+      promptMode: "tap_choice", phonicsGroup: "all", selectedPhonicsTags: [], phonicsFilterLogic: "OR", choiceOptions: [],
+      targetLines: 2, winner: null, winners: [], finishedAt: 0, countdown: 0, lockedSeats: [], calledLetters: [],
       usedWords: [], lastFeedback: "等候學生進入教室", updatedAt: Date.now()
     };
 
@@ -650,6 +682,7 @@
       }).join("");
     }
     function applyAutoMask(wordObj, mode) {
+      if (!state.maskEnabled) return [];
       if (mode === "random") return computeRandomMask(wordObj);
       const word = wordObj.word, lower = word.toLowerCase();
       if (mode === "multi") {
@@ -665,15 +698,45 @@
       return vowelIndices.length > 0 ? vowelIndices : [Math.min(1, word.length - 1)];
     }
 
+    // 正規化單字標籤：優先讀 word.tags -> word.phonicsGroup -> 依拼寫/chunkMasks/syllables 推導備援標籤
+    function deriveFallbackTags(wordObj) {
+      const derived = new Set();
+      const lower = String(wordObj?.word || "").toLowerCase();
+      if (wordObj?.chunkMasks) {
+        if (Array.isArray(wordObj.chunkMasks.onset) && wordObj.chunkMasks.onset.length) derived.add("alphabet_sounds");
+        if (Array.isArray(wordObj.chunkMasks.vowel) && wordObj.chunkMasks.vowel.length) derived.add("short_vowels_cvc");
+      }
+      if (/(sh|ch|th|ng|nk)/.test(lower)) derived.add("digraphs_and_nasals");
+      if (/(ee|ea|oa|ai|ay|oo|ie)/.test(lower)) derived.add("vowel_teams");
+      if (/^(bl|br|cl|cr|dr|fl|fr|gl|gr|pl|pr|sc|sk|sl|sm|sn|sp|st|tr|tw)/.test(lower)) derived.add("consonant_blends");
+      if (/(ar|er|ir|or|ur|oi|oy|ou|ow)/.test(lower)) derived.add("r_controlled_diphthongs");
+      if (/(ph|kn|wr|mb|ce|ci|cy|ge|gi|gy)/.test(lower)) derived.add("silent_soft_cg_ph");
+      if (/^[bcdfghjklmnpqrstvwxyz][aeiou][bcdfghjklmnpqrstvwxyz]e$/.test(lower)) derived.add("magic_e_contrast");
+      if (/^[bcdfghjklmnpqrstvwxyz][aeiou][bcdfghjklmnpqrstvwxyz]$/.test(lower)) derived.add("short_vowels_cvc");
+      if (derived.size === 0) derived.add("alphabet_sounds");
+      return [...derived];
+    }
+
+    function getWordTags(wordObj) {
+      if (!wordObj) return [];
+      if (Array.isArray(wordObj.tags) && wordObj.tags.length > 0) {
+        return [...new Set(wordObj.tags.map(t => String(t).trim()).filter(t => t && t !== "all"))];
+      }
+      if (wordObj.phonicsGroup && String(wordObj.phonicsGroup) !== "all") {
+        return [String(wordObj.phonicsGroup).trim()];
+      }
+      return deriveFallbackTags(wordObj);
+    }
+
     function getWordPhonicsGroup(wordObj) {
-      if (wordObj && wordObj.phonicsGroup) return String(wordObj.phonicsGroup);
-      return "all";
+      const tags = getWordTags(wordObj);
+      return tags[0] || "all";
     }
     function getPhonicsGroupMeta(id) {
-      return PHONICS_GROUPS.find(p => p.id === id) || PHONICS_GROUPS[0];
+      return PHONICS_GROUPS.find(p => p.id === id) || null;
     }
     function formatPhonicsLabel(groupObj) {
-      if (!groupObj) return "全部發音";
+      if (!groupObj) return "混抽（全部）";
       return groupObj.sample ? `${groupObj.label}（${groupObj.sample}）` : groupObj.label;
     }
     function getWordBankRefText() {
@@ -685,21 +748,23 @@
     }
 
     function buildTapChoiceOptions(targetWordObj, poolWords, expectedAnswer) {
-      const targetGroup = getWordPhonicsGroup(targetWordObj);
+      const targetTags = new Set(getWordTags(targetWordObj));
       const answerText = String(expectedAnswer || "").trim().toLowerCase();
       if (!answerText) return [];
-      const maskMode = state.maskPresetMode || DIFFICULTY_PRESETS[currentDifficulty].maskMode;
+      const maskMode = state.maskPresetMode || "onset";
 
       const candidates = (poolWords || [])
         .filter(w => w && w.word && w.word.toLowerCase() !== String(targetWordObj.word || "").toLowerCase())
         .map(w => {
-          const m = applyAutoMask(w, maskMode);
-          return { text: getExpectedAnswer(w.word, m, []).toLowerCase(), group: getWordPhonicsGroup(w) };
+          const m = state.maskEnabled ? applyAutoMask(w, maskMode) : [0];
+          const wTags = getWordTags(w);
+          const sharesTag = wTags.some(t => targetTags.has(t));
+          return { text: getExpectedAnswer(w.word, m, []).toLowerCase(), sharesTag };
         })
         .filter(x => x.text && x.text !== answerText);
 
-      const sameGroup = shuffle(candidates.filter(x => targetGroup !== "all" && x.group === targetGroup));
-      const farGroup = shuffle(candidates.filter(x => x.group !== targetGroup));
+      const sameGroup = shuffle(candidates.filter(x => x.sharesTag));
+      const farGroup = shuffle(candidates.filter(x => !x.sharesTag));
 
       const picked = [];
       const usedTexts = new Set([answerText]);
@@ -740,10 +805,11 @@
     }
 
     function normalizeState(s) {
+      const safeTarget = Math.min(5, Math.max(1, Number(s.targetLines) || 2));
       return {
         ...state, ...s,
         roundId: Number(s.roundId) || 1,
-        targetLines: Math.min(12, Math.max(1, Number(s.targetLines) || 1)),
+        targetLines: safeTarget,
         winner: s.winner != null ? String(s.winner).trim() : null,
         winners: Array.isArray(s.winners) ? s.winners : [],
         lockedSeats: Array.isArray(s.lockedSeats) ? s.lockedSeats.map(x => String(x).trim()) : [],
@@ -753,12 +819,16 @@
         choiceOptions: Array.isArray(s.choiceOptions) ? s.choiceOptions : [],
         promptMode: s.promptMode || "tap_choice",
         phonicsGroup: s.phonicsGroup || "all",
+        selectedPhonicsTags: Array.isArray(s.selectedPhonicsTags) ? s.selectedPhonicsTags : [],
+        phonicsFilterLogic: s.phonicsFilterLogic === "AND" ? "AND" : "OR",
         softRetryHint: s.softRetryHint !== false,
         retryHintText: String(s.retryHintText || ""),
+        maskEnabled: s.maskEnabled !== false,
         maskCurtainActive: Boolean(s.maskCurtainActive),
         maskRevealNonce: Number(s.maskRevealNonce) || 0,
         usedWords: Array.isArray(s.usedWords) ? s.usedWords : [],
-        showPhonetic: s.showPhonetic !== false, showHint: s.showHint !== false
+        showPhonetic: Boolean(s.showPhonetic),
+        showHint: s.showHint !== false
       };
     }
 
@@ -841,17 +911,20 @@
         (g.categories || []).forEach(c => (c.words || []).forEach(w => list.push({ ...w, grade: g.grade })));
         (customWordsByGrade[g.grade] || []).forEach(w => list.push({ ...w, grade: g.grade, isLocal: true }));
       });
-      if (selectedPhonicsGroup === "all") return list;
-      const filtered = list.filter(w => getWordPhonicsGroup(w) === selectedPhonicsGroup);
+      if (!selectedPhonicsTags.length) return list;
+      const filtered = list.filter(w => {
+        const tags = getWordTags(w);
+        if (phonicsFilterLogic === "AND") return selectedPhonicsTags.every(t => tags.includes(t));
+        return selectedPhonicsTags.some(t => tags.includes(t));
+      });
       return filtered.length ? filtered : list;
     }
 
     function syncWordToBoard(wordObj, autoSpeak = true) {
       if (!wordObj) return;
       currentWordObj = wordObj;
-      const preset = DIFFICULTY_PRESETS[currentDifficulty];
-      const mode = state.maskPresetMode || preset.maskMode;
-      maskedIndices = applyAutoMask(wordObj, mode);
+      const mode = state.maskPresetMode || "onset";
+      maskedIndices = state.maskEnabled ? applyAutoMask(wordObj, mode) : [];
       const sortedMasks = [...maskedIndices].sort((a, b) => a - b);
       const expected = getExpectedAnswer(wordObj.word, sortedMasks, []);
       const choiceOptions = buildTapChoiceOptions(wordObj, getMixedWords(), expected);
@@ -861,8 +934,9 @@
         ...state, room: currentRoom, phase: "IDLE", word: wordObj.word, phonetic: wordObj.phonetic || "",
         hint: wordObj.hint || "", phonologicalTask: wordObj.phonologicalTask || "",
         maskedIndices: sortedMasks, clueIndices: [], retryHintText: "",
-        promptMode: "tap_choice", phonicsGroup: selectedPhonicsGroup, choiceOptions,
-        maskCurtainActive: false, difficulty: currentDifficulty, showPhonetic: preset.showPhonetic, showHint: preset.showHint,
+        promptMode: "tap_choice", phonicsGroup: selectedPhonicsTags[0] || "all",
+        selectedPhonicsTags: [...selectedPhonicsTags], phonicsFilterLogic, choiceOptions,
+        maskCurtainActive: false, difficulty: currentDifficulty,
         winner: null, countdown: 0, lockedSeats: [], usedWords: nextUsed, lastFeedback: "題目已同步（等待開放搶答）"
       };
       broadcastState(); renderTeacher();
@@ -884,6 +958,24 @@
       }, 1000);
     }
 
+    function renderCustomTagChips() {
+      const box = document.getElementById("customTagsChips");
+      if (!box) return;
+      box.innerHTML = PHONICS_GROUPS.map(p => {
+        const active = selectedCustomTags.includes(p.id);
+        return `<button type="button" class="tag-chip ${active ? "active" : ""}" data-custom-tag="${p.id}">${p.label}</button>`;
+      }).join("");
+      box.querySelectorAll("[data-custom-tag]").forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.customTag;
+          selectedCustomTags = selectedCustomTags.includes(id)
+            ? selectedCustomTags.filter(t => t !== id)
+            : selectedCustomTags.concat(id);
+          renderCustomTagChips();
+        };
+      });
+    }
+
     function openWordSettingsModal() {
       syncExportButtonVisibility();
       const modal = document.getElementById("wordSettingsModal"), words = getMixedWords();
@@ -894,7 +986,7 @@
         return `<label class="grade-chip ${checked ? "checked" : ""}"><input type="checkbox" data-mgcheck="${g.grade}" ${checked ? "checked" : ""} />${g.grade} 年級</label>`;
       }).join("");
       document.getElementById("customGradeSelect").innerHTML = WORD_DB.grades.map(g => `<option value="${g.grade}">${g.grade} 年級</option>`).join("");
-      document.getElementById("customPhonicsSelect").innerHTML = PHONICS_GROUPS.map(p => `<option value="${p.id}">${formatPhonicsLabel(p)}</option>`).join("");
+      renderCustomTagChips();
       document.getElementById("wordPoolStats").textContent = `目前勾選題庫：剩餘 ${unusedCount} / ${words.length} 題`;
       document.getElementById("customWordMsg").textContent = "";
       document.querySelectorAll("[data-mgcheck]").forEach(chk => chk.onchange = () => {
@@ -921,7 +1013,7 @@
       const words = getMixedWords();
       if (!currentWordObj || !words.some(w => w.word === currentWordObj.word)) {
         currentWordObj = words[0];
-        if (currentWordObj) maskedIndices = applyAutoMask(currentWordObj, state.maskPresetMode || DIFFICULTY_PRESETS[currentDifficulty].maskMode);
+        if (currentWordObj) maskedIndices = state.maskEnabled ? applyAutoMask(currentWordObj, state.maskPresetMode || "onset") : [];
       }
       const preset = DIFFICULTY_PRESETS[currentDifficulty];
       const usedSet = new Set(Array.isArray(state.usedWords) ? state.usedWords : []);
@@ -932,7 +1024,7 @@
       const winners = Array.isArray(state.winners) ? state.winners : [];
       const playersList = getOnlinePlayersList();
       const clueSet = new Set(state.clueIndices || []);
-      const activeGroupMeta = getPhonicsGroupMeta(selectedPhonicsGroup);
+      const isMixed = selectedPhonicsTags.length === 0;
       const wordBankRef = getWordBankRefText();
 
       root.innerHTML = `
@@ -962,7 +1054,7 @@
         </div>
 
         ${state.phase === "FINISHED" ? `
-          <div class="celebrate-overlay">
+          <div class="celebrate-overlay focal-enter">
             ${renderConfettiHtml(20)}
             <div class="badge warn" style="display:inline-block;">BINGO 連線慶祝・本局結算（目標 ${state.targetLines} 條連線）</div>
             <div class="result-winners">並列第一獲勝座號：${winners.map(w => `${w.seat} 號`).join("、") || "尚無"}</div>
@@ -985,44 +1077,60 @@
 
           <div class="phonics-pills-wrap">
             <div class="phonics-pills-header">
-              <span class="small"><strong>發音分類標籤：</strong>點選後自動帶入預設遮罩（下方仍可手動微調）</span>
-              <span class="small">目前：<strong>${formatPhonicsLabel(activeGroupMeta)}</strong></span>
+              <span class="small"><strong>發音分類標籤（支援多選）：</strong>點「混抽（全部）」可一鍵清空篩選</span>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="small">目前：<strong>${isMixed ? "混抽（全部）" : `已選 ${selectedPhonicsTags.length} 個標籤`}</strong></span>
+                <div class="logic-switch" role="group" aria-label="篩選邏輯">
+                  <button type="button" class="logic-btn ${phonicsFilterLogic === "OR" ? "active" : ""}" data-logic="OR" title="包含任一已選標籤">聯集 OR</button>
+                  <button type="button" class="logic-btn ${phonicsFilterLogic === "AND" ? "active" : ""}" data-logic="AND" title="同時包含所有已選標籤">交集 AND</button>
+                </div>
+              </div>
             </div>
             <div class="phonics-pills" role="group" aria-label="發音分類">
+              <button type="button" class="phonics-pill mix-btn ${isMixed ? "active" : ""}" id="mixAllPhonicsBtn">混抽（全部）</button>
               ${PHONICS_GROUPS.map(p => `
                 <button
                   type="button"
-                  class="phonics-pill ${selectedPhonicsGroup === p.id ? "active" : ""}"
+                  class="phonics-pill ${selectedPhonicsTags.includes(p.id) ? "active" : ""}"
                   data-phonics-pill="${p.id}"
                   title="${formatPhonicsLabel(p)}"
-                >${formatPhonicsLabel(p)}</button>
+                >${p.label}</button>
               `).join("")}
             </div>
-            ${activeGroupMeta.isMixed ? `<div class="mix-hint">混抽模式：目前會跨發音群組抽題（相容舊詞庫）；想聚焦單一音韻請點上方任一發音標籤。</div>` : ""}
+            ${isMixed ? `<div class="mix-hint">目前：混抽模式（跨年級／跨發音群組抽題，相容舊詞庫）。</div>` : `<div class="mix-hint">目前篩選：${selectedPhonicsTags.map(id => getPhonicsGroupMeta(id)?.label || id).join(phonicsFilterLogic === "AND" ? " 且 " : " 或 ")}（點上方「混抽（全部）」可一鍵回混抽）</div>`}
           </div>
 
           <div class="control-row">
-            <label class="small"><strong>學段難度：</strong>
+            <label class="small"><strong>難度（秒數／語速）：</strong>
               <select class="select" id="difficultySelect">
-                ${Object.entries(DIFFICULTY_PRESETS).map(([k, v]) => `<option value="${k}" ${currentDifficulty === k ? "selected" : ""}>${v.label}（${v.seconds}s）</option>`).join("")}
+                ${Object.entries(DIFFICULTY_PRESETS).map(([k, v]) => `<option value="${k}" ${currentDifficulty === k ? "selected" : ""}>${v.label}（${v.seconds} 秒）</option>`).join("")}
               </select>
             </label>
             <label class="small"><strong>獲勝連線數：</strong>
               <select class="select" id="targetLinesSelect">
-                ${Array.from({ length: 12 }, (_, i) => i + 1).map(n => `<option value="${n}" ${state.targetLines === n ? "selected" : ""}>${n} 條連線</option>`).join("")}
+                ${Array.from({ length: 5 }, (_, i) => i + 1).map(n => `<option value="${n}" ${state.targetLines === n ? "selected" : ""}>${n} 條連線</option>`).join("")}
               </select>
             </label>
+            <button class="btn ${state.maskEnabled ? "btn-secondary" : "btn-outline"}" id="toggleMaskEnabledBtn" type="button">
+              預設遮罩：${state.maskEnabled ? "開" : "關"}
+            </button>
+            <button class="btn ${state.showHint ? "btn-secondary" : "btn-outline"}" id="toggleShowHintBtn" type="button">
+              中文提示：${state.showHint ? "開" : "關"}
+            </button>
+            <button class="btn ${state.showPhonetic ? "btn-secondary" : "btn-outline"}" id="toggleShowPhoneticBtn" type="button" title="預設關閉，避免低中年級 CVC 單字洩題">
+              音標顯示：${state.showPhonetic ? "開" : "關"}
+            </button>
             <button class="btn ${state.softRetryHint ? "btn-secondary" : "btn-outline"}" id="toggleSoftRetryBtn" type="button">
               答錯給提示再重搶：${state.softRetryHint ? "開" : "關"}
             </button>
           </div>
 
           ${state.phase === "COUNTDOWN_START" ? `
-            <div class="mask-stage"><div class="small" style="font-weight:700;">準備出題，即將同步顯示單字並唸音…</div><div class="countdown-giant">${state.countdown}</div></div>
+            <div class="mask-stage focal-enter"><div class="small" style="font-weight:700;">準備出題，即將同步顯示單字並唸音…</div><div class="countdown-giant">${state.countdown}</div></div>
           ` : (currentWordObj ? `
-            <div class="mask-stage">
+            <div class="mask-stage focal-enter">
               <div class="mask-mode-bar">
-                <span class="small"><strong>遮罩覆蓋：</strong></span>
+                <span class="small"><strong>遮罩類型：</strong></span>
                 <button class="btn ${state.maskPresetMode === "onset" ? "btn-primary" : "btn-outline"}" data-preset-mask="onset">字首</button>
                 <button class="btn ${state.maskPresetMode === "vowel" ? "btn-primary" : "btn-outline"}" data-preset-mask="vowel">母音</button>
                 <button class="btn ${state.maskPresetMode === "ending" ? "btn-primary" : "btn-outline"}" data-preset-mask="ending">字尾</button>
@@ -1030,7 +1138,7 @@
                 <button class="btn btn-accent" data-preset-mask="random">系統隨機遮罩</button>
               </div>
               ${state.maskCurtainActive ? `
-                <div class="curtain-stage">
+                <div class="curtain-stage focal-enter">
                   <div style="font-size:1.15rem; font-weight:900; margin-bottom:6px;">投影遮蔽幕已啟動（防偷看中）</div>
                   <div class="small" style="color:#e2e8f0; margin-bottom:12px;">老師可在下方點選字母格調整遮罩；學生端目前顯示空白遮蔽幕。確認後按「揭曉並同步學生端」。</div>
                   <div class="letter-row">${currentWordObj.word.split("").map((ch, idx) => `<div class="letter-box preview-masked" data-idx="${idx}">${maskedIndices.includes(idx) ? "？" : ch}</div>`).join("")}</div>
@@ -1045,8 +1153,8 @@
                   return `<div class="letter-box ${isC ? "clue-open" : (isM ? "masked" : "")}" data-idx="${idx}">${(!isM || isC) ? ch : "_"}</div>`;
                 }).join("")}</div>
                 <div class="meta-row">
-                  <span><strong>音標：</strong>${preset.showPhonetic ? (currentWordObj.phonetic || "-") : "（難度已隱藏）"}</span>
-                  <span><strong>提示：</strong>${preset.showHint ? (currentWordObj.hint || "-") : "（難度已隱藏）"}</span>
+                  <span><strong>中文提示：</strong>${state.showHint ? (currentWordObj.hint || "-") : "（已隱藏）"}</span>
+                  ${state.showPhonetic ? `<span><strong>音標：</strong>${currentWordObj.phonetic || "-"}</span>` : ""}
                   <span><strong>倒數：</strong>${preset.seconds} 秒</span>
                   <span><strong>作答模式：</strong>點按選擇（${(state.choiceOptions || []).length || 4} 選 1）</span>
                 </div>
@@ -1090,29 +1198,75 @@
       };
       root.querySelectorAll("[data-kick]").forEach(btn => btn.onclick = async () => { const key = btn.dataset.kick; if (key && fbDb && confirm("確定要釋放／移除這個座號嗎？")) await fbDb.ref(`rooms/${currentRoom}/players/${key}`).remove().catch(() => {}); });
       const startGameBtn = document.getElementById("startGameBtn"); if (startGameBtn) startGameBtn.onclick = startGameWithCountdown;
-      root.querySelectorAll("[data-phonics-pill]").forEach(btn => btn.onclick = () => {
-        selectedPhonicsGroup = btn.dataset.phonicsPill;
-        state.phonicsGroup = selectedPhonicsGroup;
+
+      const applyPhonicsFilterUpdate = (msg) => {
+        state.selectedPhonicsTags = [...selectedPhonicsTags];
+        state.phonicsFilterLogic = phonicsFilterLogic;
+        state.phonicsGroup = selectedPhonicsTags[0] || "all";
         const pool = getMixedWords();
         if (pool.length) {
           currentWordObj = pool[0];
-          maskedIndices = applyAutoMask(currentWordObj, state.maskPresetMode || DIFFICULTY_PRESETS[currentDifficulty].maskMode);
+          maskedIndices = state.maskEnabled ? applyAutoMask(currentWordObj, state.maskPresetMode || "onset") : [];
           state.choiceOptions = refreshChoiceOptionsForCurrent([]);
         }
-        const meta = getPhonicsGroupMeta(selectedPhonicsGroup);
-        state.lastFeedback = meta.isMixed ? "已切換為混抽模式（全部發音）" : `已切換發音：${formatPhonicsLabel(meta)}`;
+        state.lastFeedback = msg;
         broadcastState(); renderTeacher();
+      };
+
+      const mixBtn = document.getElementById("mixAllPhonicsBtn");
+      if (mixBtn) mixBtn.onclick = () => {
+        selectedPhonicsTags = [];
+        applyPhonicsFilterUpdate("已切換為混抽模式（全部發音）");
+      };
+
+      root.querySelectorAll("[data-phonics-pill]").forEach(btn => btn.onclick = () => {
+        const id = btn.dataset.phonicsPill;
+        if (selectedPhonicsTags.includes(id)) {
+          selectedPhonicsTags = selectedPhonicsTags.filter(t => t !== id);
+        } else {
+          selectedPhonicsTags = selectedPhonicsTags.concat(id);
+        }
+        const msg = selectedPhonicsTags.length === 0
+          ? "已清空標籤，切回混抽模式（全部）"
+          : `已更新發音標籤（共 ${selectedPhonicsTags.length} 個，${phonicsFilterLogic}）`;
+        applyPhonicsFilterUpdate(msg);
       });
+
+      root.querySelectorAll("[data-logic]").forEach(btn => btn.onclick = () => {
+        phonicsFilterLogic = btn.dataset.logic === "AND" ? "AND" : "OR";
+        applyPhonicsFilterUpdate(`已切換篩選邏輯為：${phonicsFilterLogic === "AND" ? "交集 AND" : "聯集 OR"}`);
+      });
+
       document.getElementById("difficultySelect").onchange = (e) => {
         currentDifficulty = e.target.value;
-        state.maskPresetMode = DIFFICULTY_PRESETS[currentDifficulty].maskMode;
+        state.difficulty = currentDifficulty;
+        state.lastFeedback = `已切換難度：${DIFFICULTY_PRESETS[currentDifficulty].label}（${DIFFICULTY_PRESETS[currentDifficulty].seconds} 秒），保留既有遮罩設定`;
+        broadcastState(); renderTeacher();
+      };
+      document.getElementById("targetLinesSelect").onchange = (e) => {
+        state.targetLines = Math.min(5, Math.max(1, Number(e.target.value) || 2));
+        broadcastState(); renderTeacher();
+      };
+      document.getElementById("toggleMaskEnabledBtn").onclick = () => {
+        state.maskEnabled = !state.maskEnabled;
         if (currentWordObj) {
-          maskedIndices = applyAutoMask(currentWordObj, state.maskPresetMode);
+          maskedIndices = state.maskEnabled ? applyAutoMask(currentWordObj, state.maskPresetMode || "onset") : [];
+          state.maskedIndices = [...maskedIndices].sort((a, b) => a - b);
           state.choiceOptions = refreshChoiceOptionsForCurrent([]);
         }
-        renderTeacher();
+        state.lastFeedback = state.maskEnabled ? "已開啟預設遮罩" : "已關閉預設遮罩（顯示完整單字）";
+        broadcastState(); renderTeacher();
       };
-      document.getElementById("targetLinesSelect").onchange = (e) => { state.targetLines = Number(e.target.value) || 1; broadcastState(); renderTeacher(); };
+      document.getElementById("toggleShowHintBtn").onclick = () => {
+        state.showHint = !state.showHint;
+        state.lastFeedback = state.showHint ? "已開啟中文提示" : "已隱藏中文提示";
+        broadcastState(); renderTeacher();
+      };
+      document.getElementById("toggleShowPhoneticBtn").onclick = () => {
+        state.showPhonetic = !state.showPhonetic;
+        state.lastFeedback = state.showPhonetic ? "已開啟音標顯示" : "已隱藏音標（預設）";
+        broadcastState(); renderTeacher();
+      };
       document.getElementById("toggleSoftRetryBtn").onclick = () => { state.softRetryHint = !state.softRetryHint; state.lastFeedback = state.softRetryHint ? "已開啟：答錯給提示再重搶" : "已關閉：答錯直接重搶"; broadcastState(); renderTeacher(); };
       const nextRandomBtn = document.getElementById("nextRandomWordBtn"); if (nextRandomBtn) nextRandomBtn.onclick = () => { if (unusedWords.length) syncWordToBoard(unusedWords[Math.floor(Math.random() * unusedWords.length)], true); };
       const replayBtn = document.getElementById("replayWordBtn"); if (replayBtn) replayBtn.onclick = () => { if (currentWordObj) speak(currentWordObj.word); };
@@ -1120,25 +1274,33 @@
       const copySummaryBtn = document.getElementById("copySummaryBtn"); if (copySummaryBtn) copySummaryBtn.onclick = async () => { const text = formatWinnersSummary(); try { await navigator.clipboard.writeText(text); alert("已複製本局紀錄！"); } catch (e) { prompt("複製本局紀錄：", text); } };
 
       root.querySelectorAll("[data-preset-mask]").forEach(btn => btn.onclick = () => {
-        if (!currentWordObj) return; const mode = btn.dataset.presetMask; state.maskPresetMode = mode;
-        maskedIndices = applyAutoMask(currentWordObj, mode); state.maskedIndices = [...maskedIndices].sort((a, b) => a - b); state.clueIndices = []; state.retryHintText = "";
+        if (!currentWordObj) return;
+        const mode = btn.dataset.presetMask;
+        state.maskEnabled = true;
+        state.maskPresetMode = mode;
+        maskedIndices = applyAutoMask(currentWordObj, mode);
+        state.maskedIndices = [...maskedIndices].sort((a, b) => a - b);
+        state.clueIndices = []; state.retryHintText = "";
         state.choiceOptions = refreshChoiceOptionsForCurrent([]);
         if (state.phase !== "LOBBY") { state.maskCurtainActive = true; state.lastFeedback = "已切換遮罩設定，投影遮蔽幕已啟動（請按揭曉同步）"; }
         else state.lastFeedback = `已設定預設遮罩（${btn.textContent}）`;
         broadcastState(); renderTeacher();
       });
       const toggleCurtainBtn = document.getElementById("toggleCurtainBtn"); if (toggleCurtainBtn) toggleCurtainBtn.onclick = () => { state.maskCurtainActive = true; state.lastFeedback = "投影遮蔽幕已啟動，學生端暫不顯示原字"; broadcastState(); renderTeacher(); };
-      const revealBtn = document.getElementById("revealMaskedWordBtn"); if (revealBtn) revealBtn.onclick = () => { if (!maskedIndices.length) return alert("請至少遮罩一個字母。"); state.maskCurtainActive = false; state.maskRevealNonce = (Number(state.maskRevealNonce) || 0) + 1; state.maskedIndices = [...maskedIndices].sort((a, b) => a - b); state.choiceOptions = refreshChoiceOptionsForCurrent([]); state.lastFeedback = "已揭曉新遮罩並同步學生端"; broadcastState(); renderTeacher(); };
+      const revealBtn = document.getElementById("revealMaskedWordBtn"); if (revealBtn) revealBtn.onclick = () => { if (!maskedIndices.length && state.maskEnabled) return alert("請至少遮罩一個字母。"); state.maskCurtainActive = false; state.maskRevealNonce = (Number(state.maskRevealNonce) || 0) + 1; state.maskedIndices = [...maskedIndices].sort((a, b) => a - b); state.choiceOptions = refreshChoiceOptionsForCurrent([]); state.lastFeedback = "已揭曉新遮罩並同步學生端"; broadcastState(); renderTeacher(); };
       const cancelCurtainBtn = document.getElementById("cancelCurtainBtn"); if (cancelCurtainBtn) cancelCurtainBtn.onclick = () => { state.maskCurtainActive = false; state.lastFeedback = "已取消遮蔽幕"; broadcastState(); renderTeacher(); };
       root.querySelectorAll("[data-idx]").forEach(box => box.onclick = () => {
         const i = Number(box.dataset.idx); maskedIndices = maskedIndices.includes(i) ? maskedIndices.filter(x => x !== i) : maskedIndices.concat(i);
+        state.maskEnabled = maskedIndices.length > 0;
         state.maskedIndices = [...maskedIndices].sort((a, b) => a - b); state.clueIndices = [];
         state.choiceOptions = refreshChoiceOptionsForCurrent([]);
         if (state.phase !== "LOBBY" && !state.maskCurtainActive) { state.maskCurtainActive = true; state.lastFeedback = "調整遮罩中，已自動蓋上遮蔽幕防偷看"; }
         broadcastState(); renderTeacher();
       });
       root.querySelectorAll("[data-mask]").forEach(btn => btn.onclick = () => {
-        if (!currentWordObj) return; maskedIndices = applyAutoMask(currentWordObj, btn.dataset.mask);
+        if (!currentWordObj) return;
+        state.maskEnabled = true;
+        maskedIndices = applyAutoMask(currentWordObj, btn.dataset.mask);
         state.maskedIndices = [...maskedIndices].sort((a, b) => a - b); state.clueIndices = [];
         state.choiceOptions = refreshChoiceOptionsForCurrent([]);
         if (state.phase !== "LOBBY") { state.maskCurtainActive = true; state.lastFeedback = "已產生隨機遮罩，請按揭曉同步學生端"; }
@@ -1146,15 +1308,18 @@
       });
       root.querySelectorAll("[data-call]").forEach(btn => btn.onclick = () => { if (state.phase === "FINISHED") return; const l = btn.dataset.call; if (!state.calledLetters.includes(l)) state.calledLetters.push(l); broadcastState(); renderTeacher(); });
       const openBuzzBtn = document.getElementById("openBuzzBtn"); if (openBuzzBtn) openBuzzBtn.onclick = () => {
-        if (roomExpired || state.phase === "FINISHED" || !currentWordObj) return; if (!maskedIndices.length) return alert("請至少挖空一個字母。"); clearTimers();
+        if (roomExpired || state.phase === "FINISHED" || !currentWordObj) return;
+        if (!maskedIndices.length && state.maskEnabled) return alert("請至少挖空一個字母。");
+        clearTimers();
         const sortedMasks = [...maskedIndices].sort((a, b) => a - b);
         const choiceOptions = refreshChoiceOptionsForCurrent([]);
         state = {
           ...state, room: currentRoom, phase: "BUZZING", maskCurtainActive: false, word: currentWordObj.word,
           phonetic: currentWordObj.phonetic || "", hint: currentWordObj.hint || "", phonologicalTask: currentWordObj.phonologicalTask || "",
           maskedIndices: sortedMasks, clueIndices: [], retryHintText: "",
-          promptMode: "tap_choice", phonicsGroup: selectedPhonicsGroup, choiceOptions,
-          difficulty: currentDifficulty, showPhonetic: preset.showPhonetic, showHint: preset.showHint,
+          promptMode: "tap_choice", phonicsGroup: selectedPhonicsTags[0] || "all",
+          selectedPhonicsTags: [...selectedPhonicsTags], phonicsFilterLogic, choiceOptions,
+          difficulty: currentDifficulty,
           winner: null, countdown: 0, lockedSeats: [], lastFeedback: "開放搶答中"
         };
         broadcastState(); renderTeacher();
@@ -1169,7 +1334,8 @@
       const winner = state.winner != null ? String(state.winner).trim() : null, called = Array.isArray(state.calledLetters) ? state.calledLetters : [];
       if (msg.type === "BINGO_CLAIM") {
         const linesCount = Number(msg.linesCount) || 0, markedCount = Number(msg.markedCount) || 0;
-        if (!seat || linesCount < state.targetLines || markedCount < state.targetLines * 5 - 4 || markedCount > 25) return;
+        const minMarksNeeded = Math.min(25, state.targetLines * 5 - 4);
+        if (!seat || linesCount < state.targetLines || markedCount < minMarksNeeded || markedCount > 25) return;
         const now = Date.now(), winners = Array.isArray(state.winners) ? [...state.winners] : [];
         if (state.phase !== "FINISHED") {
           clearTimers(); winners.push({ seat, linesCount, markedCount, at: now });
@@ -1307,7 +1473,7 @@
 
       root.innerHTML = `
         ${isStandby ? `<div class="standby-banner"><span><strong>已進入省電待機</strong>（${standbyReason || "連線已暫時釋放"}）</span><button class="btn btn-primary" id="reconnectBtn" type="button">重新連線</button></div>` : ""}
-        ${state.phase === "FINISHED" ? `<div class="celebrate-overlay">${renderConfettiHtml(14)}<div class="badge warn" style="display:inline-block;">BINGO 連線慶祝・第 ${state.roundId} 局已結束（目標 ${state.targetLines} 條連線）</div><div class="result-winners">獲勝座號：${winnersList || "無"}</div><div class="small">等待老師按「再來一局」後自動重洗新盤面。</div></div>` : ""}
+        ${state.phase === "FINISHED" ? `<div class="celebrate-overlay focal-enter">${renderConfettiHtml(14)}<div class="badge warn" style="display:inline-block;">BINGO 連線慶祝・第 ${state.roundId} 局已結束（目標 ${state.targetLines} 條連線）</div><div class="result-winners">獲勝座號：${winnersList || "無"}</div><div class="small">等待老師按「再來一局」後自動重洗新盤面。</div></div>` : ""}
         <div class="grid-2">
           <div class="panel">
             <h2><span>作答區（房間 ${currentRoom}｜第 ${state.roundId} 局）</span><span class="small">${mySeat}${myName ? `・${myName}` : ""}</span></h2>
@@ -1328,9 +1494,9 @@
               ${!isStandby && !roomExpired && state.phase === "FINISHED" ? "本局已結算" : ""}
             </div>
             ${state.maskCurtainActive && !hideWordStage ? `
-              <div class="curtain-stage"><div style="font-size:1.1rem; font-weight:900; margin-bottom:4px;">老師正在調整遮罩中</div><div class="small" style="color:#e2e8f0;">投影遮蔽幕已啟動，請稍候老師揭曉新題目。</div></div>
+              <div class="curtain-stage focal-enter"><div style="font-size:1.1rem; font-weight:900; margin-bottom:4px;">老師正在調整遮罩中</div><div class="small" style="color:#e2e8f0;">投影遮蔽幕已啟動，請稍候老師揭曉新題目。</div></div>
             ` : `
-              <div class="mask-stage">
+              <div class="mask-stage focal-enter">
                 ${state.phase === "COUNTDOWN_START" ? `<div class="small" style="font-weight:700;">準備好了嗎？</div><div class="countdown-giant">${state.countdown}</div>` : (hideWordStage ? `<div class="small" style="padding:18px 0; font-weight:700;">等待老師按下「開始遊戲」，題目將同步出現。</div>` : `
                   <div class="letter-row">${maskedItems.map(item => `<div class="letter-box static ${item.state === "masked" ? "masked" : (item.state === "clue" ? "clue-open" : "")}">${item.ch}</div>`).join("")}</div>
                   <div class="meta-row">${state.showPhonetic && state.phonetic ? `<span>${state.phonetic}</span>` : ""}${state.showHint && state.hint ? `<span>${state.hint}</span>` : ""}</div>
@@ -1343,7 +1509,7 @@
               ${canClaimBingo ? `<button class="btn btn-bingo" id="claimBingoBtn" type="button">BINGO!</button>` : ""}
             </div>
             ${(!isStandby && !roomExpired && state.phase === "ANSWERING" && isMe) ? `
-              <div class="toolbar" id="choiceOptionsBar" style="margin-top:14px; gap:10px;">
+              <div class="toolbar focal-enter" id="choiceOptionsBar" style="margin-top:14px; gap:10px;">
                 ${tapOptions.map(opt => `
                   <button class="btn btn-accent choice-btn" type="button" data-choice="${opt.label}">${opt.label}</button>
                 `).join("")}
@@ -1380,17 +1546,19 @@
     document.getElementById("exportSubmissionsBtn").onclick = () => { exportSubmissionsJson().catch(() => { const msgEl = document.getElementById("customWordMsg"); if (msgEl) msgEl.textContent = "匯出失敗，請檢查 Firebase 權限或網路。"; }); };
     document.getElementById("addCustomWordBtn").onclick = async () => {
       const g = Number(document.getElementById("customGradeSelect").value) || 3;
-      const pg = document.getElementById("customPhonicsSelect").value || "all";
+      const tags = [...selectedCustomTags];
+      const pg = tags[0] || "all";
       const w = (document.getElementById("customWordInput").value || "").trim();
       const phonetic = (document.getElementById("customPhoneticInput").value || "").trim();
       const hint = (document.getElementById("customHintInput").value || "").trim() || "老師自訂單字";
       if (!w) return alert("請輸入英文單字。");
       if (!Array.isArray(customWordsByGrade[g])) customWordsByGrade[g] = [];
-      customWordsByGrade[g].push({ word: w, phonicsGroup: pg, phonetic, hint, phonologicalTask: "聽辨拼讀", chunkMasks: { onset: [0], vowel: [Math.min(1, w.length - 1)], ending: [w.length - 1] } });
+      customWordsByGrade[g].push({ word: w, tags, phonicsGroup: pg, phonetic, hint, phonologicalTask: "聽辨拼讀", chunkMasks: { onset: [0], vowel: [Math.min(1, w.length - 1)], ending: [w.length - 1] } });
       saveCustomWords(); if (!selectedGrades.includes(g)) selectedGrades.push(g);
       document.getElementById("customWordInput").value = ""; document.getElementById("customPhoneticInput").value = ""; document.getElementById("customHintInput").value = "";
+      selectedCustomTags = [];
       openWordSettingsModal(); document.getElementById("customWordMsg").textContent = `已新增「${w}」至 ${g} 年級`;
-      await submitWordToInbox({ grade: g, phonicsGroup: pg, word: w, phonetic, hint }); renderTeacher();
+      await submitWordToInbox({ grade: g, phonicsGroup: pg, tags, word: w, phonetic, hint }); renderTeacher();
     };
 
     channel.onmessage = (e) => { if (fbDb) return; const msg = e.data; if (msg.type === "STATE_UPDATE" && ROLE === "student" && msg.room === currentRoom) { state = normalizeState(msg.payload); renderStudent(); } else handleStudentEvent(msg); };
