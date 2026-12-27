@@ -47,10 +47,10 @@
     .compound-pill {
       display: inline-flex; align-items: center; border-radius: 999px;
       border: 2px solid #fdba74; background: #fff7ed; color: #9a3412;
-      font-size: 0.82rem; font-weight: 800; overflow: hidden; line-height: 1.2; cursor: help;
+      font-size: 0.78rem; font-weight: 800; overflow: hidden; line-height: 1.2; cursor: help;
     }
-    .compound-pill .cp-grade { background: var(--primary); color: #fff; padding: 4px 10px; }
-    .compound-pill .cp-phonics { padding: 4px 11px; color: #7c2d12; background: #fff7ed; }
+    .compound-pill .cp-grade { background: var(--primary); color: #fff; padding: 3px 9px; }
+    .compound-pill .cp-phonics { padding: 3px 10px; color: #7c2d12; background: #fff7ed; }
     .panel { background: var(--card); border: 2px solid var(--border); border-radius: 20px; padding: 18px 20px; box-shadow: var(--shadow); }
     .panel h2 { margin: 0 0 12px; font-size: 1.05rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
     .title-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -82,7 +82,7 @@
     .btn {
       border: none; border-radius: 12px; padding: 9px 14px; font-weight: 700;
       cursor: pointer; font-size: 0.92rem; touch-action: manipulation; min-height: 42px;
-      transition: transform 0.08s ease, box-shadow 0.12s ease;
+      transition: transform 0.08s ease, box-shadow 0.12s ease, background-color 0.15s ease;
     }
     .btn:active:not(:disabled) { transform: scale(0.97); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -92,41 +92,63 @@
     .btn-outline { background: #fff; border: 2px solid var(--border); color: var(--text); }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-pending { background: #475569; color: #fff; }
+    .btn-focus {
+      background: var(--primary); color: #fff;
+      box-shadow: 0 0 0 3px rgba(255, 122, 89, 0.28), 0 6px 16px rgba(255, 122, 89, 0.35);
+    }
+    .btn-focus-teal {
+      background: var(--secondary); color: #fff;
+      box-shadow: 0 0 0 3px rgba(46, 196, 182, 0.28), 0 6px 16px rgba(46, 196, 182, 0.32);
+    }
+    .btn-unlock-alert {
+      background: #f59e0b; color: #1f2937; font-weight: 900;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
+    }
     .btn-bingo {
       background: linear-gradient(135deg, #f59e0b, #ff7a59); color: #fff; font-size: 1.25rem;
       font-weight: 900; padding: 14px 32px; border-radius: 16px; animation: pulseBingo 1s infinite alternate;
     }
     @keyframes pulseBingo { from { transform: scale(1); } to { transform: scale(1.04); } }
+    @keyframes maskPulse {
+      0%, 100% { box-shadow: 0 3px 0 #eadcc6, 0 0 0 0 rgba(255, 122, 89, 0.22); }
+      50% { box-shadow: 0 3px 0 #eadcc6, 0 0 0 6px rgba(255, 122, 89, 0); }
+    }
     .mask-stage {
+      position: relative;
       background: linear-gradient(180deg, #fffdf9 0%, #fff6e8 100%);
-      border: 2px dashed var(--accent); border-radius: 18px; padding: 20px 16px; text-align: center; margin: 12px 0;
+      border: 2px dashed var(--accent); border-radius: 18px; padding: 24px 16px 18px; text-align: center; margin: 12px 0;
+    }
+    .stage-curtain-btn {
+      position: absolute; top: 10px; right: 12px;
+      min-height: 30px; padding: 4px 10px; font-size: 0.78rem; border-radius: 999px;
+      background: #fff; border: 1.5px solid #e6d5b8; color: #7c2d12; font-weight: 800; cursor: pointer;
     }
     .curtain-stage { background: linear-gradient(135deg, #2d3142, #3f4663); color: #fff9f0; border: 2px dashed var(--accent); border-radius: 16px; padding: 22px 16px; text-align: center; margin: 12px 0; }
     .mask-mode-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; padding: 8px 10px; background: #fff; border-radius: 12px; border: 1px solid var(--border); }
-    .letter-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 12px 0; }
+    .letter-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 10px 0; }
     .letter-box {
       width: 60px; height: 70px; border-radius: 14px; border: 2px solid var(--border); background: #fff;
       font-size: 1.9rem; font-weight: 900; display: flex; align-items: center; justify-content: center;
       cursor: pointer; user-select: none; box-shadow: 0 3px 0 #eadcc6;
     }
-    .letter-box.masked { background: #ffe8d6; border-color: var(--primary); border-style: dashed; color: var(--primary-dark); }
+    .letter-box.masked { background: #ffe8d6; border-color: var(--primary); border-style: dashed; color: var(--primary-dark); animation: maskPulse 1.8s ease-in-out infinite; }
     .letter-box.preview-masked { background: #fef3c7; border-color: #d97706; border-style: dashed; color: #92400e; }
     .letter-box.clue-open { background: #dcfce7; border-color: #16a34a; color: #166534; }
     .letter-box.static { cursor: default; }
-    .meta-row { font-size: 0.92rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 8px; }
+    .meta-row { font-size: 0.92rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: 10px; }
+    .meta-toggles { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; }
+    .mini-toggle {
+      border: 1.5px solid var(--border); background: #fff; color: var(--muted);
+      border-radius: 999px; padding: 3px 9px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+    }
+    .mini-toggle.active { background: #e6f7f5; border-color: var(--secondary); color: #0f766e; }
     .hint-pill { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 6px 14px; border-radius: 999px; background: #dcfce7; border: 2px solid #86efac; color: #166534; font-weight: 800; font-size: 0.9rem; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin-top: 10px; }
     .teacher-control-strip {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      background: #f8fafc; border: 1.5px solid var(--border); border-radius: 16px; padding: 12px 14px; margin-top: 12px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+      background: #f1f5f9; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 12px 14px; margin-top: 12px;
     }
-    .teacher-control-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .display-toggles { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .toggle-pill {
-      border: 2px solid var(--border); background: #fff; color: var(--muted);
-      border-radius: 999px; padding: 6px 12px; font-size: 0.84rem; font-weight: 800; cursor: pointer;
-    }
-    .toggle-pill.active { background: #e6f7f5; border-color: var(--secondary); color: #0f766e; }
+    .teacher-control-strip .btn { font-size: 0.88rem; padding: 8px 14px; }
     .filter-bar {
       display: grid; grid-template-columns: 1.15fr 1.15fr; gap: 10px; align-items: center;
       background: #fffaf2; border: 1.5px solid var(--border); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px;
@@ -136,15 +158,18 @@
       background: #fffaf2; border: 2px solid var(--border); border-radius: 16px;
       padding: 14px 16px; margin-bottom: 12px;
     }
-    .status-banner { padding: 12px 16px; border-radius: 14px; font-weight: 800; text-align: center; background: #f3f4f6; margin-bottom: 12px; }
-    .status-banner.LOBBY { background: #f1f5f9; color: #334155; border: 2px dashed #94a3b8; }
-    .status-banner.COUNTDOWN_START { background: #fef3c7; color: #b45309; border: 2px solid #f59e0b; font-size: 1.15rem; }
-    .status-banner.IDLE { background: #eef2ff; color: #3730a3; }
-    .status-banner.BUZZING { background: #e6f7f5; color: #0f766e; border: 2px solid #2ec4b6; }
-    .status-banner.ANSWERING { background: #fff4d6; color: #92400e; border: 2px solid #f59e0b; }
-    .status-banner.COUNTDOWN_RETRY { background: #fee2e2; color: #991b1b; }
-    .status-banner.CALLING_LETTER { background: #dcfce7; color: #166534; }
-    .status-banner.FINISHED { background: #fef3c7; border: 2px solid #f59e0b; color: #92400e; }
+    .status-banner-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+      padding: 10px 16px; border-radius: 14px; font-weight: 800; text-align: center; background: #f3f4f6; margin-bottom: 12px;
+    }
+    .status-banner-row.LOBBY { background: #f1f5f9; color: #334155; border: 2px dashed #94a3b8; }
+    .status-banner-row.COUNTDOWN_START { background: #fef3c7; color: #b45309; border: 2px solid #f59e0b; font-size: 1.1rem; }
+    .status-banner-row.IDLE { background: #eff6ff; color: #1d4ed8; border: 1.5px solid #bfdbfe; }
+    .status-banner-row.BUZZING { background: #e6f7f5; color: #0f766e; border: 2px solid #2ec4b6; }
+    .status-banner-row.ANSWERING { background: #fff4d6; color: #92400e; border: 2px solid #f59e0b; }
+    .status-banner-row.COUNTDOWN_RETRY { background: #fee2e2; color: #991b1b; }
+    .status-banner-row.CALLING_LETTER { background: #dcfce7; color: #166534; }
+    .status-banner-row.FINISHED { background: #fef3c7; border: 2px solid #f59e0b; color: #92400e; }
     .countdown-giant { font-size: 4.2rem; font-weight: 900; color: var(--primary-dark); line-height: 1.1; margin: 12px 0; }
     .player-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .player-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: #f8fafc; border: 2px solid var(--border); border-radius: 999px; font-size: 0.88rem; font-weight: 700; }
@@ -164,7 +189,7 @@
     .bingo-banner { margin-bottom: 10px; padding: 8px 12px; border-radius: 12px; text-align: center; font-weight: 800; background: #f3f4f6; color: var(--muted); }
     .bingo-banner.win { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 2px solid #f59e0b; color: #92400e; }
     .line-toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #ff7a59, #f59e0b); color: #fff; padding: 12px 24px; border-radius: 999px; font-weight: 900; font-size: 1.05rem; z-index: 80; }
-    body.calm-motion .btn-bingo, body.calm-motion .confetti-piece, body.calm-motion .line-toast { animation: none !important; }
+    body.calm-motion .btn-bingo, body.calm-motion .confetti-piece, body.calm-motion .line-toast, body.calm-motion .letter-box.masked { animation: none !important; }
     body.calm-motion .confetti-piece { display: none !important; }
     .input, .select { padding: 8px 12px; border-radius: 10px; border: 2px solid var(--border); font-size: 15px; outline: none; background: #fff; }
     .hidden { display: none !important; }
@@ -403,7 +428,7 @@
     let isStandby = false, standbyReason = "", bgStandbyTimer = null, endStandbyTimer = null;
     let playersMap = {}, roundClockInterval = null;
     let lastSpokenQuestionKey = "";
-    let selectedEditionGradeFilter = "ALL"; // 主篩選：康軒 X 年級 / 翰林 X 年級
+    let selectedEditionGradeFilter = "ALL";
     let pendingBuzzAck = false, pendingChoiceAck = "";
 
     function normalizeSeatKey(rawSeat) { return String(rawSeat || "").trim().replace(/[.#$/\[\]\s]/g, "_").toLowerCase(); }
@@ -587,7 +612,7 @@
     function getStudentJoinUrl(room) { return `${window.location.origin}${window.location.pathname}?role=student&room=${encodeURIComponent(room)}`; }
     function getMaskedWordDisplay(word, indices, clueIndices = []) {
       const clueSet = new Set(clueIndices || []);
-      return word.split("").map((ch, idx) => !indices.includes(idx) ? { ch, state: "open" } : clueSet.has(idx) ? { ch, state: "clue" } : { ch: "_", state: "masked" });
+      return word.split("").map((ch, idx) => !indices.includes(idx) ? { ch, state: "open" } : clueSet.has(idx) ? { ch, state: "clue" } : { ch: "?", state: "masked" });
     }
     function getExpectedAnswer(word, indices, clueIndices = []) {
       const clueSet = new Set(clueIndices || []);
@@ -894,6 +919,7 @@
     function getMixedWords() {
       const dropdownList = getFilteredWordsByDropdown();
       if (dropdownList.length) return dropdownList;
+      if (selectedEditionGradeFilter !== "ALL") return [];
       const activeGrades = selectedGrades.length ? selectedGrades : WORD_DB.grades.map(g => g.grade);
       const list = [];
       WORD_DB.grades.filter(g => activeGrades.includes(g.grade)).forEach(g => {
@@ -989,9 +1015,11 @@
     function renderTeacher() {
       const root = document.getElementById("teacherRoot"); root.classList.remove("hidden");
       const words = getMixedWords();
-      if (!currentWordObj || !words.some(w => w.word === currentWordObj.word)) {
+      if (!words.length) {
+        currentWordObj = null;
+      } else if (!currentWordObj || !words.some(w => w.word === currentWordObj.word)) {
         currentWordObj = words[0];
-        if (currentWordObj) maskedIndices = state.maskEnabled ? applyAutoMask(currentWordObj, state.maskPresetMode || "onset", selectedPhonicsTags) : [];
+        maskedIndices = state.maskEnabled ? applyAutoMask(currentWordObj, state.maskPresetMode || "onset", selectedPhonicsTags) : [];
       }
       const preset = DIFFICULTY_PRESETS[currentDifficulty];
       const usedSet = new Set(Array.isArray(state.usedWords) ? state.usedWords : []);
@@ -1008,6 +1036,10 @@
       const availablePhonics = getAvailablePhonicsGroupsForCurrentEdition();
       const activePhonicsValue = selectedPhonicsTags.length === 1 ? selectedPhonicsTags[0] : (selectedPhonicsTags.length === 0 ? "ALL" : "MULTI");
       const isLobby = state.phase === "LOBBY";
+      const showUnlockBannerBtn = !roomExpired && state.phase !== "FINISHED" && state.phase !== "LOBBY" && (lockedList.length > 0 || state.phase === "ANSWERING");
+
+      const openBuzzCls = state.phase === "IDLE" ? "btn-focus" : "btn-outline";
+      const nextWordCls = state.phase === "CALLING_LETTER" ? "btn-focus-teal" : "btn-outline";
 
       root.innerHTML = `
         <div class="room-card ${isRoomCardCollapsed ? "compact" : ""}">
@@ -1056,7 +1088,7 @@
             <div class="badge warn">BINGO 連線慶祝・本局結算</div>
             <div class="result-winners">並列第一獲勝座號：${winners.map(w => `${w.seat} 號`).join("、") || "尚無"}</div>
             <div class="toolbar" style="margin-top:14px;">
-              <button class="btn btn-primary" id="nextRoundBtn" type="button">再來一局</button>
+              <button class="btn btn-focus" id="nextRoundBtn" type="button">再來一局</button>
               <button class="btn btn-outline" id="copySummaryBtn" type="button">複製本局紀錄</button>
             </div>
           </div>
@@ -1101,10 +1133,11 @@
             <div class="mask-stage"><div class="small" style="font-weight:700;">準備出題…</div><div class="countdown-giant">${state.countdown}</div></div>
           ` : (currentWordObj ? `
             <div class="mask-stage">
+              ${!isLobby ? `<button type="button" class="stage-curtain-btn" id="toggleCurtainBtn">${state.maskCurtainActive ? "揭曉畫面" : "遮蔽幕"}</button>` : ""}
               ${state.maskCurtainActive ? `
                 <div class="curtain-stage">
                   <div style="font-size:1.15rem; font-weight:900; margin-bottom:6px;">投影遮蔽幕已啟動（防偷看中）</div>
-                  <div class="letter-row">${currentWordObj.word.split("").map((ch, idx) => `<div class="letter-box preview-masked" data-idx="${idx}">${maskedIndices.includes(idx) ? "？" : ch}</div>`).join("")}</div>
+                  <div class="letter-row">${currentWordObj.word.split("").map((ch, idx) => `<div class="letter-box preview-masked" data-idx="${idx}">${maskedIndices.includes(idx) ? "?" : ch}</div>`).join("")}</div>
                   <div class="toolbar">
                     <button class="btn btn-secondary" id="revealMaskedWordBtn" type="button">揭曉並同步學生端</button>
                     <button class="btn btn-outline" id="cancelCurtainBtn" type="button">取消遮蔽</button>
@@ -1113,37 +1146,41 @@
               ` : `
                 <div class="letter-row">${currentWordObj.word.split("").map((ch, idx) => {
                   const isM = maskedIndices.includes(idx), isC = clueSet.has(idx);
-                  return `<div class="letter-box ${isC ? "clue-open" : (isM ? "masked" : "")}" data-idx="${idx}">${(!isM || isC) ? ch : "_"}</div>`;
+                  return `<div class="letter-box ${isC ? "clue-open" : (isM ? "masked" : "")}" data-idx="${idx}">${(!isM || isC) ? ch : "?"}</div>`;
                 }).join("")}</div>
                 <div class="meta-row">
                   ${state.showHint ? `<span><strong>中文提示：</strong>${currentWordObj.hint || "-"}</span>` : ""}
                   ${state.showPhonetic ? `<span><strong>音標：</strong>${currentWordObj.phonetic || "-"}</span>` : ""}
                   ${state.timerEnabled ? `<span><strong>答題時限：</strong>${preset.seconds} 秒</span>` : ""}
+                  <span class="meta-toggles">
+                    <button class="mini-toggle ${state.showHint ? "active" : ""}" id="toggleShowHintBtn" type="button">提示:${state.showHint ? "開" : "關"}</button>
+                    <button class="mini-toggle ${state.showPhonetic ? "active" : ""}" id="toggleShowPhoneticBtn" type="button">音標:${state.showPhonetic ? "開" : "關"}</button>
+                  </span>
                 </div>
                 ${state.retryHintText ? `<div class="hint-pill">💡 重搶提示：${state.retryHintText}</div>` : ""}
               `}
             </div>
-          ` : `<div class="mask-stage small">此「版本＋年級」組合目前沒有單字，請改選「全部版本・全年級」。</div>`)}
+          ` : `
+            <div class="mask-stage">
+              <div class="small" style="font-weight:700; margin-bottom:8px;">此「版本＋年級」組合目前沒有單字（請檢查詞庫 <code>sourceRefs</code> 上下學期標註）。</div>
+              <button class="btn btn-outline" id="resetEditionAllBtn" type="button">切回全部版本・全年級</button>
+            </div>
+          `)}
 
-          <div class="status-banner ${state.phase}">目前狀態：${roomExpired ? "房間已過期" : state.phase}${state.winner ? `｜搶答座號：${state.winner}` : ""}${state.countdown > 0 ? `（${state.countdown}s）` : ""}${lockedList.length ? `｜已鎖定：${lockedList.join(", ")}` : ""}${state.lastFeedback ? `｜${state.lastFeedback}` : ""}</div>
+          <div class="status-banner-row ${state.phase}">
+            <span>目前狀態：${roomExpired ? "房間已過期" : state.phase}${state.winner ? `｜搶答座號：${state.winner}` : ""}${state.countdown > 0 ? `（${state.countdown}s）` : ""}${lockedList.length ? `｜已鎖定：${lockedList.join(", ")}` : ""}${state.lastFeedback ? `｜${state.lastFeedback}` : ""}</span>
+            ${showUnlockBannerBtn ? `<button class="btn ${lockedList.length ? "btn-unlock-alert" : "btn-outline"}" id="unlockSeatsBtn" type="button" style="min-height:32px; padding:4px 12px; font-size:0.82rem;">解除鎖定</button>` : ""}
+          </div>
 
           ${isLobby ? `
-            <div class="toolbar"><button class="btn btn-primary" id="startGameBtn" type="button" ${(roomExpired || !currentWordObj) ? "disabled" : ""} style="padding:12px 28px; font-size:1.05rem;">開始遊戲（倒數 3 秒）</button></div>
+            <div class="toolbar"><button class="btn btn-focus" id="startGameBtn" type="button" ${(roomExpired || !currentWordObj) ? "disabled" : ""} style="padding:12px 28px; font-size:1.05rem;">開始遊戲（倒數 3 秒）</button></div>
           ` : `
             <div class="teacher-control-strip">
-              <div class="teacher-control-group">
-                <button class="btn ${state.phase === "IDLE" ? "btn-primary" : "btn-outline"}" id="openBuzzBtn" type="button" ${(roomExpired || state.phase === "FINISHED" || state.phase === "COUNTDOWN_START" || !currentWordObj) ? "disabled" : ""}>開放搶答</button>
-                <button class="btn btn-secondary" id="nextRandomWordBtn" type="button" ${(roomExpired || state.phase === "FINISHED" || state.phase === "COUNTDOWN_START" || unusedWords.length === 0) ? "disabled" : ""}>下一題</button>
-                <button class="btn btn-outline" id="replayWordBtn" type="button" ${(!currentWordObj || state.phase === "COUNTDOWN_START") ? "disabled" : ""}>重播</button>
-                <button class="btn btn-outline" id="slowReplayWordBtn" type="button" ${(!currentWordObj || state.phase === "COUNTDOWN_START") ? "disabled" : ""}>慢速</button>
-                <button class="btn ${lockedList.length ? "btn-accent" : "btn-outline"}" id="unlockSeatsBtn" type="button" ${(roomExpired || state.phase === "FINISHED" || state.phase === "COUNTDOWN_START") ? "disabled" : ""}>解除鎖定</button>
-                <button class="btn btn-outline" id="toggleCurtainBtn" type="button">遮蔽幕</button>
-                <button class="btn btn-danger" id="resetBtn" type="button" ${(roomExpired || state.phase === "FINISHED") ? "disabled" : ""}>重置本題</button>
-              </div>
-              <div class="display-toggles">
-                <button class="toggle-pill ${state.showHint ? "active" : ""}" id="toggleShowHintBtn" type="button">中文提示：${state.showHint ? "開" : "關"}</button>
-                <button class="toggle-pill ${state.showPhonetic ? "active" : ""}" id="toggleShowPhoneticBtn" type="button">音標：${state.showPhonetic ? "開" : "關"}</button>
-              </div>
+              <button class="btn ${openBuzzCls}" id="openBuzzBtn" type="button" ${(roomExpired || state.phase === "FINISHED" || state.phase === "COUNTDOWN_START" || !currentWordObj) ? "disabled" : ""}>開放搶答</button>
+              <button class="btn btn-outline" id="replayWordBtn" type="button" ${(!currentWordObj || state.phase === "COUNTDOWN_START") ? "disabled" : ""}>重播</button>
+              <button class="btn btn-outline" id="slowReplayWordBtn" type="button" ${(!currentWordObj || state.phase === "COUNTDOWN_START") ? "disabled" : ""}>慢速</button>
+              <button class="btn ${nextWordCls}" id="nextRandomWordBtn" type="button" ${(roomExpired || state.phase === "FINISHED" || state.phase === "COUNTDOWN_START" || unusedWords.length === 0) ? "disabled" : ""}>下一題</button>
+              <button class="btn btn-outline" id="resetBtn" type="button" ${(roomExpired || state.phase === "FINISHED") ? "disabled" : ""}>重置本題</button>
             </div>
           `}
 
@@ -1229,9 +1266,16 @@
           }
           maskedIndices = state.maskEnabled ? applyAutoMask(currentWordObj, state.maskPresetMode || "onset", selectedPhonicsTags) : [];
           state.choiceOptions = refreshChoiceOptionsForCurrent([]);
+        } else {
+          currentWordObj = null;
         }
         state.lastFeedback = msg; broadcastState(); renderTeacher();
       };
+
+      document.getElementById("resetEditionAllBtn")?.addEventListener("click", () => {
+        selectedEditionGradeFilter = "ALL";
+        applyFilterUpdate("已切回全部版本・全年級");
+      });
 
       document.getElementById("editionGradeSelect")?.addEventListener("change", (e) => {
         selectedEditionGradeFilter = e.target.value;
@@ -1283,7 +1327,7 @@
         if (state.phase !== "LOBBY") state.maskCurtainActive = true;
         broadcastState(); renderTeacher();
       });
-      document.getElementById("toggleCurtainBtn")?.addEventListener("click", () => { state.maskCurtainActive = true; broadcastState(); renderTeacher(); });
+      document.getElementById("toggleCurtainBtn")?.addEventListener("click", () => { state.maskCurtainActive = !state.maskCurtainActive; broadcastState(); renderTeacher(); });
       document.getElementById("revealMaskedWordBtn")?.addEventListener("click", () => { if (!maskedIndices.length && state.maskEnabled) return alert("請至少遮罩一個字母。"); state.maskCurtainActive = false; state.maskRevealNonce = (Number(state.maskRevealNonce)||0)+1; state.maskedIndices = [...maskedIndices].sort((a,b)=>a-b); state.choiceOptions = refreshChoiceOptionsForCurrent([]); broadcastState(); renderTeacher(); });
       document.getElementById("cancelCurtainBtn")?.addEventListener("click", () => { state.maskCurtainActive = false; broadcastState(); renderTeacher(); });
       root.querySelectorAll("[data-idx]").forEach(box => box.onclick = () => {
@@ -1439,7 +1483,7 @@
             <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; align-items:center;">
               <button class="btn btn-outline" id="changeRoomBtn" type="button" style="padding:5px 10px; font-size:0.82rem; min-height:auto;">切換房間</button>
             </div>
-            <div class="status-banner ${state.phase}">
+            <div class="status-banner-row ${state.phase}">
               ${state.phase === "LOBBY" ? "等候老師開始遊戲" : state.phase === "COUNTDOWN_START" ? `${state.countdown} 秒後出題` : state.phase === "BUZZING" ? (isLocked ? "本題已鎖定" : (pendingBuzzAck ? "已送出搶答，等待確認…" : "請按搶答！")) : state.phase === "ANSWERING" ? (isMe ? `輪到你作答！（${state.countdown}s）` : `座號 ${winnerSeat} 作答中`) : state.phase === "CALLING_LETTER" ? (isMe ? "答對了！選字母" : `座號 ${winnerSeat} 選字母中`) : state.phase === "FINISHED" ? "本局已結算" : "等待老師開放搶答"}
             </div>
             ${state.maskCurtainActive && !hideWordStage ? `<div class="curtain-stage">老師正在調整遮罩中</div>` : `
