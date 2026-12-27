@@ -3,231 +3,256 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>拼字賓果搶答系統｜活力教室風</title>
+  <title>拼字賓果搶答系統｜莫蘭迪教室風</title>
   <style>
     :root {
-      --bg: #fff9f0;
-      --card: #ffffff;
-      --primary: #ff7a59;
-      --primary-dark: #e05d3b;
-      --secondary: #2ec4b6;
-      --accent: #ffbf69;
-      --text: #2d3142;
-      --muted: #6b7280;
-      --border: #f0e6d2;
-      --danger: #e63946;
-      --success: #2a9d8f;
-      --ready: #7c3aed;
-      --ready-bg: #f3e8ff;
-      --shadow: 0 8px 24px rgba(45, 49, 66, 0.08);
+      --bg: #f6f3ee;
+      --card: #fdfcfa;
+      --primary: #c97a63;
+      --primary-dark: #a85f4b;
+      --secondary: #6f9c92;
+      --secondary-dark: #547d74;
+      --accent: #d8b57c;
+      --accent-soft: #f5ecdc;
+      --text: #343942;
+      --muted: #6e747f;
+      --border: #e5ddd0;
+      --danger: #b85d5d;
+      --success: #4d8a7e;
+      --ready: #7e739e;
+      --ready-bg: #efebf7;
+      --shadow: 0 6px 20px rgba(52, 57, 66, 0.06);
     }
     * { box-sizing: border-box; font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; }
-    .app { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; padding: 18px; }
+    .app { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
     .topbar {
-      background: var(--card); border: 2px solid var(--border); border-radius: 18px;
-      padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center;
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 18px;
+      padding: 14px 22px; display: flex; flex-wrap: wrap; align-items: center;
       justify-content: space-between; gap: 12px; box-shadow: var(--shadow);
       position: relative; z-index: 30;
     }
-    .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 800; font-size: 1.15rem; }
+    .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 800; font-size: 1.15rem; letter-spacing: 0.02em; }
     .audio-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; position: relative; }
     .audio-toggle {
-      border: 2px solid var(--border); background: #fff; color: var(--muted);
-      border-radius: 999px; padding: 4px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      border: 1.5px solid var(--border); background: #fff; color: var(--muted);
+      border-radius: 999px; padding: 5px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
     }
-    .audio-toggle.on { background: #e6f7f5; border-color: var(--secondary); color: #0f766e; }
-    .audio-toggle.muted { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
-    .audio-toggle.calm { background: #eef2ff; border-color: #6366f1; color: #3730a3; }
-    .badge { font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; background: #fff1e6; color: var(--primary-dark); font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
-    .badge.ok { background: #e6f7f5; color: var(--success); border: 1px solid #99f6e4; }
-    .badge.warn { background: #fff4d6; color: #b45309; border: 1px solid #fde68a; }
-    .badge.err { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .audio-toggle.on { background: #e8f1ef; border-color: var(--secondary); color: var(--secondary-dark); }
+    .audio-toggle.muted { background: #f8eaea; border-color: var(--danger); color: #8c3f3f; }
+    .audio-toggle.calm { background: #ececf4; border-color: #8b8da8; color: #4f5270; }
+    .badge { font-size: 0.78rem; padding: 4px 11px; border-radius: 999px; background: #f4ebe5; color: var(--primary-dark); font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+    .badge.ok { background: #e8f1ef; color: var(--success); border: 1px solid #c6dcd7; }
+    .badge.warn { background: #f7f1e3; color: #8c6a34; border: 1px solid #e6d7b9; }
+    .badge.err { background: #f8eaea; color: #8c3f3f; border: 1px solid #e2c2c2; }
     .dev-menu-wrap { position: relative; }
     .dev-menu-panel {
       position: absolute; top: calc(100% + 8px); right: 0; min-width: 210px;
-      background: #fff; border: 2px solid var(--border); border-radius: 14px;
-      box-shadow: 0 12px 28px rgba(45, 49, 66, 0.14); padding: 8px;
+      background: #fff; border: 1.5px solid var(--border); border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(52, 57, 66, 0.12); padding: 8px;
       display: flex; flex-direction: column; gap: 6px; z-index: 50;
     }
     .dev-menu-panel .btn { width: 100%; justify-content: flex-start; text-align: left; font-size: 0.85rem; padding: 8px 12px; min-height: auto; }
     .phonics-pill {
       display: inline-flex; align-items: center; border-radius: 999px;
-      border: 2px solid #fdba74; background: #fff7ed; color: #7c2d12;
-      font-size: 0.78rem; font-weight: 800; padding: 3px 10px; line-height: 1.25;
-      max-width: 440px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      border: 1.5px solid #e3c8ba; background: #f8f0eb; color: var(--primary-dark);
+      font-size: 0.78rem; font-weight: 800; padding: 3px 11px; line-height: 1.25;
+      max-width: 460px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
-    .panel { background: var(--card); border: 2px solid var(--border); border-radius: 20px; padding: 18px 20px; box-shadow: var(--shadow); }
-    .panel h2 { margin: 0 0 12px; font-size: 1.05rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .panel { background: var(--card); border: 1.5px solid var(--border); border-radius: 20px; padding: 20px 22px; box-shadow: var(--shadow); }
+    .panel h2 { margin: 0 0 14px; font-size: 1.05rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .panel-muted { background: #f4f1ec; border-color: #dfd8cc; box-shadow: none; }
     .title-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .grade-checks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .grade-chip {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
-      border-radius: 999px; border: 2px solid var(--border); background: #fff; font-weight: 700; font-size: 0.88rem; cursor: pointer; user-select: none;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px;
+      border-radius: 999px; border: 1.5px solid var(--border); background: #fff; font-weight: 700; font-size: 0.86rem; cursor: pointer; user-select: none;
     }
-    .grade-chip.checked { background: #fff1e6; border-color: var(--primary); color: var(--primary-dark); }
+    .grade-chip.checked { background: #f5ebe6; border-color: var(--primary); color: var(--primary-dark); }
     .control-row {
       display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-      margin-bottom: 12px; padding: 10px 12px; background: #fffaf2; border: 1px solid var(--border); border-radius: 12px;
+      margin-bottom: 14px; padding: 12px 14px; background: #f9f6f1; border: 1px solid var(--border); border-radius: 14px;
     }
     .chip-group { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .tag-chip { border: 2px solid var(--border); background: #fff; color: var(--text); border-radius: 999px; padding: 4px 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .tag-chip { border: 1.5px solid var(--border); background: #fff; color: var(--text); border-radius: 999px; padding: 4px 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
     .tag-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
     .btn {
-      border: none; border-radius: 12px; padding: 9px 14px; font-weight: 700;
+      border: none; border-radius: 12px; padding: 9px 15px; font-weight: 700;
       cursor: pointer; font-size: 0.92rem; touch-action: manipulation; min-height: 42px;
       transition: transform 0.08s ease, box-shadow 0.12s ease, background-color 0.15s ease;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .btn:active:not(:disabled) { transform: scale(0.97); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(255, 122, 89, 0.28); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 3px 10px rgba(201, 122, 99, 0.25); }
     .btn-secondary { background: var(--secondary); color: #fff; }
-    .btn-accent { background: var(--accent); color: #2d3142; }
-    .btn-outline { background: #fff; border: 2px solid var(--border); color: var(--text); }
+    .btn-accent { background: var(--accent); color: #343942; }
+    .btn-outline { background: #fff; border: 1.5px solid var(--border); color: var(--text); }
     .btn-danger { background: var(--danger); color: #fff; }
-    .btn-pending { background: #475569; color: #fff; }
+    .btn-pending { background: #64707d; color: #fff; }
     .btn-focus {
       background: var(--primary); color: #fff;
-      box-shadow: 0 0 0 3px rgba(255, 122, 89, 0.28), 0 6px 16px rgba(255, 122, 89, 0.35);
+      box-shadow: 0 0 0 3px rgba(201, 122, 99, 0.24), 0 5px 14px rgba(201, 122, 99, 0.28);
     }
     .btn-focus-teal {
       background: var(--secondary); color: #fff;
-      box-shadow: 0 0 0 3px rgba(46, 196, 182, 0.28), 0 6px 16px rgba(46, 196, 182, 0.32);
+      box-shadow: 0 0 0 3px rgba(111, 156, 146, 0.24), 0 5px 14px rgba(111, 156, 146, 0.28);
     }
     .btn-unlock-alert {
-      background: #f59e0b; color: #1f2937; font-weight: 900;
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
+      background: var(--accent); color: #2f2a22; font-weight: 900;
+      box-shadow: 0 0 0 3px rgba(216, 181, 124, 0.35);
     }
     .btn-bingo {
-      background: linear-gradient(135deg, #f59e0b, #ff7a59); color: #fff; font-size: 1.25rem;
-      font-weight: 900; padding: 14px 32px; border-radius: 16px; animation: pulseBingo 1s infinite alternate;
-    }
-    @keyframes pulseBingo { from { transform: scale(1); } to { transform: scale(1.04); } }
-    @keyframes maskPulse {
-      0%, 100% { box-shadow: 0 3px 0 #eadcc6, 0 0 0 0 rgba(255, 122, 89, 0.22); }
-      50% { box-shadow: 0 3px 0 #eadcc6, 0 0 0 6px rgba(255, 122, 89, 0); }
+      background: linear-gradient(135deg, #d8a962, #c97a63); color: #fff; font-size: 1.2rem;
+      font-weight: 900; padding: 14px 30px; border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(201, 122, 99, 0.3);
     }
     .mask-stage {
       position: relative;
-      background: linear-gradient(180deg, #fffdf9 0%, #fff6e8 100%);
-      border: 2px dashed var(--accent); border-radius: 18px; padding: 28px 16px 18px; text-align: center; margin: 12px 0;
+      background: linear-gradient(180deg, #fdfcfa 0%, #f5efe5 100%);
+      border: 1.5px dashed #d6c5ab; border-radius: 18px; padding: 30px 18px 22px; text-align: center; margin: 14px 0;
     }
     .stage-curtain-btn {
       position: absolute; top: 10px; right: 12px;
       min-height: 30px; padding: 4px 12px; font-size: 0.78rem; border-radius: 999px;
-      background: #fff; border: 1.5px solid #e6d5b8; color: #7c2d12; font-weight: 800; cursor: pointer;
+      background: #fff; border: 1.5px solid #dfd3bf; color: #6e5a44; font-weight: 800; cursor: pointer;
     }
-    .curtain-stage { background: linear-gradient(135deg, #2d3142, #3f4663); color: #fff9f0; border: 2px dashed var(--accent); border-radius: 16px; padding: 22px 16px; text-align: center; margin: 12px 0; }
-    .letter-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 10px 0; }
+    .curtain-stage { background: #3f4654; color: #f6f3ee; border: 1.5px dashed var(--accent); border-radius: 16px; padding: 24px 18px; text-align: center; margin: 12px 0; }
+    .letter-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 12px 0; }
     .letter-box {
       width: 60px; height: 70px; border-radius: 14px; border: 2px solid var(--border); background: #fff;
       font-size: 1.9rem; font-weight: 900; display: flex; align-items: center; justify-content: center;
-      cursor: pointer; user-select: none; box-shadow: 0 3px 0 #eadcc6;
+      cursor: pointer; user-select: none; box-shadow: 0 3px 0 #e2d9cb; color: var(--text);
     }
-    .letter-box.masked { background: #ffe8d6; border-color: var(--primary); border-style: dashed; color: var(--primary-dark); animation: maskPulse 1.8s ease-in-out infinite; }
-    .letter-box.preview-masked { background: #fef3c7; border-color: #d97706; border-style: dashed; color: #92400e; }
-    .letter-box.clue-open { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    /* 待拼讀：虛線＋低飽和暖陶粉 */
+    .letter-box.masked { background: #f3e6e1; border-color: var(--primary); border-style: dashed; color: var(--primary-dark); }
+    .letter-box.preview-masked { background: #f5eddc; border-color: #c29b59; border-style: dashed; color: #7a5c29; }
+    /* 已提示：實線＋低飽和灰綠 */
+    .letter-box.clue-open { background: #e6f0ed; border-color: var(--secondary); border-style: solid; color: var(--secondary-dark); }
     .letter-box.static { cursor: default; }
-    .meta-row { font-size: 0.92rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: 10px; }
+    .meta-row { font-size: 0.92rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: 12px; }
     .meta-toggles { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; }
     .mini-toggle {
       border: 1.5px solid var(--border); background: #fff; color: var(--muted);
       border-radius: 999px; padding: 3px 9px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
     }
-    .mini-toggle.active { background: #e6f7f5; border-color: var(--secondary); color: #0f766e; }
-    .hint-pill { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 6px 14px; border-radius: 999px; background: #dcfce7; border: 2px solid #86efac; color: #166534; font-weight: 800; font-size: 0.9rem; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin-top: 10px; }
+    .mini-toggle.active { background: #e8f1ef; border-color: var(--secondary); color: var(--secondary-dark); }
+    .hint-pill { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 6px 14px; border-radius: 999px; background: #e6f0ed; border: 1.5px solid #bdd4ce; color: var(--secondary-dark); font-weight: 800; font-size: 0.9rem; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin-top: 12px; }
     .teacher-control-strip {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
-      background: #f1f5f9; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 12px 14px; margin-top: 12px;
+      background: #efece6; border: 1.5px solid #ded7cb; border-radius: 16px; padding: 13px 16px; margin-top: 14px;
     }
-    .teacher-control-strip .btn { font-size: 0.88rem; padding: 8px 14px; }
-    .strip-divider { width: 1.5px; height: 26px; background: #cbd5e1; margin: 0 2px; }
+    .teacher-control-strip .btn { font-size: 0.88rem; padding: 8px 15px; }
+    .strip-divider { width: 1.5px; height: 26px; background: #cfc6b8; margin: 0 2px; }
     @media (max-width: 720px) { .strip-divider { display: none; } }
-    .lobby-grid { display: grid; grid-template-columns: 360px 1fr; gap: 16px; align-items: start; }
+    .lobby-grid { display: grid; grid-template-columns: 360px 1fr; gap: 18px; align-items: start; }
     @media (max-width: 900px) { .lobby-grid { grid-template-columns: 1fr; } }
-    .lobby-setup-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .lobby-setup-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
     @media (max-width: 600px) { .lobby-setup-grid { grid-template-columns: 1fr; } }
     .multiselect { position: relative; width: 100%; }
     .multiselect-trigger {
       width: 100%; min-height: 42px; padding: 8px 12px; border-radius: 10px;
-      border: 2px solid var(--border); background: #fff; color: var(--text);
+      border: 1.5px solid var(--border); background: #fff; color: var(--text);
       font-size: 0.92rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer;
     }
     .multiselect-panel {
-      position: absolute; top: calc(100% + 6px); left: 0; right: 0; min-width: 280px; max-height: 320px; overflow-y: auto;
-      background: #fff; border: 2px solid var(--border); border-radius: 14px;
-      box-shadow: 0 12px 28px rgba(45, 49, 66, 0.16); padding: 10px; z-index: 45;
+      position: absolute; top: calc(100% + 6px); left: 0; right: 0; min-width: 300px; max-height: 330px; overflow-y: auto;
+      background: #fff; border: 1.5px solid var(--border); border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(52, 57, 66, 0.14); padding: 10px; z-index: 45;
     }
-    .ms-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .ms-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--border); position: sticky; top: -10px; background: #fff; z-index: 2; padding-top: 4px; }
     .ms-mode-group { display: inline-flex; border: 1.5px solid var(--border); border-radius: 8px; overflow: hidden; }
-    .ms-mode-btn { border: none; background: transparent; padding: 4px 9px; font-size: 0.76rem; font-weight: 800; cursor: pointer; color: var(--muted); }
+    .ms-mode-btn { border: none; background: transparent; padding: 4px 10px; font-size: 0.76rem; font-weight: 800; cursor: pointer; color: var(--muted); }
     .ms-mode-btn.active { background: var(--primary); color: #fff; }
     .ms-list { display: grid; grid-template-columns: 1fr; gap: 6px; }
     .ms-item { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 9px; border: 1.5px solid var(--border); background: #fff; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
-    .ms-item.selected { background: #fff1e6; border-color: var(--primary); color: var(--primary-dark); }
+    .ms-item.selected { background: #f5ebe6; border-color: var(--primary); color: var(--primary-dark); }
+    .ms-item.disabled { opacity: 0.48; cursor: not-allowed; background: #f6f4f0; }
+    .ms-badge-meta { margin-left: auto; font-size: 0.74rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
     .status-banner-row {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
-      padding: 10px 16px; border-radius: 14px; font-weight: 800; text-align: center; background: #f3f4f6; margin-bottom: 12px;
+      padding: 11px 16px; border-radius: 14px; font-weight: 800; text-align: center; background: #eeebe5; margin-bottom: 12px;
     }
-    .status-banner-row.LOBBY { background: #f1f5f9; color: #334155; border: 2px dashed #94a3b8; }
-    .status-banner-row.COUNTDOWN_START { background: #fef3c7; color: #b45309; border: 2px solid #f59e0b; font-size: 1.1rem; }
-    .status-banner-row.IDLE { background: #eff6ff; color: #1d4ed8; border: 1.5px solid #bfdbfe; }
-    .status-banner-row.BUZZING { background: #e6f7f5; color: #0f766e; border: 2px solid #2ec4b6; }
-    .status-banner-row.ANSWERING { background: #fff4d6; color: #92400e; border: 2px solid #f59e0b; }
-    .status-banner-row.COUNTDOWN_RETRY { background: #fee2e2; color: #991b1b; }
-    .status-banner-row.CALLING_LETTER { background: #dcfce7; color: #166534; }
-    .status-banner-row.FINISHED { background: #fef3c7; border: 2px solid #f59e0b; color: #92400e; }
-    .countdown-giant { font-size: 4.2rem; font-weight: 900; color: var(--primary-dark); line-height: 1.1; margin: 12px 0; }
+    .status-banner-row.LOBBY { background: #f1efea; color: #525864; border: 1.5px dashed #c4beb2; }
+    .status-banner-row.COUNTDOWN_START { background: #f5eddc; color: #7a5c29; border: 1.5px solid #d8b57c; font-size: 1.08rem; }
+    .status-banner-row.IDLE { background: #e9eff4; color: #3c546e; border: 1.5px solid #c5d4e2; }
+    .status-banner-row.BUZZING { background: #e6f0ed; color: var(--secondary-dark); border: 1.5px solid var(--secondary); }
+    .status-banner-row.ANSWERING { background: #f5ecdc; color: #7a5c29; border: 1.5px solid var(--accent); }
+    .status-banner-row.COUNTDOWN_RETRY { background: #f6e7e7; color: #8c3f3f; border: 1.5px solid #dfbaba; }
+    .status-banner-row.CALLING_LETTER { background: #e6f0ed; color: #3d6b61; border: 1.5px solid #b8d3cc; }
+    .status-banner-row.FINISHED { background: #f5ecdc; border: 1.5px solid var(--accent); color: #7a5c29; }
+
+    /* 學生端任務指令卡 */
+    .task-card {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px; border-radius: 14px; border: 1.5px solid var(--border); background: #f6f3ee;
+      margin-bottom: 14px; transition: border-color 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+    }
+    .task-card-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .task-phase-badge {
+      font-size: 0.78rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      background: #e5dfd5; color: #454b56; white-space: nowrap;
+    }
+    .task-action-text { font-size: 0.98rem; font-weight: 800; color: var(--text); }
+    .task-status-pill { font-size: 0.82rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--border); color: var(--muted); }
+    .task-card.is-my-turn {
+      border: 2.5px solid var(--primary); background: #f8efea;
+      box-shadow: 0 0 0 3px rgba(201, 122, 99, 0.18);
+    }
+    .task-card.is-my-turn .task-phase-badge { background: var(--primary); color: #fff; }
+    .task-card.is-dimmed { opacity: 0.78; filter: saturate(0.65); }
+
+    .countdown-giant { font-size: 4rem; font-weight: 900; color: var(--primary-dark); line-height: 1.1; margin: 12px 0; }
     .player-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; max-height: 200px; overflow-y: auto; }
-    .player-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; background: #f8fafc; border: 2px solid var(--border); border-radius: 999px; font-size: 0.84rem; font-weight: 700; }
-    .player-chip .kick-btn { border: none; background: #fee2e2; color: #991b1b; border-radius: 999px; width: 20px; height: 20px; font-size: 0.78rem; font-weight: 900; cursor: pointer; }
-    .celebrate-overlay { position: relative; overflow: hidden; background: linear-gradient(135deg, #fffbeb, #fff1e6); border: 3px solid #f59e0b; border-radius: 20px; padding: 20px; text-align: center; margin-bottom: 14px; }
+    .player-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; background: #fdfcfa; border: 1.5px solid var(--border); border-radius: 999px; font-size: 0.84rem; font-weight: 700; }
+    .player-chip .kick-btn { border: none; background: #f3e0e0; color: #8c3f3f; border-radius: 999px; width: 20px; height: 20px; font-size: 0.78rem; font-weight: 900; cursor: pointer; }
+    .celebrate-overlay { position: relative; overflow: hidden; background: linear-gradient(135deg, #f9f3e8, #f4e8e1); border: 2px solid var(--accent); border-radius: 20px; padding: 22px; text-align: center; margin-bottom: 16px; }
     .confetti-piece { position: absolute; top: -14px; width: 10px; height: 16px; border-radius: 2px; animation: confettiFall 2.2s linear forwards; pointer-events: none; }
     @keyframes confettiFall { 0% { transform: translateY(-10px) rotate(0deg); opacity: 1; } 100% { transform: translateY(240px) rotate(540deg); opacity: 0; } }
-    .result-winners { font-size: 1.5rem; font-weight: 900; color: #b45309; margin: 8px 0; }
-    .grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; }
+    .result-winners { font-size: 1.4rem; font-weight: 900; color: #7a5c29; margin: 8px 0; }
+    .grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; }
     @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
     .bingo-board { display: grid; gap: 8px; max-width: 360px; margin: 0 auto; }
-    .bingo-cell { aspect-ratio: 1; border-radius: 12px; border: 2px solid var(--border); background: #fff; font-weight: 900; font-size: clamp(1rem, 3.2vw, 1.3rem); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; line-height: 1; }
+    .bingo-cell { aspect-ratio: 1; border-radius: 12px; border: 1.5px solid var(--border); background: #fff; font-weight: 900; font-size: clamp(1rem, 3.2vw, 1.3rem); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; line-height: 1; }
     .bingo-cell .cell-mark { position: absolute; top: 3px; right: 5px; font-size: 0.65rem; font-weight: 900; }
-    .bingo-cell.called { background: var(--secondary); color: #fff; border-color: #0f766e; border-width: 3px; }
-    .bingo-cell.ready-hint { background: var(--ready-bg); border: 2px dashed var(--ready); color: #5b21b6; }
-    .bingo-cell.line-win { background: var(--accent); color: #2d3142; border: 3px solid #d97706; }
-    .bingo-banner { margin-bottom: 10px; padding: 8px 12px; border-radius: 12px; text-align: center; font-weight: 800; background: #f3f4f6; color: var(--muted); }
-    .bingo-banner.win { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 2px solid #f59e0b; color: #92400e; }
+    .bingo-cell.called { background: var(--secondary); color: #fff; border-color: var(--secondary-dark); border-width: 2px; }
+    .bingo-cell.ready-hint { background: var(--ready-bg); border: 2px dashed var(--ready); color: #5c527a; }
+    .bingo-cell.line-win { background: var(--accent); color: #2f2a22; border: 2.5px solid #b58d4d; }
+    .bingo-banner { margin-bottom: 10px; padding: 8px 12px; border-radius: 12px; text-align: center; font-weight: 800; background: #eeebe5; color: var(--muted); }
+    .bingo-banner.win { background: #f5ecdc; border: 1.5px solid var(--accent); color: #7a5c29; }
     .caller-grid { display: grid; grid-template-columns: repeat(13, 1fr); gap: 8px; }
     @media (max-width: 900px) { .caller-grid { grid-template-columns: repeat(9, 1fr); } }
     @media (max-width: 560px) { .caller-grid { grid-template-columns: repeat(6, 1fr); } }
     .caller-tile {
-      height: 46px; border-radius: 10px; border: 2px solid var(--border); background: #fff;
-      font-size: 1.15rem; font-weight: 900; color: var(--text); cursor: pointer;
+      height: 44px; border-radius: 10px; border: 1.5px solid #ddd6c9; background: #fbfaf7;
+      font-size: 1.08rem; font-weight: 800; color: #4f5560; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
     }
-    .caller-tile.called { background: var(--secondary); border-color: #0f766e; color: #fff; }
+    .caller-tile.called { background: var(--secondary); border-color: var(--secondary-dark); color: #fff; }
     .caller-tile:disabled { opacity: 0.45; cursor: not-allowed; }
-    .line-toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #ff7a59, #f59e0b); color: #fff; padding: 12px 24px; border-radius: 999px; font-weight: 900; font-size: 1.05rem; z-index: 80; }
-    body.calm-motion .btn-bingo, body.calm-motion .confetti-piece, body.calm-motion .line-toast, body.calm-motion .letter-box.masked { animation: none !important; }
+    .line-toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: var(--secondary-dark); color: #fff; padding: 11px 22px; border-radius: 999px; font-weight: 800; font-size: 0.98rem; z-index: 80; box-shadow: 0 8px 20px rgba(52, 57, 66, 0.2); }
+    .line-toast.correct { background: var(--primary); }
+    body.calm-motion .confetti-piece, body.calm-motion .line-toast { animation: none !important; }
     body.calm-motion .confetti-piece { display: none !important; }
-    .input, .select { padding: 8px 12px; border-radius: 10px; border: 2px solid var(--border); font-size: 15px; outline: none; background: #fff; width: 100%; }
+    .input, .select { padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--border); font-size: 15px; outline: none; background: #fff; width: 100%; }
     .hidden { display: none !important; }
     .auth-overlay { max-width: 440px; margin: 36px auto; text-align: center; }
-    .env-tip { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--border); color: var(--muted); font-size: 0.84rem; text-align: left; }
-    .env-tip.inapp { background: #fffbeb; border: 2px solid #f59e0b; color: #92400e; }
-    .takeover-box { margin-top: 12px; padding: 12px; border-radius: 12px; background: #fffbeb; border: 2px solid #f59e0b; color: #92400e; font-size: 0.88rem; }
-    .standby-banner { background: #f1f5f9; border: 2px dashed #94a3b8; border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; text-align: center; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
-    .room-card { background: #fff4e6; border: 2px solid #ffd8a8; border-radius: 18px; padding: 16px; }
-    .room-pin { font-size: 2.2rem; font-weight: 900; letter-spacing: 0.14em; color: var(--primary-dark); line-height: 1.1; }
-    .qr-box { background: #fff; border: 2px solid var(--border); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 140px; cursor: zoom-in; }
+    .env-tip { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #f6f3ee; border: 1px solid var(--border); color: var(--muted); font-size: 0.84rem; text-align: left; }
+    .env-tip.inapp { background: #f5ecdc; border: 1.5px solid var(--accent); color: #7a5c29; }
+    .takeover-box { margin-top: 12px; padding: 12px; border-radius: 12px; background: #f5ecdc; border: 1.5px solid var(--accent); color: #7a5c29; font-size: 0.88rem; }
+    .standby-banner { background: #efece6; border: 1.5px dashed #b9b1a4; border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; text-align: center; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+    .room-card { background: #f4ebe4; border: 1.5px solid #e2cfc2; border-radius: 18px; padding: 18px; }
+    .room-pin { font-size: 2.15rem; font-weight: 900; letter-spacing: 0.14em; color: var(--primary-dark); line-height: 1.1; }
+    .qr-box { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 140px; cursor: zoom-in; }
     .qr-box canvas, .qr-box img { width: 112px; height: 112px; display: block; border-radius: 6px; object-fit: contain; }
-    .roster-divider { border-top: 1.5px dashed #ffd8a8; margin: 14px 0 10px; padding-top: 10px; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(45, 49, 66, 0.45); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 60; }
-    .modal-card { width: 100%; max-width: 680px; max-height: 85vh; overflow: auto; background: #fff; border-radius: 20px; padding: 20px; border: 2px solid var(--border); box-shadow: var(--shadow); }
+    .roster-divider { border-top: 1.5px dashed #dcc8ba; margin: 14px 0 10px; padding-top: 10px; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(52, 57, 66, 0.42); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 60; }
+    .modal-card { width: 100%; max-width: 680px; max-height: 85vh; overflow: auto; background: #fdfcfa; border-radius: 20px; padding: 20px; border: 1.5px solid var(--border); box-shadow: var(--shadow); }
     .small { font-size: 0.85rem; color: var(--muted); }
-    .choice-btn { min-width: 96px; padding: 14px 20px; font-size: 1.2rem; font-weight: 800; border: 2px solid #f59e0b; }
-    .qr-lightbox-backdrop { position: fixed; inset: 0; background: rgba(45, 49, 66, 0.78); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 90; }
-    .qr-lightbox-card { background: #fff; border-radius: 24px; padding: 24px 28px; text-align: center; border: 3px solid var(--accent); max-width: 92vw; }
+    .choice-btn { min-width: 96px; padding: 14px 20px; font-size: 1.2rem; font-weight: 800; border: 1.5px solid #c9a468; }
+    .qr-lightbox-backdrop { position: fixed; inset: 0; background: rgba(52, 57, 66, 0.72); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 90; }
+    .qr-lightbox-card { background: #fff; border-radius: 24px; padding: 24px 28px; text-align: center; border: 2px solid var(--accent); max-width: 92vw; }
     .qr-lightbox-card canvas, .qr-lightbox-card img { width: min(360px, 72vw); height: min(360px, 72vw); display: block; margin: 12px auto; border-radius: 12px; }
     .qr-lightbox-pin { font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 900; letter-spacing: 0.16em; color: var(--primary-dark); line-height: 1.1; }
   </style>
@@ -287,7 +312,7 @@
 
     <div class="qr-lightbox-backdrop hidden" id="qrLightboxModal" role="dialog" aria-modal="true">
       <div class="qr-lightbox-card">
-        <div class="small" style="font-weight:800; color:#9a3412;">請學生掃描加入拼字賓果</div>
+        <div class="small" style="font-weight:800; color:var(--primary-dark);">請學生掃描加入拼字賓果</div>
         <div class="qr-lightbox-pin" id="qrLightboxPin">------</div>
         <canvas id="qrLightboxCanvas" width="360" height="360"></canvas>
         <img id="qrLightboxImg" class="hidden" alt="QR Code 放大圖" />
@@ -366,23 +391,91 @@
       challenge: { label: "進階", seconds: 8, speechRate: 1.0 }
     };
 
+    // 明確保留連字號方位（如 -ck、th-、sh），移除括號例詞
     const PHONICS_GROUPS = [
-      { id: "alphabet_sounds", label: "字母與首音", sample: "bat, pen", pronunciation: "", maskMode: "onset" },
-      { id: "short_vowels_cvc", label: "短母音 CVC", sample: "cat, dog", pronunciation: "", maskMode: "vowel" },
-      { id: "initial_consonants_contrast", label: "起始子音對照", sample: "b / d / p", pronunciation: "/b, d, p/", maskMode: "onset" },
-      { id: "magic_e_contrast", label: "e_e 魔術 e", sample: "cap / cape", pronunciation: "/eɪ, iː, aɪ, oʊ/", maskMode: "vowel" },
-      { id: "digraphs_and_nasals", label: "sh, th, ch, ck, ng", sample: "ship, think, duck", pronunciation: "/ʃ, θ, ð, tʃ, k, ŋ/", maskMode: "onset" },
-      { id: "vowel_teams", label: "ee, ea, oa, ai", sample: "tree, boat, rain", pronunciation: "/iː, oʊ, eɪ/", maskMode: "vowel" },
-      { id: "consonant_blends", label: "tr, bl, gr, st", sample: "train, blue, star", pronunciation: "/tr, bl, gr, st/", maskMode: "multi" },
-      { id: "r_controlled_diphthongs", label: "ar, or, oi, ou", sample: "car, fork, coin, out", pronunciation: "/ɑːr, ɔːr, ɔɪ, aʊ/", maskMode: "vowel" },
-      { id: "silent_soft_cg_ph", label: "ph, kn, 軟硬 c/g", sample: "phone, city, gem", pronunciation: "/f, n, s, k, dʒ, ɡ/", maskMode: "ending" }
+      { id: "alphabet_sounds", label: "字母與首音", maskMode: "onset" },
+      { id: "short_vowels_cvc", label: "短母音 CVC", maskMode: "vowel" },
+      { id: "initial_consonants_contrast", label: "起始子音 b- / d- / p-", maskMode: "onset" },
+      { id: "magic_e_contrast", label: "魔術 e（a_e / i_e / o_e）", maskMode: "vowel" },
+      { id: "digraphs_and_nasals", label: "sh / th- / ch- / -ck / -ng", maskMode: "digraph" },
+      { id: "vowel_teams", label: "ee / ea / oa / ai", maskMode: "vowel" },
+      { id: "consonant_blends", label: "tr- / bl- / gr- / st-", maskMode: "onset" },
+      { id: "r_controlled_diphthongs", label: "ar / or / oi / ou", maskMode: "vowel" },
+      { id: "silent_soft_cg_ph", label: "ph- / kn- / 軟硬 c / g", maskMode: "ending" }
     ];
 
     const DIGRAPH_PAIRS = ["ck", "th", "sh", "ch", "ph", "wh", "ng"];
 
-    function formatPhonicsGroupLabel(p) {
-      if (!p) return "";
-      return p.pronunciation ? `${p.label}（${p.sample}｜${p.pronunciation}）` : `${p.label}（${p.sample}）`;
+    function parsePublisherAndGrade(item, grade) {
+      const pubMap = { hanlin: "翰林", kangxuan: "康軒", hl: "翰林", kx: "康軒" };
+      const refs = Array.isArray(item?.sourceRefs) ? item.sourceRefs : [];
+      const pubs = new Set();
+      const books = new Set();
+
+      for (const ref of refs) {
+        if (ref?.publisher) {
+          const key = String(ref.publisher).toLowerCase().trim();
+          pubs.add(pubMap[key] || String(ref.publisher).trim());
+        }
+        if (ref?.book) books.add(String(ref.book).trim());
+      }
+      if (pubs.size === 0 && Array.isArray(item?.sources)) {
+        for (const s of item.sources) {
+          const key = String(s).toLowerCase().trim();
+          if (pubMap[key]) pubs.add(pubMap[key]);
+          else if (s) pubs.add(String(s).trim());
+        }
+      }
+      if (pubs.size === 0) {
+        for (const ref of refs) {
+          const src = String(ref?.source || "").toLowerCase().trim();
+          if (src.startsWith("hl-")) pubs.add("翰林");
+          else if (src.startsWith("kx-")) pubs.add("康軒");
+        }
+      }
+
+      const pubLabel = pubs.size > 0 ? [...pubs].join("/") : "未標示版本";
+      const gradeLabel = grade ? `${grade}年級` : "";
+      const bookLabel = books.size === 1 ? [...books][0] : "";
+      const badgeText = bookLabel ? `${pubLabel} ${bookLabel}` : `${pubLabel}${gradeLabel ? " " + gradeLabel : ""}`;
+
+      return {
+        publisher: pubLabel,
+        grade: gradeLabel,
+        book: bookLabel,
+        badge: `|${badgeText}`,
+        hasKnownPublisher: pubs.size > 0
+      };
+    }
+
+    function formatGroupMetaBadge(items) {
+      const knownPubs = new Set();
+      const knownBooks = new Set();
+      const gradesSet = new Set();
+      let hasUnknown = false;
+
+      for (const it of items) {
+        if (it?.grade) gradesSet.add(Number(it.grade));
+        const meta = it?._displayMeta;
+        if (!meta) { hasUnknown = true; continue; }
+        if (meta.hasKnownPublisher) {
+          meta.publisher.split("/").forEach(p => knownPubs.add(p));
+        } else {
+          hasUnknown = true;
+        }
+        if (meta.book) knownBooks.add(meta.book);
+      }
+
+      const pubParts = [];
+      if (knownPubs.size > 0) pubParts.push([...knownPubs].join("/"));
+      if (hasUnknown) pubParts.push("未標示版本");
+      const pubSummary = pubParts.length > 0 ? pubParts.join("/") : "未標示版本";
+
+      let gradeBookText = "";
+      if (knownBooks.size === 1) gradeBookText = [...knownBooks][0];
+      else if (gradesSet.size > 0) gradeBookText = `${[...gradesSet].sort((a,b)=>a-b).join("/")}年級`;
+
+      return gradeBookText ? `${pubSummary} ${gradeBookText}` : pubSummary;
     }
 
     function suggestBoardSizeByGrades(grades) {
@@ -425,9 +518,10 @@
     function playSound(kind) {
       if (audioPrefs.muted || audioPrefs[kind] === false) return;
       if (kind === "click") { playTone(740, 0.045, "sine", 0.09, 0); }
-      else if (kind === "buzz") { playTone(660, 0.09, "triangle", 0.18, 0); playTone(880, 0.14, "triangle", 0.18, 0.08); }
-      else if (kind === "line") { playTone(523.25, 0.11, "sine", 0.16, 0); playTone(659.25, 0.11, "sine", 0.16, 0.09); playTone(783.99, 0.18, "sine", 0.18, 0.18); }
-      else if (kind === "bingo") { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.14, "triangle", 0.2, i * 0.08)); }
+      else if (kind === "correct") { playTone(587.33, 0.09, "sine", 0.14, 0); playTone(880, 0.14, "sine", 0.15, 0.07); }
+      else if (kind === "buzz") { playTone(660, 0.09, "triangle", 0.16, 0); playTone(880, 0.13, "triangle", 0.16, 0.08); }
+      else if (kind === "line") { playTone(523.25, 0.1, "sine", 0.14, 0); playTone(659.25, 0.1, "sine", 0.14, 0.09); playTone(783.99, 0.16, "sine", 0.16, 0.18); }
+      else if (kind === "bingo") { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.15, "triangle", 0.18, i * 0.09)); }
     }
 
     let pendingConfirmCb = null;
@@ -510,10 +604,10 @@
     const FALLBACK_DB = {
       version: "fallback", source: "內建備援",
       grades: [{ grade: 3, categories: [{ name: "Basics", words: [
-        { word: "Think", tags: ["digraphs_and_nasals", "alphabet_sounds"], phonicsGroup: "digraphs_and_nasals", phonetic: "/θɪŋk/", hint: "思考", chunkMasks: { onset: [0], digraph: [0, 1], vowel: [2], ending: [3, 4] } },
-        { word: "Duck", tags: ["digraphs_and_nasals", "short_vowels_cvc"], phonicsGroup: "digraphs_and_nasals", phonetic: "/dʌk/", hint: "鴨子", chunkMasks: { onset: [0], digraph: [2, 3], vowel: [1], ending: [2, 3] } },
-        { word: "Cat", tags: ["short_vowels_cvc"], phonicsGroup: "short_vowels_cvc", phonetic: "/kæt/", hint: "貓", chunkMasks: { onset: [0], vowel: [1], ending: [2] } },
-        { word: "Dog", tags: ["short_vowels_cvc"], phonicsGroup: "short_vowels_cvc", phonetic: "/dɔg/", hint: "狗", chunkMasks: { onset: [0], vowel: [1], ending: [2] } }
+        { word: "Think", tags: ["digraphs_and_nasals", "alphabet_sounds"], phonicsGroup: "digraphs_and_nasals", phonetic: "/θɪŋk/", hint: "思考", chunkMasks: { onset: [0], digraph: [0, 1], vowel: [2], ending: [3, 4] }, sourceRefs: [{ publisher: "kangxuan", book: "3上" }] },
+        { word: "Duck", tags: ["digraphs_and_nasals", "short_vowels_cvc"], phonicsGroup: "digraphs_and_nasals", phonetic: "/dʌk/", hint: "鴨子", chunkMasks: { onset: [0], digraph: [2, 3], vowel: [1], ending: [2, 3] }, sourceRefs: [{ publisher: "hanlin", book: "3上" }] },
+        { word: "Cat", tags: ["short_vowels_cvc"], phonicsGroup: "short_vowels_cvc", phonetic: "/kæt/", hint: "貓", chunkMasks: { onset: [0], vowel: [1], ending: [2] }, sourceRefs: [] },
+        { word: "Dog", tags: ["short_vowels_cvc"], phonicsGroup: "short_vowels_cvc", phonetic: "/dɔg/", hint: "狗", chunkMasks: { onset: [0], vowel: [1], ending: [2] }, sourceRefs: [] }
       ]}]}]
     };
 
@@ -559,7 +653,7 @@
     let selectedGrades = [3], boardSizeManualOverride = false, selectedPhonicsTags = [], phonicsFilterLogic = "OR", currentDifficulty = "basic", currentWordObj = null, maskedIndices = [];
     let state = {
       room: currentRoom, roundId: 1, phase: "LOBBY", word: "Think", wordGrade: 3, phonetic: "/θɪŋk/", hint: "思考",
-      phonologicalTask: "聽辨複合子音 /θ/", maskedIndices: [0], clueIndices: [], maskEnabled: true, maskPresetMode: "onset",
+      phonologicalTask: "聽辨複合子音 /θ/", maskedIndices: [0, 1], clueIndices: [], maskEnabled: true, maskPresetMode: "random",
       maskCurtainActive: false, maskRevealNonce: 0, questionNonce: 0, softRetryHint: true, retryHintText: "",
       difficulty: "basic", showPhonetic: false, showHint: true,
       promptMode: "tap_choice", phonicsGroup: "all", selectedPhonicsTags: [], phonicsFilterLogic: "OR", choiceOptions: [],
@@ -592,7 +686,7 @@
       if (pinEl) pinEl.textContent = room || "";
       modal.classList.remove("hidden");
       if (typeof QRCode !== "undefined" && typeof QRCode.toCanvas === "function") {
-        try { canvas.classList.remove("hidden"); imgEl?.classList.add("hidden"); fallbackEl?.classList.add("hidden"); await QRCode.toCanvas(canvas, joinUrl, { width: 360, margin: 2, color: { dark: "#2d3142", light: "#ffffff" } }); return; } catch (e) {}
+        try { canvas.classList.remove("hidden"); imgEl?.classList.add("hidden"); fallbackEl?.classList.add("hidden"); await QRCode.toCanvas(canvas, joinUrl, { width: 360, margin: 2, color: { dark: "#343942", light: "#ffffff" } }); return; } catch (e) {}
       }
       if (imgEl) { canvas.classList.add("hidden"); imgEl.classList.remove("hidden"); imgEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=8&data=${encodeURIComponent(joinUrl)}`; return; }
       canvas.classList.add("hidden"); fallbackEl?.classList.remove("hidden");
@@ -608,7 +702,7 @@
     async function renderQrCode(canvas, imgEl, text, fallbackEl) {
       if (!canvas) return;
       if (typeof QRCode !== "undefined" && typeof QRCode.toCanvas === "function") {
-        try { canvas.classList.remove("hidden"); imgEl?.classList.add("hidden"); fallbackEl?.classList.add("hidden"); await QRCode.toCanvas(canvas, text, { width: 112, margin: 2, color: { dark: "#2d3142", light: "#ffffff" } }); return; } catch (e) {}
+        try { canvas.classList.remove("hidden"); imgEl?.classList.add("hidden"); fallbackEl?.classList.add("hidden"); await QRCode.toCanvas(canvas, text, { width: 112, margin: 2, color: { dark: "#343942", light: "#ffffff" } }); return; } catch (e) {}
       }
       if (imgEl) { canvas.classList.add("hidden"); imgEl.classList.remove("hidden"); imgEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=6&data=${encodeURIComponent(text)}`; return; }
       canvas.classList.add("hidden"); fallbackEl?.classList.remove("hidden");
@@ -661,25 +755,29 @@
     function computeRandomMask(wordObj) {
       const word = String(wordObj?.word || "");
       if (word.length <= 1) return [0];
-      const indices = Array.from({ length: word.length }, (_, i) => i);
-      const count = word.length <= 3 ? 1 : Math.min(word.length - 1, Math.max(2, Math.floor(word.length / 2)));
+      const indices = Array.from({ length: word.length }, (_, i) => i).filter(i => word[i] !== " ");
+      const count = indices.length <= 3 ? 1 : Math.min(indices.length - 1, Math.max(2, Math.floor(indices.length / 2)));
       return shuffle(indices).slice(0, count).sort((a, b) => a - b);
     }
-    function showLineToast(text) {
+    function showLineToast(text, kind = "line") {
       document.getElementById("lineCelebrateToast")?.remove();
-      const el = document.createElement("div"); el.id = "lineCelebrateToast"; el.className = "line-toast"; el.textContent = text;
-      document.body.appendChild(el); setTimeout(() => el.remove(), 2200);
+      const el = document.createElement("div");
+      el.id = "lineCelebrateToast";
+      el.className = `line-toast ${kind}`;
+      el.textContent = text;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2200);
     }
     function renderConfettiHtml(count = 18) {
       if (audioPrefs.reducedMotion) return "";
-      const colors = ["#ff7a59", "#2ec4b6", "#ffbf69", "#f59e0b", "#3b82f6", "#ec4899"];
+      const colors = ["#c97a63", "#6f9c92", "#d8b57c", "#9c89b8", "#7e9bb0", "#d49a89"];
       return Array.from({ length: count }, (_, i) => `<span class="confetti-piece" style="left:${((i * 37) % 96) + 2}%; background:${colors[i % colors.length]}; animation-delay:${((i * 0.16) % 1.1).toFixed(2)}s;"></span>`).join("");
     }
 
     function findDigraphIndices(wordObj) {
       const word = String(wordObj?.word || "");
       if (wordObj?.chunkMasks && Array.isArray(wordObj.chunkMasks.digraph) && wordObj.chunkMasks.digraph.length) {
-        return wordObj.chunkMasks.digraph.filter(i => i >= 0 && i < word.length);
+        return wordObj.chunkMasks.digraph.filter(i => i >= 0 && i < word.length && word[i] !== " ");
       }
       const lower = word.toLowerCase();
       for (const pair of DIGRAPH_PAIRS) {
@@ -688,6 +786,7 @@
       }
       return [];
     }
+
     function applyAutoMask(wordObj, mode, activeTags = selectedPhonicsTags) {
       if (!state.maskEnabled) return [];
       const word = String(wordObj?.word || "");
@@ -696,23 +795,36 @@
       const digraphIdx = findDigraphIndices(wordObj);
 
       if (mode === "random") {
-        if (digraphIdx.length > 0 && (tags.includes("digraphs_and_nasals") || tags.includes("silent_soft_cg_ph"))) return digraphIdx;
-        if (wordObj?.chunkMasks) {
-          for (const key of ["vowel", "onset", "ending", "digraph"]) {
-            const arr = wordObj.chunkMasks[key];
-            if (Array.isArray(arr) && arr.length > 0) return arr.filter(i => i >= 0 && i < word.length);
+        const candidates = [];
+        const cm = wordObj?.chunkMasks || {};
+        if (digraphIdx.length > 0) candidates.push(digraphIdx);
+        for (const key of ["onset", "vowel", "ending", "digraph"]) {
+          const arr = cm[key];
+          if (Array.isArray(arr) && arr.length > 0) {
+            const valid = arr.filter(i => i >= 0 && i < word.length && word[i] !== " ");
+            if (valid.length > 0) candidates.push(valid);
           }
+        }
+        // 優先從目標音塊候選集合中隨機抽樣；若完全無音塊才退回字內隨機
+        if (candidates.length > 0) {
+          if (digraphIdx.length > 0 && (tags.includes("digraphs_and_nasals") || tags.includes("silent_soft_cg_ph"))) {
+            return [...digraphIdx].sort((a, b) => a - b);
+          }
+          const picked = candidates[Math.floor(Math.random() * candidates.length)];
+          return [...new Set(picked)].sort((a, b) => a - b);
         }
         return computeRandomMask(wordObj);
       }
+      if (mode === "digraph" && digraphIdx.length > 0) return [...digraphIdx].sort((a, b) => a - b);
       if (mode === "multi") {
         const idx = [], lower = word.toLowerCase();
-        for (let i = 0; i < word.length; i++) if (i % 2 === 0 || "aeiou".includes(lower[i])) idx.push(i);
+        for (let i = 0; i < word.length; i++) if (word[i] !== " " && (i % 2 === 0 || "aeiou".includes(lower[i]))) idx.push(i);
         return idx.slice(0, Math.max(2, Math.ceil(word.length / 2)));
       }
-      if (tags.includes("digraphs_and_nasals") && tags.includes("alphabet_sounds") && digraphIdx.length > 0) return Math.random() < 0.5 ? [0] : digraphIdx;
       if (tags.includes("digraphs_and_nasals") && digraphIdx.length > 0 && mode !== "vowel" && mode !== "ending") return digraphIdx;
-      if (wordObj.chunkMasks && Array.isArray(wordObj.chunkMasks[mode]) && wordObj.chunkMasks[mode].length > 0) return wordObj.chunkMasks[mode].filter(i => i >= 0 && i < word.length);
+      if (wordObj.chunkMasks && Array.isArray(wordObj.chunkMasks[mode]) && wordObj.chunkMasks[mode].length > 0) {
+        return wordObj.chunkMasks[mode].filter(i => i >= 0 && i < word.length && word[i] !== " ");
+      }
       if (mode === "onset") return [0];
       if (mode === "ending") return [word.length - 1];
       const vowelIndices = [], lower = word.toLowerCase();
@@ -739,21 +851,48 @@
       const list = [];
       (WORD_DB.grades || []).forEach(g => {
         const gNum = Number(g.grade);
-        (g.categories || []).forEach(c => (c.words || []).forEach(w => list.push({ ...w, grade: gNum })));
-        (customWordsByGrade[gNum] || []).forEach(w => list.push({ ...w, grade: gNum, isLocal: true }));
+        (g.categories || []).forEach(c => (c.words || []).forEach(w => {
+          list.push({ ...w, grade: gNum, _displayMeta: parsePublisherAndGrade(w, gNum) });
+        }));
+        (customWordsByGrade[gNum] || []).forEach(w => {
+          list.push({ ...w, grade: gNum, isLocal: true, _displayMeta: parsePublisherAndGrade(w, gNum) });
+        });
       });
       return list;
     }
 
+    // 先依勾選的 selectedGrades 過濾
+    function getWordsBySelectedGrades() {
+      const gSet = new Set((selectedGrades || []).map(Number));
+      const all = getAllWordsRaw();
+      if (!gSet.size) return all;
+      const filtered = all.filter(w => gSet.has(Number(w.grade)));
+      return filtered.length ? filtered : all;
+    }
+
     function getAvailablePhonicsGroups() {
-      const pool = getAllWordsRaw();
-      const countMap = new Map();
-      pool.forEach(w => getWordTags(w).forEach(t => countMap.set(t, (countMap.get(t) || 0) + 1)));
-      return PHONICS_GROUPS.map(p => ({ ...p, count: countMap.get(p.id) || 0 }));
+      const pool = getWordsBySelectedGrades();
+      const bucket = new Map();
+      pool.forEach(w => {
+        getWordTags(w).forEach(t => {
+          if (!bucket.has(t)) bucket.set(t, []);
+          bucket.get(t).push(w);
+        });
+      });
+      const list = PHONICS_GROUPS.map(p => {
+        const items = bucket.get(p.id) || [];
+        return {
+          ...p,
+          count: items.length,
+          metaBadge: items.length > 0 ? formatGroupMetaBadge(items) : `未標示版本 ${selectedGrades.join("/")}年級`
+        };
+      });
+      // 有題數排前、0 題排後
+      return list.sort((a, b) => (b.count > 0 ? 1 : 0) - (a.count > 0 ? 1 : 0) || b.count - a.count);
     }
 
     function getFilteredWordsByDropdown() {
-      const list = getAllWordsRaw();
+      const list = getWordsBySelectedGrades();
       if (selectedPhonicsTags.length > 0) {
         return list.filter(w => {
           const tags = getWordTags(w);
@@ -764,10 +903,11 @@
     }
 
     function getPhonicsSummaryText(tags = []) {
-      if (!tags.length) return "混抽（全部發音原則）";
+      const pool = getWordsBySelectedGrades();
+      if (!tags.length) return `混抽（${selectedGrades.join("/")}年級｜${pool.length} 題）`;
       return tags.map(id => {
         const m = getPhonicsGroupMeta(id);
-        return m ? formatPhonicsGroupLabel(m) : id;
+        return m ? m.label : id;
       }).join(phonicsFilterLogic === "AND" ? " ＋ " : " ・ ");
     }
 
@@ -775,14 +915,14 @@
       const targetTags = new Set(getWordTags(targetWordObj));
       const answerText = String(expectedAnswer || "").trim().toLowerCase();
       if (!answerText) return [];
-      const maskMode = state.maskPresetMode || "onset";
+      const maskMode = state.maskPresetMode || "random";
       const candidates = (poolWords || [])
         .filter(w => w && w.word && w.word.toLowerCase() !== String(targetWordObj.word || "").toLowerCase())
         .map(w => {
           const m = state.maskEnabled ? applyAutoMask(w, maskMode, selectedPhonicsTags) : [0];
           const sharesTag = getWordTags(w).some(t => targetTags.has(t));
           return { text: getExpectedAnswer(w.word, m, []).toLowerCase(), sharesTag };
-        }).filter(x => x.text && x.text !== answerText);
+        }).filter(x => x.text && x.text !== answerText && x.text.length === answerText.length);
       const sameGroup = shuffle(candidates.filter(x => x.sharesTag)), farGroup = shuffle(candidates.filter(x => !x.sharesTag));
       const picked = [], usedTexts = new Set([answerText]);
       const takeUnique = (list, n, kind) => {
@@ -847,7 +987,15 @@
         if (state.phase !== "BUZZING") pendingBuzzAck = false;
         if (state.phase !== "ANSWERING") pendingChoiceAck = "";
         if (state.roundId !== myBoardRoundId || state.boardSize !== myBoardSize) initBoard(state.roundId, state.boardSize);
-        if (prevPhase !== state.phase) { if (state.phase === "ANSWERING") playSound("buzz"); else if (state.phase === "FINISHED") playSound("bingo"); prevObservedPhase = state.phase; }
+        if (prevPhase !== state.phase) {
+          if (state.phase === "ANSWERING") playSound("buzz");
+          else if (state.phase === "CALLING_LETTER") {
+            playSound("correct");
+            showLineToast(`座號 ${state.winner || ""} 答對了！`, "correct");
+          }
+          else if (state.phase === "FINISHED") playSound("bingo");
+          prevObservedPhase = state.phase;
+        }
         scheduleEndStandbyIfNeeded(); renderStudent();
         if (!state.maskCurtainActive && state.phase !== "LOBBY" && state.phase !== "COUNTDOWN_START" && state.questionNonce > 0) {
           speakAfterQuestionRendered(`${state.roundId}:${state.questionNonce}:${state.word}`, state.word);
@@ -908,13 +1056,13 @@
     function getMixedWords() {
       const dropdownList = getFilteredWordsByDropdown();
       if (dropdownList.length) return dropdownList;
-      return getAllWordsRaw();
+      return getWordsBySelectedGrades();
     }
 
     function syncWordToBoard(wordObj, autoSpeak = true) {
       if (!wordObj) return;
       currentWordObj = wordObj;
-      const mode = state.maskPresetMode || "onset";
+      const mode = state.maskPresetMode || "random";
       maskedIndices = state.maskEnabled ? applyAutoMask(wordObj, mode, selectedPhonicsTags) : [];
       const sortedMasks = [...maskedIndices].sort((a, b) => a - b);
       const choiceOptions = buildTapChoiceOptions(wordObj, getMixedWords(), getExpectedAnswer(wordObj.word, sortedMasks, []));
@@ -994,6 +1142,68 @@
       return Object.entries(playersMap || {}).map(([key, val]) => ({ key, ...(val || {}) })).filter(p => p.seat).sort((a, b) => String(a.seat).localeCompare(String(b.seat), "zh-Hant", { numeric: true }));
     }
 
+    // 局部更新下拉選單 DOM，保留 scrollTop
+    function refreshPhonicsDropdownPartial() {
+      const panel = document.getElementById("phonicsMsPanel");
+      const triggerSpan = document.querySelector("#phonicsMsTrigger > span:first-child");
+      const poolCountEl = document.getElementById("lobbyAvailableCount");
+      const summaryPill = document.getElementById("lobbyPhonicsPill");
+      const words = getMixedWords();
+      const gradeTotal = getWordsBySelectedGrades().length;
+
+      if (triggerSpan) {
+        triggerSpan.textContent = selectedPhonicsTags.length === 0
+          ? `混抽（${selectedGrades.join("/")}年級｜${gradeTotal} 題）`
+          : `已選 ${selectedPhonicsTags.length} 項（${phonicsFilterLogic}｜${words.length} 題）`;
+      }
+      if (poolCountEl) poolCountEl.textContent = `可用題數：${words.length} 題`;
+      if (summaryPill) {
+        const s = getPhonicsSummaryText(selectedPhonicsTags);
+        summaryPill.textContent = s;
+        summaryPill.title = s;
+      }
+
+      if (!panel) return;
+      const savedScroll = panel.scrollTop;
+      const availablePhonics = getAvailablePhonicsGroups();
+      panel.querySelectorAll("[data-logic]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.logic === phonicsFilterLogic);
+      });
+      const listEl = panel.querySelector(".ms-list");
+      if (listEl) {
+        listEl.innerHTML = availablePhonics.map(p => {
+          const checked = selectedPhonicsTags.includes(p.id);
+          const disabled = p.count === 0;
+          return `<label class="ms-item ${checked ? "selected" : ""} ${disabled ? "disabled" : ""}">
+            <input type="checkbox" data-ms-tag="${p.id}" ${checked ? "checked" : ""} ${disabled ? "disabled" : ""} />
+            <span>${p.label}</span>
+            <span class="ms-badge-meta">|${p.metaBadge}（${p.count}題）</span>
+          </label>`;
+        }).join("");
+        listEl.querySelectorAll("[data-ms-tag]").forEach(chk => {
+          chk.onchange = (e) => {
+            e.stopPropagation();
+            playSound("click");
+            const id = chk.dataset.msTag;
+            selectedPhonicsTags = chk.checked ? [...new Set(selectedPhonicsTags.concat(id))] : selectedPhonicsTags.filter(t => t !== id);
+            state.selectedPhonicsTags = [...selectedPhonicsTags];
+            state.phonicsGroup = selectedPhonicsTags[0] || "all";
+            const nextPool = getMixedWords();
+            if (nextPool.length) {
+              currentWordObj = nextPool[0];
+              maskedIndices = state.maskEnabled ? applyAutoMask(currentWordObj, state.maskPresetMode || "random", selectedPhonicsTags) : [];
+              state.choiceOptions = refreshChoiceOptionsForCurrent([]);
+            } else {
+              currentWordObj = null;
+            }
+            broadcastState();
+            refreshPhonicsDropdownPartial();
+          };
+        });
+      }
+      panel.scrollTop = savedScroll;
+    }
+
     function renderTeacher() {
       const root = document.getElementById("teacherRoot"); root.classList.remove("hidden");
       const words = getMixedWords();
@@ -1001,7 +1211,7 @@
         currentWordObj = null;
       } else if (!currentWordObj || !words.some(w => w.word === currentWordObj.word)) {
         currentWordObj = words[0];
-        maskedIndices = state.maskEnabled ? applyAutoMask(currentWordObj, state.maskPresetMode || "onset", selectedPhonicsTags) : [];
+        maskedIndices = state.maskEnabled ? applyAutoMask(currentWordObj, state.maskPresetMode || "random", selectedPhonicsTags) : [];
       }
       const preset = DIFFICULTY_PRESETS[currentDifficulty];
       const usedSet = new Set(Array.isArray(state.usedWords) ? state.usedWords : []);
@@ -1018,16 +1228,23 @@
       const showUnlockBannerBtn = !roomExpired && state.phase !== "FINISHED" && state.phase !== "LOBBY" && (lockedList.length > 0 || state.phase === "ANSWERING");
 
       const phonicsLabelText = selectedPhonicsTags.length === 0
-        ? `混抽（全部 ${getAllWordsRaw().length} 題）`
-        : `已選 ${selectedPhonicsTags.length} 項（${phonicsFilterLogic}）`;
+        ? `混抽（${selectedGrades.join("/")}年級｜${getWordsBySelectedGrades().length} 題）`
+        : `已選 ${selectedPhonicsTags.length} 項（${phonicsFilterLogic}｜${words.length} 題）`;
 
       const openBuzzCls = state.phase === "IDLE" ? "btn-focus" : "btn-outline";
       const nextWordCls = state.phase === "CALLING_LETTER" ? "btn-focus-teal" : "btn-outline";
 
       const filterBarHtml = `
         <div class="control-row" style="flex-direction:column; align-items:stretch;">
-          <div class="small" style="display:flex; flex-direction:column; gap:4px;">
-            <strong>發音原則（下拉式多選清單）</strong>
+          <div class="small" style="font-weight:800; color:var(--text);">1. 先勾選年級（預設 3 年級）</div>
+          <div class="grade-checks" style="margin-bottom:4px;">
+            ${(WORD_DB.grades || []).map(g => {
+              const checked = selectedGrades.includes(g.grade);
+              return `<label class="grade-chip ${checked ? "checked" : ""}"><input type="checkbox" data-lobby-grade="${g.grade}" ${checked ? "checked" : ""} />${g.grade} 年級</label>`;
+            }).join("")}
+          </div>
+          <div class="small" style="display:flex; flex-direction:column; gap:4px; margin-top:4px;">
+            <strong style="color:var(--text);">2. 發音原則（依所選年級過濾，含 |版本＋年級）</strong>
             <div class="multiselect" id="phonicsMultiselect">
               <button type="button" class="multiselect-trigger" id="phonicsMsTrigger">
                 <span>${phonicsLabelText}</span><span>▾</span>
@@ -1043,7 +1260,12 @@
                 <div class="ms-list">
                   ${availablePhonics.map(p => {
                     const checked = selectedPhonicsTags.includes(p.id);
-                    return `<label class="ms-item ${checked ? "selected" : ""}"><input type="checkbox" data-ms-tag="${p.id}" ${checked ? "checked" : ""} /><span>${formatPhonicsGroupLabel(p)}（${p.count}題）</span></label>`;
+                    const disabled = p.count === 0;
+                    return `<label class="ms-item ${checked ? "selected" : ""} ${disabled ? "disabled" : ""}">
+                      <input type="checkbox" data-ms-tag="${p.id}" ${checked ? "checked" : ""} ${disabled ? "disabled" : ""} />
+                      <span>${p.label}</span>
+                      <span class="ms-badge-meta">|${p.metaBadge}（${p.count}題）</span>
+                    </label>`;
                   }).join("")}
                 </div>
               </div>
@@ -1058,11 +1280,11 @@
             <div class="room-card">
               <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px;">
                 <div style="flex:1; min-width:140px;">
-                  <div class="small" style="font-weight:800; color:#9a3412;">房間代碼｜第 ${state.roundId} 局</div>
+                  <div class="small" style="font-weight:800; color:var(--primary-dark);">房間代碼｜第 ${state.roundId} 局</div>
                   <div class="room-pin">${currentRoom}</div>
                   <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
                     <button class="btn btn-outline" id="openWordSettingsBtn" type="button" style="min-height:36px; padding:6px 10px; font-size:0.84rem;">詞庫設定</button>
-                    <button class="btn btn-outline" id="newRoomBtn" type="button" style="min-height:36px; padding:6px 10px; font-size:0.84rem; color:var(--danger); border-color:#fecaca;">換房</button>
+                    <button class="btn btn-outline" id="newRoomBtn" type="button" style="min-height:36px; padding:6px 10px; font-size:0.84rem; color:var(--danger); border-color:#dfc0c0;">換房</button>
                   </div>
                 </div>
                 <div class="qr-box" id="qrZoomTrigger" title="點擊放大 QR Code 投影">
@@ -1075,7 +1297,7 @@
 
               <div class="roster-divider">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <strong style="font-size:0.9rem; color:#9a3412;">線上學生名單</strong>
+                  <strong style="font-size:0.9rem; color:var(--primary-dark);">線上學生名單</strong>
                   <span class="badge ok">${playersList.length} 人已連線</span>
                 </div>
                 ${playersList.length === 0
@@ -1086,8 +1308,8 @@
 
             <div class="panel">
               <h2>
-                <span class="title-group"><span>發音原則與開局設定</span><span class="phonics-pill" title="${phonicsSummary}">${phonicsSummary}</span></span>
-                <span class="small">可用題數：${words.length} 題</span>
+                <span class="title-group"><span>發音原則與開局設定</span><span class="phonics-pill" id="lobbyPhonicsPill" title="${phonicsSummary}">${phonicsSummary}</span></span>
+                <span class="small" id="lobbyAvailableCount">可用題數：${words.length} 題</span>
               </h2>
 
               ${filterBarHtml}
@@ -1104,11 +1326,12 @@
                 <label class="small" style="display:flex; flex-direction:column; gap:4px;">
                   <strong>預設遮罩規則</strong>
                   <select class="select" id="maskPresetSelect">
-                    <option value="onset" ${state.maskPresetMode==="onset"?"selected":""}>字首遮罩</option>
-                    <option value="vowel" ${state.maskPresetMode==="vowel"?"selected":""}>母音遮罩</option>
-                    <option value="ending" ${state.maskPresetMode==="ending"?"selected":""}>字尾遮罩</option>
+                    <option value="random" ${state.maskPresetMode==="random"?"selected":""}>目標音塊內隨機（預設）</option>
+                    <option value="digraph" ${state.maskPresetMode==="digraph"?"selected":""}>複合子音 digraph</option>
+                    <option value="onset" ${state.maskPresetMode==="onset"?"selected":""}>字首遮罩 onset</option>
+                    <option value="vowel" ${state.maskPresetMode==="vowel"?"selected":""}>母音遮罩 vowel</option>
+                    <option value="ending" ${state.maskPresetMode==="ending"?"selected":""}>字尾遮罩 ending</option>
                     <option value="multi" ${state.maskPresetMode==="multi"?"selected":""}>多處遮罩</option>
-                    <option value="random" ${state.maskPresetMode==="random"?"selected":""}>隨機遮罩（發音類別優先）</option>
                   </select>
                 </label>
                 <label class="small" style="display:flex; flex-direction:column; gap:4px;">
@@ -1195,7 +1418,7 @@
             </div>
           </div>
 
-          <div class="panel">
+          <div class="panel panel-muted">
             <h2>
               <span>A–Z 叫號控盤</span>
               <span class="small">已叫 ${calledList.length} / 26（點未叫可補叫；點已叫可跳確認取消）</span>
@@ -1209,9 +1432,7 @@
 
       if (isLobby) {
         const qrCanvas = document.getElementById("qrCanvas");
-        if (qrCanvas) {
-          renderQrCode(qrCanvas, document.getElementById("qrImg"), joinUrl, document.getElementById("qrFallback"));
-        }
+        if (qrCanvas) renderQrCode(qrCanvas, document.getElementById("qrImg"), joinUrl, document.getElementById("qrFallback"));
         const zoomEl = document.getElementById("qrZoomTrigger");
         if (zoomEl) zoomEl.onclick = () => openQrLightbox(currentRoom, joinUrl);
       }
@@ -1225,18 +1446,23 @@
       root.querySelectorAll("[data-kick]").forEach(btn => btn.onclick = () => { const key = btn.dataset.kick; if (key && fbDb) askConfirm("移除座號", "確定要釋放這個座號嗎？", async () => { await fbDb.ref(`rooms/${currentRoom}/players/${key}`).remove().catch(() => {}); }); });
       document.getElementById("startGameBtn")?.addEventListener("click", () => { if (guardTap()) { playSound("click"); startGameWithCountdown(); } });
 
-      const applyFilterUpdate = (msg) => {
-        state.selectedPhonicsTags = [...selectedPhonicsTags]; state.phonicsFilterLogic = phonicsFilterLogic; state.phonicsGroup = selectedPhonicsTags[0] || "all";
-        const pool = getMixedWords();
-        if (pool.length) {
-          currentWordObj = pool[0];
-          maskedIndices = state.maskEnabled ? applyAutoMask(currentWordObj, state.maskPresetMode || "onset", selectedPhonicsTags) : [];
-          state.choiceOptions = refreshChoiceOptionsForCurrent([]);
-        } else {
-          currentWordObj = null;
-        }
-        state.lastFeedback = msg; broadcastState(); renderTeacher();
-      };
+      root.querySelectorAll("[data-lobby-grade]").forEach(chk => {
+        chk.onchange = () => {
+          playSound("click");
+          const g = Number(chk.dataset.lobbyGrade);
+          if (chk.checked) { if (!selectedGrades.includes(g)) selectedGrades.push(g); }
+          else if (selectedGrades.length > 1) selectedGrades = selectedGrades.filter(x => x !== g);
+          if (!boardSizeManualOverride) { state.boardSize = suggestBoardSizeByGrades(selectedGrades); state.targetLines = Math.min(state.boardSize, Math.max(1, state.targetLines)); }
+          const nextPool = getMixedWords();
+          if (nextPool.length) {
+            currentWordObj = nextPool[0];
+            maskedIndices = state.maskEnabled ? applyAutoMask(currentWordObj, state.maskPresetMode || "random", selectedPhonicsTags) : [];
+            state.choiceOptions = refreshChoiceOptionsForCurrent([]);
+          }
+          broadcastState();
+          renderTeacher();
+        };
+      });
 
       document.getElementById("phonicsMsTrigger")?.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -1248,20 +1474,36 @@
         e.stopPropagation();
         playSound("click");
         selectedPhonicsTags = [];
-        applyFilterUpdate("已切換為混抽（全部發音原則）");
+        state.selectedPhonicsTags = [];
+        state.phonicsGroup = "all";
+        broadcastState();
+        refreshPhonicsDropdownPartial();
       });
       root.querySelectorAll("[data-logic]").forEach(btn => btn.onclick = (e) => {
         e.stopPropagation();
         playSound("click");
         phonicsFilterLogic = btn.dataset.logic === "AND" ? "AND" : "OR";
-        applyFilterUpdate(`篩選邏輯：${phonicsFilterLogic}`);
+        state.phonicsFilterLogic = phonicsFilterLogic;
+        broadcastState();
+        refreshPhonicsDropdownPartial();
       });
       root.querySelectorAll("[data-ms-tag]").forEach(chk => chk.onchange = (e) => {
         e.stopPropagation();
         playSound("click");
         const id = chk.dataset.msTag;
         selectedPhonicsTags = chk.checked ? [...new Set(selectedPhonicsTags.concat(id))] : selectedPhonicsTags.filter(t => t !== id);
-        applyFilterUpdate("已更新發音原則");
+        state.selectedPhonicsTags = [...selectedPhonicsTags];
+        state.phonicsGroup = selectedPhonicsTags[0] || "all";
+        const nextPool = getMixedWords();
+        if (nextPool.length) {
+          currentWordObj = nextPool[0];
+          maskedIndices = state.maskEnabled ? applyAutoMask(currentWordObj, state.maskPresetMode || "random", selectedPhonicsTags) : [];
+          state.choiceOptions = refreshChoiceOptionsForCurrent([]);
+        } else {
+          currentWordObj = null;
+        }
+        broadcastState();
+        refreshPhonicsDropdownPartial();
       });
 
       document.getElementById("boardSizeSelect")?.addEventListener("change", (e) => { playSound("click"); boardSizeManualOverride = true; state.boardSize = Number(e.target.value) || 3; state.targetLines = Math.min(state.boardSize, Math.max(1, state.targetLines)); broadcastState(); renderTeacher(); });
@@ -1310,13 +1552,8 @@
             `取消已叫字母 ${l}？`,
             `確定要收回字母「${l}」嗎？（已勾選的學生盤面需請學生留意）`,
             () => {
-              state = {
-                ...state,
-                calledLetters: state.calledLetters.filter(x => x !== l),
-                lastFeedback: `老師已收回字母 ${l}`
-              };
-              broadcastState();
-              renderTeacher();
+              state = { ...state, calledLetters: state.calledLetters.filter(x => x !== l), lastFeedback: `老師已收回字母 ${l}` };
+              broadcastState(); renderTeacher();
             }
           );
           return;
@@ -1324,32 +1561,17 @@
         playSound("click");
         if (state.phase === "CALLING_LETTER") {
           clearTimers();
-          state = {
-            ...state,
-            calledLetters: state.calledLetters.concat(l),
-            phase: "IDLE",
-            winner: null,
-            countdown: 0,
-            clueIndices: [],
-            retryHintText: "",
-            lastFeedback: `老師已代叫字母 ${l}`
-          };
+          state = { ...state, calledLetters: state.calledLetters.concat(l), phase: "IDLE", winner: null, countdown: 0, clueIndices: [], retryHintText: "", lastFeedback: `老師已代叫字母 ${l}` };
         } else {
-          state = {
-            ...state,
-            calledLetters: state.calledLetters.concat(l),
-            lastFeedback: `老師已補叫字母 ${l}`
-          };
+          state = { ...state, calledLetters: state.calledLetters.concat(l), lastFeedback: `老師已補叫字母 ${l}` };
         }
-        broadcastState();
-        renderTeacher();
+        broadcastState(); renderTeacher();
       });
 
       document.getElementById("openBuzzBtn")?.addEventListener("click", () => {
         if (!guardTap() || roomExpired || state.phase==="FINISHED" || !currentWordObj) return;
         if (!maskedIndices.length && state.maskEnabled) return alert("請至少挖空一個字母。");
-        playSound("click");
-        clearTimers();
+        playSound("click"); clearTimers();
         const sortedMasks = [...maskedIndices].sort((a,b)=>a-b);
         state = { ...state, room: currentRoom, phase: "BUZZING", maskCurtainActive: false, word: currentWordObj.word, phonetic: currentWordObj.phonetic||"", hint: currentWordObj.hint||"", phonologicalTask: currentWordObj.phonologicalTask||"", maskedIndices: sortedMasks, clueIndices: [], retryHintText: "", promptMode: "tap_choice", phonicsGroup: selectedPhonicsTags[0]||getWordTags(currentWordObj)[0]||"all", selectedPhonicsTags: [...selectedPhonicsTags], phonicsFilterLogic, choiceOptions: refreshChoiceOptionsForCurrent([]), difficulty: currentDifficulty, winner: null, countdown: 0, lockedSeats: [], lastFeedback: "開放搶答中" };
         broadcastState(); renderTeacher();
@@ -1385,7 +1607,7 @@
         clearTimers();
         const expected = getExpectedAnswer(state.word, state.maskedIndices, state.clueIndices), picked = String(msg.answer || "").trim().toLowerCase();
         const matchedOpt = (Array.isArray(state.choiceOptions) ? state.choiceOptions : []).find(o => o.label === picked);
-        if (matchedOpt ? Boolean(matchedOpt.isCorrect) : (picked === expected)) { playSound("line"); state.phase = "CALLING_LETTER"; state.countdown = 0; state.lastFeedback = `座號 ${seat} 答對了`; broadcastState(); renderTeacher(); }
+        if (matchedOpt ? Boolean(matchedOpt.isCorrect) : (picked === expected)) { playSound("correct"); state.phase = "CALLING_LETTER"; state.countdown = 0; state.lastFeedback = `座號 ${seat} 答對了`; broadcastState(); renderTeacher(); }
         else triggerWrongOrTimeout(seat, "拼字錯誤");
       } else if (msg.type === "CALL_LETTER") {
         if (state.phase !== "CALLING_LETTER" || seat !== winner) return;
@@ -1467,6 +1689,26 @@
       document.getElementById("cancelTakeoverBtn").onclick = () => takeoverBox.classList.add("hidden");
     }
 
+    function getStudentTaskMeta(phase, isMe, isLocked, countdown, winnerSeat) {
+      if (phase === "LOBBY") return { badge: "等候中", action: "等候老師開始遊戲", status: "準備就緒", isMyTurn: false, isDimmed: false };
+      if (phase === "COUNTDOWN_START") return { badge: "即將開始", action: "準備看題目與聽發音", status: `倒數 ${countdown}s`, isMyTurn: false, isDimmed: false };
+      if (phase === "BUZZING") {
+        if (isLocked) return { badge: "已鎖定", action: "本題先休息，等下一題", status: "鎖定中", isMyTurn: false, isDimmed: true };
+        return { badge: "開放搶答", action: "聽清楚發音，按下搶答！", status: pendingBuzzAck ? "送出中" : "可搶答", isMyTurn: !pendingBuzzAck, isDimmed: false };
+      }
+      if (phase === "ANSWERING") {
+        if (isMe) return { badge: "輪到你作答", action: "選出正確的缺失字母", status: `倒數 ${countdown}s`, isMyTurn: true, isDimmed: false };
+        return { badge: "作答中", action: `座號 ${winnerSeat} 正在作答`, status: `${countdown}s`, isMyTurn: false, isDimmed: true };
+      }
+      if (phase === "CALLING_LETTER") {
+        if (isMe) return { badge: "答對了！", action: "請從盤面選一個字母叫號", status: "輪到你叫號", isMyTurn: true, isDimmed: false };
+        return { badge: "叫號中", action: `座號 ${winnerSeat} 正在選字母`, status: "等待叫號", isMyTurn: false, isDimmed: true };
+      }
+      if (phase === "COUNTDOWN_RETRY") return { badge: "即將重搶", action: "提示已更新，準備重新搶答", status: `倒數 ${countdown}s`, isMyTurn: false, isDimmed: false };
+      if (phase === "FINISHED") return { badge: "本局結束", action: "查看獲勝座號與結算", status: "已結算", isMyTurn: false, isDimmed: false };
+      return { badge: "待機中", action: "等待老師開放搶答", status: "鎖定中", isMyTurn: false, isDimmed: true };
+    }
+
     function renderStudent() {
       const root = document.getElementById("studentRoot"); root.classList.remove("hidden");
       if (!myBoard.length || myBoardRoundId !== state.roundId || myBoardSize !== state.boardSize) initBoard(state.roundId, state.boardSize);
@@ -1485,17 +1727,32 @@
       const tapOptions = (Array.isArray(state.choiceOptions) && state.choiceOptions.length) ? state.choiceOptions : [{ label: getExpectedAnswer(state.word, maskedIdx, state.clueIndices) }];
       const phonicsSummary = getPhonicsSummaryText(state.selectedPhonicsTags || []);
       const buzzDisabled = isStandby || roomExpired || state.phase !== "BUZZING" || !mySeat || isLocked || pendingBuzzAck;
+      const task = getStudentTaskMeta(state.phase, isMe, isLocked, state.countdown, winnerSeat);
+      const winners = Array.isArray(state.winners) ? state.winners : [];
+      const isFinished = state.phase === "FINISHED";
+      const isBingoAchieved = isFinished || linesCount >= state.targetLines;
 
       root.innerHTML = `
         ${isStandby ? `<div class="standby-banner"><span><strong>省電待機中</strong>（${standbyReason || ""}）</span><button class="btn btn-primary" id="reconnectBtn" type="button">重新連線</button></div>` : ""}
+        ${isBingoAchieved && isFinished ? `
+          <div class="celebrate-overlay">
+            ${renderConfettiHtml(20)}
+            <div class="badge warn">BINGO 勝利結算</div>
+            <div class="result-winners">獲勝座號：${winners.map(w => `${w.seat} 號`).join("、") || "本局結束"}</div>
+          </div>
+        ` : ""}
         <div class="grid-2">
           <div class="panel">
             <h2><span class="title-group"><span>作答區（${currentRoom}）</span><span class="phonics-pill" title="${phonicsSummary}">${phonicsSummary}</span></span><span class="small">${mySeat} ${myName}</span></h2>
             <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; align-items:center;">
               <button class="btn btn-outline" id="changeRoomBtn" type="button" style="padding:5px 10px; font-size:0.82rem; min-height:auto;">切換房間</button>
             </div>
-            <div class="status-banner-row ${state.phase}">
-              ${state.phase === "LOBBY" ? "等候老師開始遊戲" : state.phase === "COUNTDOWN_START" ? `${state.countdown} 秒後出題` : state.phase === "BUZZING" ? (isLocked ? "本題已鎖定" : (pendingBuzzAck ? "已送出搶答，等待確認…" : "請按搶答！")) : state.phase === "ANSWERING" ? (isMe ? `輪到你作答！（${state.countdown}s）` : `座號 ${winnerSeat} 作答中`) : state.phase === "CALLING_LETTER" ? (isMe ? "答對了！選字母" : `座號 ${winnerSeat} 選字母中`) : state.phase === "FINISHED" ? "本局已結算" : "等待老師開放搶答"}
+            <div class="task-card ${task.isMyTurn ? "is-my-turn" : ""} ${task.isDimmed ? "is-dimmed" : ""}" id="studentTaskCard">
+              <div class="task-card-left">
+                <span class="task-phase-badge">${task.badge}</span>
+                <span class="task-action-text">${task.action}</span>
+              </div>
+              <span class="task-status-pill">${task.status}</span>
             </div>
             ${state.maskCurtainActive && !hideWordStage ? `<div class="curtain-stage">老師正在調整遮罩中</div>` : `
               <div class="mask-stage">
@@ -1526,6 +1783,11 @@
           </div>
         </div>
       `;
+
+      if (task.isMyTurn && (state.phase === "ANSWERING" || state.phase === "CALLING_LETTER")) {
+        document.getElementById("studentTaskCard")?.scrollIntoView({ behavior: audioPrefs.reducedMotion ? "auto" : "smooth", block: "nearest" });
+      }
+
       document.getElementById("reconnectBtn")?.addEventListener("click", () => { playSound("click"); resumeStudentConnection(); });
       root.querySelectorAll("[data-choice]").forEach(btn => btn.onclick = () => {
         if (pendingChoiceAck || !guardTap(200)) return;
