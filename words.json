@@ -1,5 +1,5 @@
 {
-  "version": "2.2.0",
+  "version": "2.3.0-aligned",
   "curriculumStandard": "台灣教育部十二年國教英語文領綱（國小一至六年級分級）",
   "description": "英文拼字與音韻覺識遊戲教師端分級詞庫",
   "grades": [
@@ -46,7 +46,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Dog",
@@ -80,7 +81,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Red",
@@ -113,7 +115,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             }
           ]
         },
@@ -581,7 +584,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Am",
@@ -611,7 +615,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "An",
@@ -641,7 +646,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "And",
@@ -673,7 +679,8 @@
                 "alphabet_sounds",
                 "consonant_blends"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Are",
@@ -706,7 +713,8 @@
                 "alphabet_sounds",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "At",
@@ -736,7 +744,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Bad",
@@ -770,7 +779,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Bag",
@@ -804,7 +814,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Bat",
@@ -838,7 +849,13 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": [
+                {
+                  "source": "hl-3u-6d",
+                  "note": "b vs p contrast"
+                }
+              ]
             },
             {
               "word": "Be",
@@ -871,7 +888,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Bed",
@@ -905,7 +923,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Bee",
@@ -940,7 +959,8 @@
                 "initial_consonants_contrast",
                 "vowel_teams"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Beg",
@@ -974,7 +994,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Bib",
@@ -1008,7 +1029,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Bin",
@@ -1042,7 +1064,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Bit",
@@ -1076,7 +1099,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Box",
@@ -1110,7 +1134,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Boy",
@@ -1145,7 +1170,8 @@
                 "initial_consonants_contrast",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Bug",
@@ -1179,7 +1205,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Bun",
@@ -1213,7 +1240,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Bus",
@@ -1247,7 +1275,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "By",
@@ -1280,7 +1309,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Can",
@@ -1313,7 +1343,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Cap",
@@ -1346,7 +1377,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Car",
@@ -1380,7 +1412,8 @@
                 "alphabet_sounds",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "CD",
@@ -1412,7 +1445,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Cob",
@@ -1445,7 +1479,13 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": [
+                {
+                  "source": "hl-3u-6d",
+                  "note": "-ob CVC"
+                }
+              ]
             },
             {
               "word": "Cot",
@@ -1478,7 +1518,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Cow",
@@ -1512,7 +1553,8 @@
                 "alphabet_sounds",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Cup",
@@ -1545,7 +1587,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Cut",
@@ -1578,7 +1621,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Dad",
@@ -1612,7 +1656,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Day",
@@ -1647,7 +1692,8 @@
                 "initial_consonants_contrast",
                 "vowel_teams"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Dig",
@@ -1681,7 +1727,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Do",
@@ -1714,7 +1761,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Dot",
@@ -1748,7 +1796,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Dug",
@@ -1782,7 +1831,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Eat",
@@ -1815,7 +1865,8 @@
                 "alphabet_sounds",
                 "vowel_teams"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Egg",
@@ -1846,7 +1897,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Fan",
@@ -1880,7 +1932,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Fat",
@@ -1914,7 +1967,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Fig",
@@ -1948,7 +2002,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Fin",
@@ -1982,7 +2037,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Fit",
@@ -2016,7 +2072,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Fix",
@@ -2050,7 +2107,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Fly",
@@ -2085,7 +2143,8 @@
                 "initial_consonants_contrast",
                 "consonant_blends"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Fog",
@@ -2119,7 +2178,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Fox",
@@ -2153,7 +2213,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Fun",
@@ -2187,7 +2248,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Go",
@@ -2219,7 +2281,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Gum",
@@ -2252,7 +2315,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Has",
@@ -2285,7 +2349,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "He",
@@ -2317,7 +2382,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Hen",
@@ -2350,7 +2416,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Her",
@@ -2384,7 +2451,8 @@
                 "alphabet_sounds",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "His",
@@ -2417,7 +2485,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Hit",
@@ -2450,7 +2519,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Hog",
@@ -2483,7 +2553,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Hop",
@@ -2516,7 +2587,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "How",
@@ -2550,7 +2622,8 @@
                 "alphabet_sounds",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Hug",
@@ -2583,7 +2656,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Hut",
@@ -2616,7 +2690,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "I",
@@ -2646,7 +2721,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "In",
@@ -2676,7 +2752,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Is",
@@ -2706,7 +2783,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "It",
@@ -2736,7 +2814,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Jet",
@@ -2769,7 +2848,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Job",
@@ -2802,7 +2882,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Jog",
@@ -2835,7 +2916,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Jug",
@@ -2868,7 +2950,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Key",
@@ -2901,7 +2984,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Kid",
@@ -2934,7 +3018,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Lid",
@@ -2967,7 +3052,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Log",
@@ -3000,7 +3086,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Lot",
@@ -3033,7 +3120,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Mad",
@@ -3067,7 +3155,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Man",
@@ -3101,7 +3190,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Map",
@@ -3135,7 +3225,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Mat",
@@ -3169,7 +3260,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Me",
@@ -3202,7 +3294,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Men",
@@ -3236,7 +3329,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Mix",
@@ -3270,7 +3364,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Mom",
@@ -3304,7 +3399,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Mop",
@@ -3338,7 +3434,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Mug",
@@ -3372,7 +3469,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "My",
@@ -3405,7 +3503,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Nap",
@@ -3439,7 +3538,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Net",
@@ -3473,7 +3573,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "New",
@@ -3507,7 +3608,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "No",
@@ -3540,7 +3642,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Not",
@@ -3574,7 +3677,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Nut",
@@ -3608,7 +3712,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Ok",
@@ -3638,7 +3743,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Old",
@@ -3669,7 +3775,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "On",
@@ -3699,7 +3806,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "One",
@@ -3732,7 +3840,8 @@
                 "alphabet_sounds",
                 "silent_soft_cg_ph"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Out",
@@ -3765,7 +3874,8 @@
                 "alphabet_sounds",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Pan",
@@ -3799,7 +3909,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Peg",
@@ -3833,7 +3944,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Pet",
@@ -3867,7 +3979,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Pin",
@@ -3901,7 +4014,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Pop",
@@ -3935,7 +4049,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Pot",
@@ -3969,7 +4084,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Pup",
@@ -4003,7 +4119,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Rug",
@@ -4036,7 +4153,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Run",
@@ -4069,7 +4187,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "See",
@@ -4103,7 +4222,8 @@
                 "alphabet_sounds",
                 "vowel_teams"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "She",
@@ -4137,7 +4257,8 @@
                 "alphabet_sounds",
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Sit",
@@ -4170,7 +4291,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Six",
@@ -4203,7 +4325,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Sky",
@@ -4237,7 +4360,8 @@
                 "alphabet_sounds",
                 "consonant_blends"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Tag",
@@ -4271,7 +4395,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Tap",
@@ -4305,7 +4430,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Ten",
@@ -4339,7 +4465,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "The",
@@ -4374,7 +4501,8 @@
                 "initial_consonants_contrast",
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Too",
@@ -4409,7 +4537,8 @@
                 "initial_consonants_contrast",
                 "vowel_teams"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Top",
@@ -4443,7 +4572,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Toy",
@@ -4478,7 +4608,8 @@
                 "initial_consonants_contrast",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "TV",
@@ -4511,7 +4642,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Two",
@@ -4547,7 +4679,8 @@
                 "consonant_blends",
                 "silent_soft_cg_ph"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Van",
@@ -4581,7 +4714,13 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": [
+                {
+                  "source": "kx-3u-6d",
+                  "note": "v vs f contrast"
+                }
+              ]
             },
             {
               "word": "Wag",
@@ -4614,7 +4753,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "We",
@@ -4646,7 +4786,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Wed",
@@ -4679,7 +4820,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Wet",
@@ -4712,7 +4854,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Who",
@@ -4747,7 +4890,8 @@
                 "digraphs_and_nasals",
                 "silent_soft_cg_ph"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Wig",
@@ -4780,7 +4924,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Win",
@@ -4813,7 +4958,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Yes",
@@ -4846,7 +4992,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "You",
@@ -4880,7 +5027,8 @@
                 "alphabet_sounds",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Zoo",
@@ -4914,7 +5062,8 @@
                 "alphabet_sounds",
                 "vowel_teams"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             }
           ]
         }
@@ -4963,7 +5112,8 @@
                 "short_vowels_cvc",
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Pig",
@@ -4997,7 +5147,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "Apple",
@@ -5032,7 +5183,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             }
           ]
         },
@@ -5824,7 +5976,8 @@
               "tags": [
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Bake",
@@ -5859,7 +6012,8 @@
                 "initial_consonants_contrast",
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Ball",
@@ -5892,7 +6046,8 @@
               "tags": [
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Bank",
@@ -5926,7 +6081,8 @@
                 "initial_consonants_contrast",
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Bear",
@@ -5962,7 +6118,8 @@
                 "vowel_teams",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Bike",
@@ -5997,7 +6154,13 @@
                 "initial_consonants_contrast",
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": [
+                {
+                  "source": "hl-3u-6d",
+                  "note": "i_e /aɪ/"
+                }
+              ]
             },
             {
               "word": "Bone",
@@ -6032,7 +6195,8 @@
                 "initial_consonants_contrast",
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Come",
@@ -6066,7 +6230,8 @@
               "tags": [
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Cube",
@@ -6100,7 +6265,8 @@
               "tags": [
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Cute",
@@ -6134,7 +6300,13 @@
               "tags": [
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": [
+                {
+                  "source": "hl-3u-6d",
+                  "note": "u_e /juː/"
+                }
+              ]
             },
             {
               "word": "Dive",
@@ -6169,7 +6341,8 @@
                 "initial_consonants_contrast",
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Does",
@@ -6204,7 +6377,8 @@
                 "initial_consonants_contrast",
                 "vowel_teams"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Door",
@@ -6240,7 +6414,8 @@
                 "vowel_teams",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Duck",
@@ -6274,7 +6449,8 @@
                 "initial_consonants_contrast",
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Fast",
@@ -6308,7 +6484,8 @@
                 "initial_consonants_contrast",
                 "consonant_blends"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Feet",
@@ -6343,7 +6520,8 @@
                 "initial_consonants_contrast",
                 "vowel_teams"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Fine",
@@ -6378,7 +6556,8 @@
                 "initial_consonants_contrast",
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Fire",
@@ -6414,7 +6593,8 @@
                 "magic_e_contrast",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Five",
@@ -6449,7 +6629,8 @@
                 "initial_consonants_contrast",
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Four",
@@ -6484,7 +6665,8 @@
                 "initial_consonants_contrast",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Frog",
@@ -6518,7 +6700,8 @@
                 "initial_consonants_contrast",
                 "consonant_blends"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Game",
@@ -6552,7 +6735,8 @@
               "tags": [
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Girl",
@@ -6586,7 +6770,8 @@
                 "r_controlled_diphthongs",
                 "silent_soft_cg_ph"
               ],
-              "phonicsGroup": "r_controlled_diphthongs"
+              "phonicsGroup": "r_controlled_diphthongs",
+              "sourceRefs": []
             },
             {
               "word": "Good",
@@ -6620,7 +6805,8 @@
               "tags": [
                 "vowel_teams"
               ],
-              "phonicsGroup": "vowel_teams"
+              "phonicsGroup": "vowel_teams",
+              "sourceRefs": []
             },
             {
               "word": "Hair",
@@ -6655,7 +6841,8 @@
                 "vowel_teams",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "vowel_teams"
+              "phonicsGroup": "vowel_teams",
+              "sourceRefs": []
             },
             {
               "word": "Have",
@@ -6689,7 +6876,8 @@
               "tags": [
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Head",
@@ -6723,7 +6911,8 @@
               "tags": [
                 "vowel_teams"
               ],
-              "phonicsGroup": "vowel_teams"
+              "phonicsGroup": "vowel_teams",
+              "sourceRefs": []
             },
             {
               "word": "Help",
@@ -6756,7 +6945,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Here",
@@ -6791,7 +6981,8 @@
                 "magic_e_contrast",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Hide",
@@ -6825,7 +7016,8 @@
               "tags": [
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Home",
@@ -6859,7 +7051,13 @@
               "tags": [
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": [
+                {
+                  "source": "kx-3u-6d",
+                  "note": "o_e /oʊ/"
+                }
+              ]
             },
             {
               "word": "Kite",
@@ -6893,7 +7091,8 @@
               "tags": [
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Lake",
@@ -6927,7 +7126,8 @@
               "tags": [
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Like",
@@ -6961,7 +7161,8 @@
               "tags": [
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Lion",
@@ -6995,7 +7196,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Long",
@@ -7028,7 +7230,8 @@
               "tags": [
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "digraphs_and_nasals"
+              "phonicsGroup": "digraphs_and_nasals",
+              "sourceRefs": []
             },
             {
               "word": "Look",
@@ -7062,7 +7265,8 @@
               "tags": [
                 "vowel_teams"
               ],
-              "phonicsGroup": "vowel_teams"
+              "phonicsGroup": "vowel_teams",
+              "sourceRefs": []
             },
             {
               "word": "Make",
@@ -7097,7 +7301,8 @@
                 "initial_consonants_contrast",
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Math",
@@ -7131,7 +7336,8 @@
                 "initial_consonants_contrast",
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Meat",
@@ -7166,7 +7372,8 @@
                 "initial_consonants_contrast",
                 "vowel_teams"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Meet",
@@ -7201,7 +7408,8 @@
                 "initial_consonants_contrast",
                 "vowel_teams"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Moon",
@@ -7236,7 +7444,8 @@
                 "initial_consonants_contrast",
                 "vowel_teams"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Mule",
@@ -7270,7 +7479,8 @@
               "tags": [
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Name",
@@ -7305,7 +7515,13 @@
                 "initial_consonants_contrast",
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": [
+                {
+                  "source": "kx-3u-6d",
+                  "note": "a_e /eɪ/"
+                }
+              ]
             },
             {
               "word": "Nice",
@@ -7340,7 +7556,8 @@
                 "initial_consonants_contrast",
                 "silent_soft_cg_ph"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Nine",
@@ -7375,7 +7592,8 @@
                 "initial_consonants_contrast",
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Noon",
@@ -7410,7 +7628,8 @@
                 "initial_consonants_contrast",
                 "vowel_teams"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Open",
@@ -7442,7 +7661,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Page",
@@ -7477,7 +7697,8 @@
                 "initial_consonants_contrast",
                 "silent_soft_cg_ph"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Park",
@@ -7511,7 +7732,8 @@
                 "initial_consonants_contrast",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Pear",
@@ -7547,7 +7769,8 @@
                 "vowel_teams",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Pink",
@@ -7581,7 +7804,8 @@
                 "initial_consonants_contrast",
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Play",
@@ -7616,7 +7840,8 @@
                 "vowel_teams",
                 "consonant_blends"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Rain",
@@ -7650,7 +7875,8 @@
               "tags": [
                 "vowel_teams"
               ],
-              "phonicsGroup": "vowel_teams"
+              "phonicsGroup": "vowel_teams",
+              "sourceRefs": []
             },
             {
               "word": "Ride",
@@ -7684,7 +7910,8 @@
               "tags": [
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Room",
@@ -7718,7 +7945,8 @@
               "tags": [
                 "vowel_teams"
               ],
-              "phonicsGroup": "vowel_teams"
+              "phonicsGroup": "vowel_teams",
+              "sourceRefs": []
             },
             {
               "word": "Rope",
@@ -7752,7 +7980,8 @@
               "tags": [
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Save",
@@ -7786,7 +8015,8 @@
               "tags": [
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Shoe",
@@ -7821,7 +8051,8 @@
                 "digraphs_and_nasals",
                 "vowel_teams"
               ],
-              "phonicsGroup": "digraphs_and_nasals"
+              "phonicsGroup": "digraphs_and_nasals",
+              "sourceRefs": []
             },
             {
               "word": "Shop",
@@ -7854,7 +8085,8 @@
               "tags": [
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "digraphs_and_nasals"
+              "phonicsGroup": "digraphs_and_nasals",
+              "sourceRefs": []
             },
             {
               "word": "Sick",
@@ -7887,7 +8119,8 @@
               "tags": [
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "digraphs_and_nasals"
+              "phonicsGroup": "digraphs_and_nasals",
+              "sourceRefs": []
             },
             {
               "word": "Snow",
@@ -7921,7 +8154,8 @@
                 "consonant_blends",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "consonant_blends"
+              "phonicsGroup": "consonant_blends",
+              "sourceRefs": []
             },
             {
               "word": "Sock",
@@ -7954,7 +8188,8 @@
               "tags": [
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "digraphs_and_nasals"
+              "phonicsGroup": "digraphs_and_nasals",
+              "sourceRefs": []
             },
             {
               "word": "Some",
@@ -7988,7 +8223,8 @@
               "tags": [
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Star",
@@ -8022,7 +8258,8 @@
                 "consonant_blends",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "consonant_blends"
+              "phonicsGroup": "consonant_blends",
+              "sourceRefs": []
             },
             {
               "word": "Stop",
@@ -8055,7 +8292,8 @@
               "tags": [
                 "consonant_blends"
               ],
-              "phonicsGroup": "consonant_blends"
+              "phonicsGroup": "consonant_blends",
+              "sourceRefs": []
             },
             {
               "word": "Take",
@@ -8090,7 +8328,8 @@
                 "initial_consonants_contrast",
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Talk",
@@ -8123,7 +8362,8 @@
               "tags": [
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Tall",
@@ -8156,7 +8396,8 @@
               "tags": [
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Taxi",
@@ -8190,7 +8431,8 @@
               "tags": [
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "That",
@@ -8224,7 +8466,8 @@
                 "initial_consonants_contrast",
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "They",
@@ -8258,7 +8501,8 @@
                 "initial_consonants_contrast",
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Thin",
@@ -8292,7 +8536,8 @@
                 "initial_consonants_contrast",
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "This",
@@ -8326,7 +8571,8 @@
                 "initial_consonants_contrast",
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Time",
@@ -8361,7 +8607,13 @@
                 "initial_consonants_contrast",
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": [
+                {
+                  "source": "hl-3u-6d",
+                  "note": "i_e contrast"
+                }
+              ]
             },
             {
               "word": "Tube",
@@ -8396,7 +8648,8 @@
                 "initial_consonants_contrast",
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Tune",
@@ -8431,7 +8684,8 @@
                 "initial_consonants_contrast",
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Vase",
@@ -8466,7 +8720,8 @@
                 "initial_consonants_contrast",
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Very",
@@ -8500,7 +8755,8 @@
                 "initial_consonants_contrast",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Vote",
@@ -8535,7 +8791,8 @@
                 "initial_consonants_contrast",
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Walk",
@@ -8568,7 +8825,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Want",
@@ -8601,7 +8859,8 @@
               "tags": [
                 "consonant_blends"
               ],
-              "phonicsGroup": "consonant_blends"
+              "phonicsGroup": "consonant_blends",
+              "sourceRefs": []
             },
             {
               "word": "Wash",
@@ -8634,7 +8893,8 @@
               "tags": [
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "digraphs_and_nasals"
+              "phonicsGroup": "digraphs_and_nasals",
+              "sourceRefs": []
             },
             {
               "word": "Wave",
@@ -8668,7 +8928,8 @@
               "tags": [
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Week",
@@ -8702,7 +8963,8 @@
               "tags": [
                 "vowel_teams"
               ],
-              "phonicsGroup": "vowel_teams"
+              "phonicsGroup": "vowel_teams",
+              "sourceRefs": []
             },
             {
               "word": "What",
@@ -8735,7 +8997,8 @@
               "tags": [
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "digraphs_and_nasals"
+              "phonicsGroup": "digraphs_and_nasals",
+              "sourceRefs": []
             },
             {
               "word": "When",
@@ -8768,7 +9031,8 @@
               "tags": [
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "digraphs_and_nasals"
+              "phonicsGroup": "digraphs_and_nasals",
+              "sourceRefs": []
             },
             {
               "word": "Wind",
@@ -8801,7 +9065,8 @@
               "tags": [
                 "consonant_blends"
               ],
-              "phonicsGroup": "consonant_blends"
+              "phonicsGroup": "consonant_blends",
+              "sourceRefs": []
             },
             {
               "word": "Year",
@@ -8836,7 +9101,8 @@
                 "vowel_teams",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "vowel_teams"
+              "phonicsGroup": "vowel_teams",
+              "sourceRefs": []
             },
             {
               "word": "Your",
@@ -8870,7 +9136,8 @@
               "tags": [
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "r_controlled_diphthongs"
+              "phonicsGroup": "r_controlled_diphthongs",
+              "sourceRefs": []
             },
             {
               "word": "Zero",
@@ -8904,7 +9171,8 @@
               "tags": [
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "r_controlled_diphthongs"
+              "phonicsGroup": "r_controlled_diphthongs",
+              "sourceRefs": []
             }
           ]
         }
@@ -8954,7 +9222,8 @@
                 "initial_consonants_contrast",
                 "consonant_blends"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Book",
@@ -8988,7 +9257,8 @@
                 "initial_consonants_contrast",
                 "vowel_teams"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Pen",
@@ -9022,7 +9292,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             }
           ]
         },
@@ -10301,7 +10572,8 @@
                 "consonant_blends",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Candy",
@@ -10334,7 +10606,8 @@
               "tags": [
                 "consonant_blends"
               ],
-              "phonicsGroup": "consonant_blends"
+              "phonicsGroup": "consonant_blends",
+              "sourceRefs": []
             },
             {
               "word": "Chair",
@@ -10371,7 +10644,8 @@
                 "vowel_teams",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "digraphs_and_nasals"
+              "phonicsGroup": "digraphs_and_nasals",
+              "sourceRefs": []
             },
             {
               "word": "Class",
@@ -10405,7 +10679,8 @@
               "tags": [
                 "consonant_blends"
               ],
-              "phonicsGroup": "consonant_blends"
+              "phonicsGroup": "consonant_blends",
+              "sourceRefs": []
             },
             {
               "word": "Clean",
@@ -10441,7 +10716,8 @@
                 "vowel_teams",
                 "consonant_blends"
               ],
-              "phonicsGroup": "vowel_teams"
+              "phonicsGroup": "vowel_teams",
+              "sourceRefs": []
             },
             {
               "word": "Close",
@@ -10477,7 +10753,8 @@
                 "magic_e_contrast",
                 "consonant_blends"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Cloud",
@@ -10513,7 +10790,8 @@
                 "consonant_blends",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "consonant_blends"
+              "phonicsGroup": "consonant_blends",
+              "sourceRefs": []
             },
             {
               "word": "Color",
@@ -10547,7 +10825,8 @@
               "tags": [
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "r_controlled_diphthongs"
+              "phonicsGroup": "r_controlled_diphthongs",
+              "sourceRefs": []
             },
             {
               "word": "Drink",
@@ -10583,7 +10862,8 @@
                 "digraphs_and_nasals",
                 "consonant_blends"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Eight",
@@ -10615,7 +10895,8 @@
               "tags": [
                 "silent_soft_cg_ph"
               ],
-              "phonicsGroup": "silent_soft_cg_ph"
+              "phonicsGroup": "silent_soft_cg_ph",
+              "sourceRefs": []
             },
             {
               "word": "Great",
@@ -10651,7 +10932,8 @@
                 "vowel_teams",
                 "consonant_blends"
               ],
-              "phonicsGroup": "vowel_teams"
+              "phonicsGroup": "vowel_teams",
+              "sourceRefs": []
             },
             {
               "word": "Hello",
@@ -10685,7 +10967,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Night",
@@ -10719,7 +11002,8 @@
                 "initial_consonants_contrast",
                 "silent_soft_cg_ph"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Seven",
@@ -10753,7 +11037,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Shirt",
@@ -10788,7 +11073,8 @@
                 "digraphs_and_nasals",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "digraphs_and_nasals"
+              "phonicsGroup": "digraphs_and_nasals",
+              "sourceRefs": []
             },
             {
               "word": "Shoes",
@@ -10824,7 +11110,8 @@
                 "digraphs_and_nasals",
                 "vowel_teams"
               ],
-              "phonicsGroup": "digraphs_and_nasals"
+              "phonicsGroup": "digraphs_and_nasals",
+              "sourceRefs": []
             },
             {
               "word": "Short",
@@ -10859,7 +11146,8 @@
                 "digraphs_and_nasals",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "digraphs_and_nasals"
+              "phonicsGroup": "digraphs_and_nasals",
+              "sourceRefs": []
             },
             {
               "word": "Sleep",
@@ -10895,7 +11183,8 @@
                 "vowel_teams",
                 "consonant_blends"
               ],
-              "phonicsGroup": "vowel_teams"
+              "phonicsGroup": "vowel_teams",
+              "sourceRefs": []
             },
             {
               "word": "Smart",
@@ -10930,7 +11219,8 @@
                 "consonant_blends",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "consonant_blends"
+              "phonicsGroup": "consonant_blends",
+              "sourceRefs": []
             },
             {
               "word": "Snake",
@@ -10966,7 +11256,8 @@
                 "magic_e_contrast",
                 "consonant_blends"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Sorry",
@@ -10999,7 +11290,8 @@
               "tags": [
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "r_controlled_diphthongs"
+              "phonicsGroup": "r_controlled_diphthongs",
+              "sourceRefs": []
             },
             {
               "word": "Stand",
@@ -11033,7 +11325,8 @@
               "tags": [
                 "consonant_blends"
               ],
-              "phonicsGroup": "consonant_blends"
+              "phonicsGroup": "consonant_blends",
+              "sourceRefs": []
             },
             {
               "word": "Store",
@@ -11070,7 +11363,8 @@
                 "consonant_blends",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Study",
@@ -11104,7 +11398,8 @@
               "tags": [
                 "consonant_blends"
               ],
-              "phonicsGroup": "consonant_blends"
+              "phonicsGroup": "consonant_blends",
+              "sourceRefs": []
             },
             {
               "word": "Sweet",
@@ -11140,7 +11435,8 @@
                 "vowel_teams",
                 "consonant_blends"
               ],
-              "phonicsGroup": "vowel_teams"
+              "phonicsGroup": "vowel_teams",
+              "sourceRefs": []
             },
             {
               "word": "Table",
@@ -11174,7 +11470,8 @@
               "tags": [
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Thank",
@@ -11209,7 +11506,8 @@
                 "initial_consonants_contrast",
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "There",
@@ -11247,7 +11545,8 @@
                 "digraphs_and_nasals",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "These",
@@ -11284,7 +11583,8 @@
                 "magic_e_contrast",
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Those",
@@ -11321,7 +11621,8 @@
                 "magic_e_contrast",
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Three",
@@ -11359,7 +11660,8 @@
                 "vowel_teams",
                 "consonant_blends"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Tiger",
@@ -11395,7 +11697,8 @@
                 "r_controlled_diphthongs",
                 "silent_soft_cg_ph"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Today",
@@ -11430,7 +11733,8 @@
                 "initial_consonants_contrast",
                 "vowel_teams"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Train",
@@ -11467,7 +11771,8 @@
                 "vowel_teams",
                 "consonant_blends"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Under",
@@ -11500,7 +11805,8 @@
                 "consonant_blends",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "consonant_blends"
+              "phonicsGroup": "consonant_blends",
+              "sourceRefs": []
             },
             {
               "word": "Watch",
@@ -11534,7 +11840,8 @@
                 "digraphs_and_nasals",
                 "silent_soft_cg_ph"
               ],
-              "phonicsGroup": "digraphs_and_nasals"
+              "phonicsGroup": "digraphs_and_nasals",
+              "sourceRefs": []
             },
             {
               "word": "Where",
@@ -11571,7 +11878,125 @@
                 "digraphs_and_nasals",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": []
+            }
+          ]
+        },
+        {
+          "name": "Imported (addedWords)",
+          "words": [
+            {
+              "word": "Web",
+              "phonicsGroup": "short_vowels_cvc",
+              "tags": [
+                "short_vowels_cvc"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "kx-3u-6d",
+                  "note": "-eb CVC"
+                }
+              ],
+              "hint": "-eb CVC"
+            },
+            {
+              "word": "Cub",
+              "phonicsGroup": "short_vowels_cvc",
+              "tags": [
+                "short_vowels_cvc"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "hl-3u-6d",
+                  "note": "-ub CVC"
+                }
+              ],
+              "hint": "-ub CVC"
+            },
+            {
+              "word": "Rip",
+              "phonicsGroup": "short_vowels_cvc",
+              "tags": [
+                "short_vowels_cvc"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "kx-3u-6d",
+                  "note": "-ip CVC"
+                }
+              ],
+              "hint": "-ip CVC"
+            },
+            {
+              "word": "Ant",
+              "phonicsGroup": "alphabet_sounds",
+              "tags": [
+                "alphabet_sounds"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "kx-3u-6d",
+                  "note": "Aa /æ/"
+                }
+              ],
+              "hint": "Aa /æ/"
+            },
+            {
+              "word": "Ink",
+              "phonicsGroup": "alphabet_sounds",
+              "tags": [
+                "alphabet_sounds"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "hl-3u-6d",
+                  "note": "Ii /ɪ/"
+                }
+              ],
+              "hint": "Ii /ɪ/"
+            },
+            {
+              "word": "Ox",
+              "phonicsGroup": "alphabet_sounds",
+              "tags": [
+                "alphabet_sounds"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "kx-3u-6d",
+                  "note": "Oo /ɑː/"
+                }
+              ],
+              "hint": "Oo /ɑː/"
+            },
+            {
+              "word": "Yak",
+              "phonicsGroup": "alphabet_sounds",
+              "tags": [
+                "alphabet_sounds"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "hl-3u-6d",
+                  "note": "Yy /j/"
+                }
+              ],
+              "hint": "Yy /j/"
+            },
+            {
+              "word": "Zebra",
+              "phonicsGroup": "alphabet_sounds",
+              "tags": [
+                "alphabet_sounds"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "kx-3u-6d",
+                  "note": "Zz /z/"
+                }
+              ],
+              "hint": "Zz /z/"
             }
           ]
         }
@@ -11625,7 +12050,8 @@
                 "initial_consonants_contrast",
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Milk",
@@ -11658,7 +12084,8 @@
               "tags": [
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Tree",
@@ -11703,7 +12130,8 @@
                 "vowel_teams",
                 "consonant_blends"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             }
           ]
         },
@@ -12896,7 +13324,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Circle",
@@ -12931,7 +13360,8 @@
                 "r_controlled_diphthongs",
                 "silent_soft_cg_ph"
               ],
-              "phonicsGroup": "r_controlled_diphthongs"
+              "phonicsGroup": "r_controlled_diphthongs",
+              "sourceRefs": []
             },
             {
               "word": "Dollar",
@@ -12966,7 +13396,8 @@
                 "initial_consonants_contrast",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Eleven",
@@ -12999,7 +13430,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "Father",
@@ -13035,7 +13467,8 @@
                 "digraphs_and_nasals",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Flower",
@@ -13072,7 +13505,8 @@
                 "consonant_blends",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Friend",
@@ -13109,7 +13543,8 @@
                 "vowel_teams",
                 "consonant_blends"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Listen",
@@ -13144,7 +13579,8 @@
                 "consonant_blends",
                 "silent_soft_cg_ph"
               ],
-              "phonicsGroup": "consonant_blends"
+              "phonicsGroup": "consonant_blends",
+              "sourceRefs": []
             },
             {
               "word": "Monkey",
@@ -13179,7 +13615,8 @@
                 "initial_consonants_contrast",
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Mother",
@@ -13215,7 +13652,8 @@
                 "digraphs_and_nasals",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Purple",
@@ -13250,7 +13688,8 @@
                 "initial_consonants_contrast",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Rabbit",
@@ -13284,7 +13723,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "School",
@@ -13322,7 +13762,8 @@
                 "vowel_teams",
                 "consonant_blends"
               ],
-              "phonicsGroup": "digraphs_and_nasals"
+              "phonicsGroup": "digraphs_and_nasals",
+              "sourceRefs": []
             },
             {
               "word": "Shorts",
@@ -13357,7 +13798,8 @@
                 "digraphs_and_nasals",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "digraphs_and_nasals"
+              "phonicsGroup": "digraphs_and_nasals",
+              "sourceRefs": []
             },
             {
               "word": "Sister",
@@ -13392,7 +13834,8 @@
                 "consonant_blends",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "consonant_blends"
+              "phonicsGroup": "consonant_blends",
+              "sourceRefs": []
             },
             {
               "word": "Twelve",
@@ -13428,7 +13871,8 @@
                 "initial_consonants_contrast",
                 "consonant_blends"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Window",
@@ -13463,7 +13907,8 @@
                 "consonant_blends",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "consonant_blends"
+              "phonicsGroup": "consonant_blends",
+              "sourceRefs": []
             }
           ]
         },
@@ -13502,7 +13947,8 @@
               "tags": [
                 "silent_soft_cg_ph"
               ],
-              "phonicsGroup": "silent_soft_cg_ph"
+              "phonicsGroup": "silent_soft_cg_ph",
+              "sourceRefs": []
             },
             {
               "word": "Mr.",
@@ -13535,7 +13981,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "P.E.",
@@ -13568,7 +14015,8 @@
                 "alphabet_sounds",
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "T-shirt",
@@ -13605,7 +14053,130 @@
                 "digraphs_and_nasals",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
+            }
+          ]
+        },
+        {
+          "name": "Imported (addedWords)",
+          "words": [
+            {
+              "word": "Rose",
+              "phonicsGroup": "magic_e_contrast",
+              "tags": [
+                "magic_e_contrast"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "kx-3u-6d",
+                  "note": "o_e contrast"
+                }
+              ],
+              "hint": "o_e contrast"
+            },
+            {
+              "word": "Whale",
+              "phonicsGroup": "digraphs_and_nasals",
+              "tags": [
+                "digraphs_and_nasals"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "kx-3u-6d",
+                  "note": "wh /w/"
+                }
+              ],
+              "hint": "wh /w/"
+            },
+            {
+              "word": "King",
+              "phonicsGroup": "digraphs_and_nasals",
+              "tags": [
+                "digraphs_and_nasals"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "hl-3u-6d",
+                  "note": "ng /ŋ/"
+                }
+              ],
+              "hint": "ng /ŋ/"
+            },
+            {
+              "word": "Sink",
+              "phonicsGroup": "digraphs_and_nasals",
+              "tags": [
+                "digraphs_and_nasals"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "kx-3u-6d",
+                  "note": "nk /ŋk/"
+                }
+              ],
+              "hint": "nk /ŋk/"
+            },
+            {
+              "word": "Chip",
+              "phonicsGroup": "digraphs_and_nasals",
+              "tags": [
+                "digraphs_and_nasals"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "hl-3u-6d",
+                  "note": "ch /tʃ/"
+                }
+              ],
+              "hint": "ch /tʃ/"
+            },
+            {
+              "word": "Pat",
+              "phonicsGroup": "initial_consonants_contrast",
+              "tags": [
+                "initial_consonants_contrast"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "hl-3u-6d",
+                  "note": "p vs b contrast"
+                }
+              ],
+              "hint": "p vs b contrast"
+            },
+            {
+              "word": "Zip",
+              "phonicsGroup": "initial_consonants_contrast",
+              "tags": [
+                "initial_consonants_contrast"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "kx-3u-6d",
+                  "note": "z vs s contrast"
+                }
+              ],
+              "hint": "z vs s contrast"
+            },
+            {
+              "word": "Jam",
+              "phonicsGroup": "initial_consonants_contrast",
+              "tags": [
+                "initial_consonants_contrast",
+                "short_vowels_cvc"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "hl-3u-6d",
+                  "note": "j vs y contrast"
+                },
+                {
+                  "source": "hl-3u-6d",
+                  "note": "-am CVC"
+                }
+              ],
+              "hint": "j vs y contrast"
             }
           ]
         }
@@ -13657,7 +14228,8 @@
                 "initial_consonants_contrast",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Banana",
@@ -13694,7 +14266,8 @@
               "tags": [
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Jacket",
@@ -13729,7 +14302,8 @@
               "tags": [
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "digraphs_and_nasals"
+              "phonicsGroup": "digraphs_and_nasals",
+              "sourceRefs": []
             }
           ]
         },
@@ -14241,7 +14815,8 @@
                 "initial_consonants_contrast",
                 "vowel_teams"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Brother",
@@ -14279,7 +14854,8 @@
                 "consonant_blends",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Chinese",
@@ -14316,7 +14892,8 @@
                 "magic_e_contrast",
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": []
             },
             {
               "word": "English",
@@ -14348,7 +14925,8 @@
               "tags": [
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "digraphs_and_nasals"
+              "phonicsGroup": "digraphs_and_nasals",
+              "sourceRefs": []
             },
             {
               "word": "Evening",
@@ -14381,7 +14959,8 @@
               "tags": [
                 "digraphs_and_nasals"
               ],
-              "phonicsGroup": "digraphs_and_nasals"
+              "phonicsGroup": "digraphs_and_nasals",
+              "sourceRefs": []
             },
             {
               "word": "Goodbye",
@@ -14416,7 +14995,8 @@
               "tags": [
                 "vowel_teams"
               ],
-              "phonicsGroup": "vowel_teams"
+              "phonicsGroup": "vowel_teams",
+              "sourceRefs": []
             },
             {
               "word": "Grandma",
@@ -14451,7 +15031,8 @@
               "tags": [
                 "consonant_blends"
               ],
-              "phonicsGroup": "consonant_blends"
+              "phonicsGroup": "consonant_blends",
+              "sourceRefs": []
             },
             {
               "word": "Grandpa",
@@ -14486,7 +15067,8 @@
               "tags": [
                 "consonant_blends"
               ],
-              "phonicsGroup": "consonant_blends"
+              "phonicsGroup": "consonant_blends",
+              "sourceRefs": []
             },
             {
               "word": "Kitchen",
@@ -14521,7 +15103,8 @@
                 "digraphs_and_nasals",
                 "silent_soft_cg_ph"
               ],
-              "phonicsGroup": "digraphs_and_nasals"
+              "phonicsGroup": "digraphs_and_nasals",
+              "sourceRefs": []
             },
             {
               "word": "Morning",
@@ -14557,7 +15140,8 @@
                 "digraphs_and_nasals",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Outside",
@@ -14592,7 +15176,8 @@
                 "magic_e_contrast",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": []
             }
           ]
         },
@@ -14633,7 +15218,8 @@
                 "initial_consonants_contrast",
                 "vowel_teams"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Comic book",
@@ -14669,7 +15255,8 @@
               "tags": [
                 "vowel_teams"
               ],
-              "phonicsGroup": "vowel_teams"
+              "phonicsGroup": "vowel_teams",
+              "sourceRefs": []
             },
             {
               "word": "Living room",
@@ -14706,7 +15293,8 @@
                 "digraphs_and_nasals",
                 "vowel_teams"
               ],
-              "phonicsGroup": "digraphs_and_nasals"
+              "phonicsGroup": "digraphs_and_nasals",
+              "sourceRefs": []
             },
             {
               "word": "Pencil box",
@@ -14742,7 +15330,8 @@
                 "initial_consonants_contrast",
                 "silent_soft_cg_ph"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             }
           ]
         },
@@ -14784,7 +15373,8 @@
                 "vowel_teams",
                 "consonant_blends"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Monday",
@@ -14820,7 +15410,8 @@
                 "vowel_teams",
                 "consonant_blends"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Saturday",
@@ -14856,7 +15447,8 @@
                 "vowel_teams",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "vowel_teams"
+              "phonicsGroup": "vowel_teams",
+              "sourceRefs": []
             },
             {
               "word": "Sunday",
@@ -14891,7 +15483,8 @@
                 "vowel_teams",
                 "consonant_blends"
               ],
-              "phonicsGroup": "vowel_teams"
+              "phonicsGroup": "vowel_teams",
+              "sourceRefs": []
             },
             {
               "word": "Thursday",
@@ -14929,7 +15522,8 @@
                 "vowel_teams",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Tuesday",
@@ -14965,7 +15559,8 @@
                 "initial_consonants_contrast",
                 "vowel_teams"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Wednesday",
@@ -15000,7 +15595,195 @@
               "tags": [
                 "vowel_teams"
               ],
-              "phonicsGroup": "vowel_teams"
+              "phonicsGroup": "vowel_teams",
+              "sourceRefs": []
+            }
+          ]
+        },
+        {
+          "name": "Imported (addedWords)",
+          "words": [
+            {
+              "word": "Phone",
+              "phonicsGroup": "silent_soft_cg_ph",
+              "tags": [
+                "silent_soft_cg_ph"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "kx-3u-6d",
+                  "note": "ph /f/"
+                }
+              ],
+              "hint": "ph /f/"
+            },
+            {
+              "word": "Photo",
+              "phonicsGroup": "silent_soft_cg_ph",
+              "tags": [
+                "silent_soft_cg_ph"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "hl-3u-6d",
+                  "note": "ph /f/"
+                }
+              ],
+              "hint": "ph /f/"
+            },
+            {
+              "word": "Know",
+              "phonicsGroup": "silent_soft_cg_ph",
+              "tags": [
+                "silent_soft_cg_ph"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "hl-3u-6d",
+                  "note": "silent k"
+                }
+              ],
+              "hint": "silent k"
+            },
+            {
+              "word": "Flag",
+              "phonicsGroup": "consonant_blends",
+              "tags": [
+                "consonant_blends"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "kx-3u-6d",
+                  "note": "fl blend"
+                }
+              ],
+              "hint": "fl blend"
+            },
+            {
+              "word": "Crab",
+              "phonicsGroup": "consonant_blends",
+              "tags": [
+                "consonant_blends"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "hl-3u-6d",
+                  "note": "cr blend"
+                }
+              ],
+              "hint": "cr blend"
+            },
+            {
+              "word": "Plan",
+              "phonicsGroup": "consonant_blends",
+              "tags": [
+                "consonant_blends"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "kx-3u-6d",
+                  "note": "pl blend"
+                }
+              ],
+              "hint": "pl blend"
+            },
+            {
+              "word": "Sled",
+              "phonicsGroup": "consonant_blends",
+              "tags": [
+                "consonant_blends"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "hl-3u-6d",
+                  "note": "sl blend"
+                }
+              ],
+              "hint": "sl blend"
+            },
+            {
+              "word": "Drum",
+              "phonicsGroup": "consonant_blends",
+              "tags": [
+                "consonant_blends"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "kx-3u-6d",
+                  "note": "dr blend"
+                }
+              ],
+              "hint": "dr blend"
+            },
+            {
+              "word": "Leaf",
+              "phonicsGroup": "vowel_teams",
+              "tags": [
+                "vowel_teams"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "hl-3u-6d",
+                  "note": "ea /iː/"
+                }
+              ],
+              "hint": "ea /iː/"
+            },
+            {
+              "word": "Sail",
+              "phonicsGroup": "vowel_teams",
+              "tags": [
+                "vowel_teams"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "kx-3u-6d",
+                  "note": "ai /eɪ/"
+                }
+              ],
+              "hint": "ai /eɪ/"
+            },
+            {
+              "word": "Soap",
+              "phonicsGroup": "vowel_teams",
+              "tags": [
+                "vowel_teams"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "hl-3u-6d",
+                  "note": "oa /oʊ/"
+                }
+              ],
+              "hint": "oa /oʊ/"
+            },
+            {
+              "word": "Deer",
+              "phonicsGroup": "vowel_teams",
+              "tags": [
+                "vowel_teams"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "kx-3u-6d",
+                  "note": "ee /ɪr/"
+                }
+              ],
+              "hint": "ee /ɪr/"
+            },
+            {
+              "word": "Thorn",
+              "phonicsGroup": "digraphs_and_nasals",
+              "tags": [
+                "digraphs_and_nasals"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "hl-3u-6d",
+                  "note": "th /θ/"
+                }
+              ],
+              "hint": "th /θ/"
             }
           ]
         }
@@ -15053,7 +15836,8 @@
               "tags": [
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "r_controlled_diphthongs"
+              "phonicsGroup": "r_controlled_diphthongs",
+              "sourceRefs": []
             },
             {
               "word": "Weather",
@@ -15094,7 +15878,8 @@
                 "vowel_teams",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "digraphs_and_nasals"
+              "phonicsGroup": "digraphs_and_nasals",
+              "sourceRefs": []
             }
           ]
         },
@@ -15370,7 +16155,8 @@
                 "vowel_teams",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "vowel_teams"
+              "phonicsGroup": "vowel_teams",
+              "sourceRefs": []
             },
             {
               "word": "Baseball",
@@ -15405,7 +16191,8 @@
               "tags": [
                 "initial_consonants_contrast"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Basketball",
@@ -15441,7 +16228,8 @@
                 "initial_consonants_contrast",
                 "consonant_blends"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Bathroom",
@@ -15478,7 +16266,8 @@
                 "digraphs_and_nasals",
                 "vowel_teams"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Beautiful",
@@ -15517,7 +16306,8 @@
                 "vowel_teams",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Birthday",
@@ -15554,7 +16344,8 @@
                 "vowel_teams",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Bookstore",
@@ -15594,7 +16385,8 @@
                 "consonant_blends",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Classmate",
@@ -15631,7 +16423,8 @@
                 "magic_e_contrast",
                 "consonant_blends"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Classroom",
@@ -15668,7 +16461,8 @@
                 "vowel_teams",
                 "consonant_blends"
               ],
-              "phonicsGroup": "vowel_teams"
+              "phonicsGroup": "vowel_teams",
+              "sourceRefs": []
             },
             {
               "word": "Computer",
@@ -15704,7 +16498,8 @@
                 "consonant_blends",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "consonant_blends"
+              "phonicsGroup": "consonant_blends",
+              "sourceRefs": []
             },
             {
               "word": "Dodgeball",
@@ -15740,7 +16535,8 @@
                 "initial_consonants_contrast",
                 "silent_soft_cg_ph"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Grandfather",
@@ -15778,7 +16574,8 @@
                 "consonant_blends",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "digraphs_and_nasals"
+              "phonicsGroup": "digraphs_and_nasals",
+              "sourceRefs": []
             },
             {
               "word": "Grandmother",
@@ -15816,7 +16613,8 @@
                 "consonant_blends",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "digraphs_and_nasals"
+              "phonicsGroup": "digraphs_and_nasals",
+              "sourceRefs": []
             },
             {
               "word": "Handsome",
@@ -15852,7 +16650,8 @@
                 "magic_e_contrast",
                 "consonant_blends"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Notebook",
@@ -15889,7 +16688,8 @@
                 "initial_consonants_contrast",
                 "vowel_teams"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "Supermarket",
@@ -15925,7 +16725,8 @@
               "tags": [
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "r_controlled_diphthongs"
+              "phonicsGroup": "r_controlled_diphthongs",
+              "sourceRefs": []
             },
             {
               "word": "Telephone",
@@ -15963,7 +16764,8 @@
                 "magic_e_contrast",
                 "silent_soft_cg_ph"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             }
           ]
         },
@@ -16000,7 +16802,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "August",
@@ -16034,7 +16837,8 @@
                 "consonant_blends",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "consonant_blends"
+              "phonicsGroup": "consonant_blends",
+              "sourceRefs": []
             },
             {
               "word": "December",
@@ -16071,7 +16875,8 @@
                 "r_controlled_diphthongs",
                 "silent_soft_cg_ph"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "February",
@@ -16107,7 +16912,8 @@
                 "initial_consonants_contrast",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "January",
@@ -16142,7 +16948,8 @@
               "tags": [
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "r_controlled_diphthongs"
+              "phonicsGroup": "r_controlled_diphthongs",
+              "sourceRefs": []
             },
             {
               "word": "July",
@@ -16175,7 +16982,8 @@
               "tags": [
                 "alphabet_sounds"
               ],
-              "phonicsGroup": "alphabet_sounds"
+              "phonicsGroup": "alphabet_sounds",
+              "sourceRefs": []
             },
             {
               "word": "June",
@@ -16209,7 +17017,8 @@
               "tags": [
                 "magic_e_contrast"
               ],
-              "phonicsGroup": "magic_e_contrast"
+              "phonicsGroup": "magic_e_contrast",
+              "sourceRefs": []
             },
             {
               "word": "March",
@@ -16244,7 +17053,8 @@
                 "digraphs_and_nasals",
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "May",
@@ -16279,7 +17089,8 @@
                 "initial_consonants_contrast",
                 "vowel_teams"
               ],
-              "phonicsGroup": "short_vowels_cvc"
+              "phonicsGroup": "short_vowels_cvc",
+              "sourceRefs": []
             },
             {
               "word": "November",
@@ -16316,7 +17127,8 @@
                 "r_controlled_diphthongs",
                 "silent_soft_cg_ph"
               ],
-              "phonicsGroup": "initial_consonants_contrast"
+              "phonicsGroup": "initial_consonants_contrast",
+              "sourceRefs": []
             },
             {
               "word": "October",
@@ -16349,7 +17161,8 @@
               "tags": [
                 "r_controlled_diphthongs"
               ],
-              "phonicsGroup": "r_controlled_diphthongs"
+              "phonicsGroup": "r_controlled_diphthongs",
+              "sourceRefs": []
             },
             {
               "word": "September",
@@ -16385,7 +17198,172 @@
                 "r_controlled_diphthongs",
                 "silent_soft_cg_ph"
               ],
-              "phonicsGroup": "r_controlled_diphthongs"
+              "phonicsGroup": "r_controlled_diphthongs",
+              "sourceRefs": []
+            }
+          ]
+        },
+        {
+          "name": "Imported (addedWords)",
+          "words": [
+            {
+              "word": "City",
+              "phonicsGroup": "silent_soft_cg_ph",
+              "tags": [
+                "silent_soft_cg_ph"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "kx-3u-6d",
+                  "note": "soft c /s/"
+                }
+              ],
+              "hint": "soft c /s/"
+            },
+            {
+              "word": "Giant",
+              "phonicsGroup": "silent_soft_cg_ph",
+              "tags": [
+                "silent_soft_cg_ph"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "hl-3u-6d",
+                  "note": "soft g /dʒ/"
+                }
+              ],
+              "hint": "soft g /dʒ/"
+            },
+            {
+              "word": "Knock",
+              "phonicsGroup": "silent_soft_cg_ph",
+              "tags": [
+                "silent_soft_cg_ph"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "kx-3u-6d",
+                  "note": "silent k"
+                }
+              ],
+              "hint": "silent k"
+            },
+            {
+              "word": "Lamb",
+              "phonicsGroup": "silent_soft_cg_ph",
+              "tags": [
+                "silent_soft_cg_ph"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "kx-3u-6d",
+                  "note": "silent b"
+                }
+              ],
+              "hint": "silent b"
+            },
+            {
+              "word": "Snap",
+              "phonicsGroup": "consonant_blends",
+              "tags": [
+                "consonant_blends"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "hl-3u-6d",
+                  "note": "sn blend"
+                }
+              ],
+              "hint": "sn blend"
+            },
+            {
+              "word": "Farm",
+              "phonicsGroup": "r_controlled_diphthongs",
+              "tags": [
+                "r_controlled_diphthongs"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "kx-3u-6d",
+                  "note": "ar /ɑːr/"
+                }
+              ],
+              "hint": "ar /ɑːr/"
+            },
+            {
+              "word": "Corn",
+              "phonicsGroup": "r_controlled_diphthongs",
+              "tags": [
+                "r_controlled_diphthongs"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "hl-3u-6d",
+                  "note": "or /ɔːr/"
+                }
+              ],
+              "hint": "or /ɔːr/"
+            },
+            {
+              "word": "Dirt",
+              "phonicsGroup": "r_controlled_diphthongs",
+              "tags": [
+                "r_controlled_diphthongs"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "kx-3u-6d",
+                  "note": "ir /ɜːr/"
+                }
+              ],
+              "hint": "ir /ɜːr/"
+            },
+            {
+              "word": "Coin",
+              "phonicsGroup": "r_controlled_diphthongs",
+              "tags": [
+                "r_controlled_diphthongs"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "hl-3u-6d",
+                  "note": "oi /ɔɪ/"
+                }
+              ],
+              "hint": "oi /ɔɪ/"
+            },
+            {
+              "word": "Boat",
+              "phonicsGroup": "r_controlled_diphthongs",
+              "tags": [
+                "r_controlled_diphthongs",
+                "vowel_teams"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "kx-3u-6d",
+                  "note": "diphthong/team review"
+                },
+                {
+                  "source": "kx-3u-6d",
+                  "note": "oa /oʊ/"
+                }
+              ],
+              "hint": "diphthong/team review"
+            },
+            {
+              "word": "Town",
+              "phonicsGroup": "r_controlled_diphthongs",
+              "tags": [
+                "r_controlled_diphthongs"
+              ],
+              "sourceRefs": [
+                {
+                  "source": "hl-3u-6d",
+                  "note": "ow /aʊ/"
+                }
+              ],
+              "hint": "ow /aʊ/"
             }
           ]
         }
@@ -16453,5 +17431,6 @@
       "verified": true,
       "notes": "依據 3上～6下 Phonics 截圖整理"
     }
-  ]
+  ],
+  "updatedAt": "2026-12-27"
 }
