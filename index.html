@@ -353,10 +353,7 @@
         </div>
         <div class="grade-checks" id="modalGradeChecks"></div>
         <div class="control-row" style="margin-bottom:10px;">
-          <label class="small" style="display:inline-flex; align-items:center; gap:6px; font-weight:700; cursor:pointer;">
-            <input type="checkbox" id="includeSharedToggle" checked />
-            <span>單版篩選時納入共用／未標示詞彙</span>
-          </label>
+          <span class="small" style="font-weight:700; color:var(--secondary-dark);">✓ 目前已改為「僅標示來源」模式：切換康軒／翰林只會縮小建議音組並標示來源，不會排除共用或未標示詞彙。</span>
         </div>
         <div class="control-row">
           <span class="small" id="wordPoolStats"></span>
@@ -912,9 +909,9 @@
         const filtered = gSet.size ? all.filter(w => gSet.has(Number(w.grade))) : all;
         if (filtered.length) scoped = filtered;
       }
-      const pubFiltered = filterWordsByPublisher(scoped, wordFilterState.publisher, wordFilterState.includeShared);
+      // 僅依年級／冊別範圍去重，不再硬性依出版社過濾詞庫（出版社改為僅標示來源）
       const seen = new Set();
-      return pubFiltered.filter(w => {
+      return scoped.filter(w => {
         const key = String(w.word || "").trim().toLowerCase();
         if (!key || seen.has(key)) return false;
         seen.add(key);
@@ -1134,14 +1131,9 @@
       return pubs;
     }
 
-    function filterWordsByPublisher(list, publisher = wordFilterState.publisher, includeShared = wordFilterState.includeShared) {
-      if (!publisher || publisher === "ALL") return list;
-      return list.filter((item) => {
-        const pubs = getItemPublishers(item);
-        if (pubs.has(publisher)) return true;
-        if (includeShared && (pubs.size === 0 || pubs.has("shared"))) return true;
-        return false;
-      });
+    // 已停用硬性出版社過濾，改為僅標示來源（保留函式介面避免相容性問題）
+    function filterWordsByPublisher(list) {
+      return list;
     }
 
     async function loadWordDB() {
@@ -1368,7 +1360,7 @@
 
       const filterBarHtml = `
         <div class="control-row" style="flex-direction:column; align-items:stretch;">
-          <div class="small" style="font-weight:800; color:var(--text);">1. 先選版本與冊別</div>
+          <div class="small" style="font-weight:800; color:var(--text);">1. 版本對照（僅標示來源與縮小建議音組，不排除跨版共用字）</div>
           <div class="ver-tabs">
             <button type="button" class="ver-tab ${selectedPublisher === "ALL" ? "active" : ""}" data-pub="ALL">全部（跨版混抽）</button>
             <button type="button" class="ver-tab ${selectedPublisher === "KX" ? "active" : ""}" data-pub="KX">康軒</button>
