@@ -69,6 +69,18 @@
       border-radius: 999px; border: 1.5px solid var(--border); background: #fff; font-weight: 700; font-size: 0.86rem; cursor: pointer; user-select: none;
     }
     .grade-chip.checked { background: #f5ebe6; border-color: var(--primary); color: var(--primary-dark); }
+    .ver-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .ver-tab {
+      border: 1.5px solid var(--border); background: #fff; color: var(--text);
+      border-radius: 999px; padding: 5px 12px; font-size: 0.82rem; font-weight: 800; cursor: pointer; user-select: none;
+    }
+    .ver-tab.active { background: var(--secondary); border-color: var(--secondary); color: #fff; }
+    .book-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .book-chip {
+      border: 1.5px solid var(--border); background: #fff; color: var(--muted);
+      border-radius: 999px; padding: 4px 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer; user-select: none;
+    }
+    .book-chip.active { background: #f5ebe6; border-color: var(--primary); color: var(--primary-dark); }
     .control-row {
       display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
       margin-bottom: 14px; padding: 12px 14px; background: #f9f6f1; border: 1px solid var(--border); border-radius: 14px;
@@ -124,10 +136,8 @@
       font-size: 1.9rem; font-weight: 900; display: flex; align-items: center; justify-content: center;
       cursor: pointer; user-select: none; box-shadow: 0 3px 0 #e2d9cb; color: var(--text);
     }
-    /* 待拼讀：虛線＋低飽和暖陶粉 */
     .letter-box.masked { background: #f3e6e1; border-color: var(--primary); border-style: dashed; color: var(--primary-dark); }
     .letter-box.preview-masked { background: #f5eddc; border-color: #c29b59; border-style: dashed; color: #7a5c29; }
-    /* 已提示：實線＋低飽和灰綠 */
     .letter-box.clue-open { background: #e6f0ed; border-color: var(--secondary); border-style: solid; color: var(--secondary-dark); }
     .letter-box.static { cursor: default; }
     .meta-row { font-size: 0.92rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: 12px; }
@@ -166,10 +176,14 @@
     .ms-mode-btn { border: none; background: transparent; padding: 4px 10px; font-size: 0.76rem; font-weight: 800; cursor: pointer; color: var(--muted); }
     .ms-mode-btn.active { background: var(--primary); color: #fff; }
     .ms-list { display: grid; grid-template-columns: 1fr; gap: 6px; }
-    .ms-item { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 9px; border: 1.5px solid var(--border); background: #fff; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+    .ms-item { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 9px; border: 1.5px solid var(--border); background: #fff; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
     .ms-item.selected { background: #f5ebe6; border-color: var(--primary); color: var(--primary-dark); }
     .ms-item.disabled { opacity: 0.48; cursor: not-allowed; background: #f6f4f0; }
-    .ms-badge-meta { margin-left: auto; font-size: 0.74rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
+    .ms-badge-meta {
+      margin-left: auto; font-size: 0.73rem; color: var(--muted); font-weight: 700;
+      background: #f3efe9; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .ms-item.selected .ms-badge-meta { background: #eedad1; color: var(--primary-dark); }
     .status-banner-row {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
       padding: 11px 16px; border-radius: 14px; font-weight: 800; text-align: center; background: #eeebe5; margin-bottom: 12px;
@@ -183,7 +197,6 @@
     .status-banner-row.CALLING_LETTER { background: #e6f0ed; color: #3d6b61; border: 1.5px solid #b8d3cc; }
     .status-banner-row.FINISHED { background: #f5ecdc; border: 1.5px solid var(--accent); color: #7a5c29; }
 
-    /* 學生端任務指令卡 */
     .task-card {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
       padding: 12px 16px; border-radius: 14px; border: 1.5px solid var(--border); background: #f6f3ee;
@@ -393,16 +406,36 @@
 
     // 明確保留連字號方位（如 -ck、th-、sh），移除括號例詞
     const PHONICS_GROUPS = [
-      { id: "alphabet_sounds", label: "字母與首音", maskMode: "onset" },
-      { id: "short_vowels_cvc", label: "短母音 CVC", maskMode: "vowel" },
-      { id: "initial_consonants_contrast", label: "起始子音 b- / d- / p-", maskMode: "onset" },
-      { id: "magic_e_contrast", label: "魔術 e（a_e / i_e / o_e）", maskMode: "vowel" },
-      { id: "digraphs_and_nasals", label: "sh / th- / ch- / -ck / -ng", maskMode: "digraph" },
-      { id: "vowel_teams", label: "ee / ea / oa / ai", maskMode: "vowel" },
-      { id: "consonant_blends", label: "tr- / bl- / gr- / st-", maskMode: "onset" },
-      { id: "r_controlled_diphthongs", label: "ar / or / oi / ou", maskMode: "vowel" },
-      { id: "silent_soft_cg_ph", label: "ph- / kn- / 軟硬 c / g", maskMode: "ending" }
+      { id: "alphabet_sounds", label: "字母首音", maskMode: "onset", versionBadge: "康3上 · 翰3上" },
+      { id: "short_vowels_cvc", label: "短母音 CVC", maskMode: "vowel", versionBadge: "康3下 · 翰3下" },
+      { id: "initial_consonants_contrast", label: "起始子音 b- / d- / p-", maskMode: "onset", versionBadge: "翰4上" },
+      { id: "magic_e_contrast", label: "Magic E 對照", maskMode: "vowel", versionBadge: "康4上 · 翰4下" },
+      { id: "digraphs_and_nasals", label: "H 家族與鼻音（th- / sh / ch / -ng）", maskMode: "digraph", versionBadge: "康4下 · 翰5下" },
+      { id: "vowel_teams", label: "長母音字群（ai / ee / oa / ie）", maskMode: "vowel", versionBadge: "康5上 · 翰5上" },
+      { id: "consonant_blends", label: "子音群 Blends（bl- / tr- / st-）", maskMode: "onset", versionBadge: "康5下 · 翰6下" },
+      { id: "r_controlled_diphthongs", label: "R 控制與雙母音（ar / or / oi / ou）", maskMode: "vowel", versionBadge: "康6上 · 翰6上" },
+      { id: "silent_soft_cg_ph", label: "靜音與軟硬 C/G（kn- / ph-）", maskMode: "ending", versionBadge: "康6下" }
     ];
+
+    // 先點「康軒／翰林」與冊別 → 再縮小第二層發音音組
+    const VERSION_TO_PHONICS = {
+      "KX_3A": { publisher: "KX", label: "康軒 3上", shortLabel: "康3上", grade: 3, groups: ["alphabet_sounds"] },
+      "KX_3B": { publisher: "KX", label: "康軒 3下", shortLabel: "康3下", grade: 3, groups: ["short_vowels_cvc"] },
+      "KX_4A": { publisher: "KX", label: "康軒 4上", shortLabel: "康4上", grade: 4, groups: ["magic_e_contrast"] },
+      "KX_4B": { publisher: "KX", label: "康軒 4下", shortLabel: "康4下", grade: 4, groups: ["digraphs_and_nasals", "magic_e_contrast"], review: ["magic_e_contrast"] },
+      "KX_5A": { publisher: "KX", label: "康軒 5上", shortLabel: "康5上", grade: 5, groups: ["vowel_teams"] },
+      "KX_5B": { publisher: "KX", label: "康軒 5下", shortLabel: "康5下", grade: 5, groups: ["consonant_blends"] },
+      "KX_6A": { publisher: "KX", label: "康軒 6上", shortLabel: "康6上", grade: 6, groups: ["r_controlled_diphthongs"] },
+      "KX_6B": { publisher: "KX", label: "康軒 6下", shortLabel: "康6下", grade: 6, groups: ["silent_soft_cg_ph"] },
+      "HL_3A": { publisher: "HL", label: "翰林 3上", shortLabel: "翰3上", grade: 3, groups: ["alphabet_sounds"] },
+      "HL_3B": { publisher: "HL", label: "翰林 3下", shortLabel: "翰3下", grade: 3, groups: ["short_vowels_cvc"] },
+      "HL_4A": { publisher: "HL", label: "翰林 4上", shortLabel: "翰4上", grade: 4, groups: ["initial_consonants_contrast"] },
+      "HL_4B": { publisher: "HL", label: "翰林 4下", shortLabel: "翰4下", grade: 4, groups: ["magic_e_contrast"] },
+      "HL_5A": { publisher: "HL", label: "翰林 5上", shortLabel: "翰5上", grade: 5, groups: ["vowel_teams"] },
+      "HL_5B": { publisher: "HL", label: "翰林 5下", shortLabel: "翰5下", grade: 5, groups: ["digraphs_and_nasals"] },
+      "HL_6A": { publisher: "HL", label: "翰林 6上", shortLabel: "翰6上", grade: 6, groups: ["r_controlled_diphthongs"] },
+      "HL_6B": { publisher: "HL", label: "翰林 6下", shortLabel: "翰6下", grade: 6, groups: ["consonant_blends", "short_vowels_cvc", "magic_e_contrast"], review: ["short_vowels_cvc", "magic_e_contrast"] }
+    };
 
     const DIGRAPH_PAIRS = ["ck", "th", "sh", "ch", "ph", "wh", "ng"];
 
@@ -443,39 +476,9 @@
         publisher: pubLabel,
         grade: gradeLabel,
         book: bookLabel,
-        badge: `|${badgeText}`,
+        badge: badgeText,
         hasKnownPublisher: pubs.size > 0
       };
-    }
-
-    function formatGroupMetaBadge(items) {
-      const knownPubs = new Set();
-      const knownBooks = new Set();
-      const gradesSet = new Set();
-      let hasUnknown = false;
-
-      for (const it of items) {
-        if (it?.grade) gradesSet.add(Number(it.grade));
-        const meta = it?._displayMeta;
-        if (!meta) { hasUnknown = true; continue; }
-        if (meta.hasKnownPublisher) {
-          meta.publisher.split("/").forEach(p => knownPubs.add(p));
-        } else {
-          hasUnknown = true;
-        }
-        if (meta.book) knownBooks.add(meta.book);
-      }
-
-      const pubParts = [];
-      if (knownPubs.size > 0) pubParts.push([...knownPubs].join("/"));
-      if (hasUnknown) pubParts.push("未標示版本");
-      const pubSummary = pubParts.length > 0 ? pubParts.join("/") : "未標示版本";
-
-      let gradeBookText = "";
-      if (knownBooks.size === 1) gradeBookText = [...knownBooks][0];
-      else if (gradesSet.size > 0) gradeBookText = `${[...gradesSet].sort((a,b)=>a-b).join("/")}年級`;
-
-      return gradeBookText ? `${pubSummary} ${gradeBookText}` : pubSummary;
     }
 
     function suggestBoardSizeByGrades(grades) {
@@ -650,6 +653,9 @@
       if (msgEl) msgEl.textContent = `已匯出 ${count} 筆收件匣資料`;
     }
 
+    // 新增兩層連動狀態：selectedPublisher ('ALL' | 'KX' | 'HL') 與 selectedBook ('ALL' | 'KX_3A'...)
+    let selectedPublisher = "ALL";
+    let selectedBook = "ALL";
     let selectedGrades = [3], boardSizeManualOverride = false, selectedPhonicsTags = [], phonicsFilterLogic = "OR", currentDifficulty = "basic", currentWordObj = null, maskedIndices = [];
     let state = {
       room: currentRoom, roundId: 1, phase: "LOBBY", word: "Think", wordGrade: 3, phonetic: "/θɪŋk/", hint: "思考",
@@ -805,7 +811,6 @@
             if (valid.length > 0) candidates.push(valid);
           }
         }
-        // 優先從目標音塊候選集合中隨機抽樣；若完全無音塊才退回字內隨機
         if (candidates.length > 0) {
           if (digraphIdx.length > 0 && (tags.includes("digraphs_and_nasals") || tags.includes("silent_soft_cg_ph"))) {
             return [...digraphIdx].sort((a, b) => a - b);
@@ -861,16 +866,49 @@
       return list;
     }
 
-    // 先依勾選的 selectedGrades 過濾
+    // 依「第一層：版本與冊別」計算允許的發音群組與年級
+    function getAllowedPhonicsIdsForVersion() {
+      if (selectedBook !== "ALL" && VERSION_TO_PHONICS[selectedBook]) {
+        return VERSION_TO_PHONICS[selectedBook].groups;
+      }
+      if (selectedPublisher !== "ALL") {
+        const set = new Set();
+        Object.values(VERSION_TO_PHONICS).forEach(v => {
+          if (v.publisher === selectedPublisher) v.groups.forEach(g => set.add(g));
+        });
+        return [...set];
+      }
+      return PHONICS_GROUPS.map(p => p.id);
+    }
+
+    function getBookBadgeForGroup(groupId) {
+      if (selectedBook !== "ALL" && VERSION_TO_PHONICS[selectedBook]) {
+        const info = VERSION_TO_PHONICS[selectedBook];
+        const isRev = Array.isArray(info.review) && info.review.includes(groupId);
+        return isRev ? `${info.shortLabel}・複習` : info.shortLabel;
+      }
+      if (selectedPublisher !== "ALL") {
+        const matches = Object.values(VERSION_TO_PHONICS).filter(v => v.publisher === selectedPublisher && v.groups.includes(groupId));
+        return matches.map(m => (Array.isArray(m.review) && m.review.includes(groupId)) ? `${m.shortLabel}(複)` : m.shortLabel).join(" / ");
+      }
+      return getPhonicsGroupMeta(groupId)?.versionBadge || "";
+    }
+
     function getWordsBySelectedGrades() {
-      const gSet = new Set((selectedGrades || []).map(Number));
       const all = getAllWordsRaw();
-      if (!gSet.size) return all;
+      if (selectedBook !== "ALL" && VERSION_TO_PHONICS[selectedBook]) {
+        const gNum = VERSION_TO_PHONICS[selectedBook].grade;
+        const filtered = all.filter(w => Number(w.grade) === gNum);
+        return filtered.length ? filtered : all;
+      }
+      const gSet = new Set((selectedGrades || []).map(Number));
+      if (!gSet.size || selectedPublisher === "ALL") return all;
       const filtered = all.filter(w => gSet.has(Number(w.grade)));
       return filtered.length ? filtered : all;
     }
 
     function getAvailablePhonicsGroups() {
+      const allowedIds = new Set(getAllowedPhonicsIdsForVersion());
       const pool = getWordsBySelectedGrades();
       const bucket = new Map();
       pool.forEach(w => {
@@ -879,16 +917,17 @@
           bucket.get(t).push(w);
         });
       });
-      const list = PHONICS_GROUPS.map(p => {
+      // 只保留符合第一層「康軒／翰林／冊別」的發音群組
+      const list = PHONICS_GROUPS.filter(p => allowedIds.has(p.id)).map(p => {
         const items = bucket.get(p.id) || [];
+        const versionBadge = getBookBadgeForGroup(p.id);
         return {
           ...p,
           count: items.length,
-          metaBadge: items.length > 0 ? formatGroupMetaBadge(items) : `未標示版本 ${selectedGrades.join("/")}年級`
+          metaBadge: `${versionBadge}`
         };
       });
-      // 有題數排前、0 題排後
-      return list.sort((a, b) => (b.count > 0 ? 1 : 0) - (a.count > 0 ? 1 : 0) || b.count - a.count);
+      return list;
     }
 
     function getFilteredWordsByDropdown() {
@@ -899,16 +938,30 @@
           return phonicsFilterLogic === "AND" ? selectedPhonicsTags.every(t => tags.includes(t)) : selectedPhonicsTags.some(t => tags.includes(t));
         });
       }
+      // 若選了特定冊別但未勾選細項，自動限縮到該冊允許的音組（避免混出無關音組）
+      if (selectedBook !== "ALL" && VERSION_TO_PHONICS[selectedBook]) {
+        const allowed = new Set(VERSION_TO_PHONICS[selectedBook].groups);
+        const scoped = list.filter(w => getWordTags(w).some(t => allowed.has(t)));
+        if (scoped.length) return scoped;
+      }
       return list;
     }
 
+    function getActiveVersionPrefix() {
+      if (selectedBook !== "ALL" && VERSION_TO_PHONICS[selectedBook]) return VERSION_TO_PHONICS[selectedBook].label;
+      if (selectedPublisher === "KX") return "康軒（全年級）";
+      if (selectedPublisher === "HL") return "翰林（全年級）";
+      return "全部（跨版混抽）";
+    }
+
     function getPhonicsSummaryText(tags = []) {
-      const pool = getWordsBySelectedGrades();
-      if (!tags.length) return `混抽（${selectedGrades.join("/")}年級｜${pool.length} 題）`;
-      return tags.map(id => {
+      const verPrefix = getActiveVersionPrefix();
+      if (!tags.length) return `${verPrefix}｜全部混抽`;
+      const tagText = tags.map(id => {
         const m = getPhonicsGroupMeta(id);
         return m ? m.label : id;
       }).join(phonicsFilterLogic === "AND" ? " ＋ " : " ・ ");
+      return `${verPrefix}｜${tagText}`;
     }
 
     function buildTapChoiceOptions(targetWordObj, poolWords, expectedAnswer) {
@@ -1142,19 +1195,27 @@
       return Object.entries(playersMap || {}).map(([key, val]) => ({ key, ...(val || {}) })).filter(p => p.seat).sort((a, b) => String(a.seat).localeCompare(String(b.seat), "zh-Hant", { numeric: true }));
     }
 
-    // 局部更新下拉選單 DOM，保留 scrollTop
+    // 切換版本/冊別時自動清除不相容的已選音組
+    function pruneIncompatiblePhonicsTags() {
+      const allowed = new Set(getAllowedPhonicsIdsForVersion());
+      selectedPhonicsTags = selectedPhonicsTags.filter(id => allowed.has(id));
+      state.selectedPhonicsTags = [...selectedPhonicsTags];
+      state.phonicsGroup = selectedPhonicsTags[0] || "all";
+    }
+
+    // 局部更新第二層下拉選單 DOM，保留 scrollTop
     function refreshPhonicsDropdownPartial() {
       const panel = document.getElementById("phonicsMsPanel");
       const triggerSpan = document.querySelector("#phonicsMsTrigger > span:first-child");
       const poolCountEl = document.getElementById("lobbyAvailableCount");
       const summaryPill = document.getElementById("lobbyPhonicsPill");
       const words = getMixedWords();
-      const gradeTotal = getWordsBySelectedGrades().length;
+      const availablePhonics = getAvailablePhonicsGroups();
 
       if (triggerSpan) {
         triggerSpan.textContent = selectedPhonicsTags.length === 0
-          ? `混抽（${selectedGrades.join("/")}年級｜${gradeTotal} 題）`
-          : `已選 ${selectedPhonicsTags.length} 項（${phonicsFilterLogic}｜${words.length} 題）`;
+          ? `混抽（${getActiveVersionPrefix()}｜${words.length} 題）`
+          : `已選 ${selectedPhonicsTags.length} 項音組（${phonicsFilterLogic}｜${words.length} 題）`;
       }
       if (poolCountEl) poolCountEl.textContent = `可用題數：${words.length} 題`;
       if (summaryPill) {
@@ -1165,7 +1226,6 @@
 
       if (!panel) return;
       const savedScroll = panel.scrollTop;
-      const availablePhonics = getAvailablePhonicsGroups();
       panel.querySelectorAll("[data-logic]").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.logic === phonicsFilterLogic);
       });
@@ -1177,7 +1237,7 @@
           return `<label class="ms-item ${checked ? "selected" : ""} ${disabled ? "disabled" : ""}">
             <input type="checkbox" data-ms-tag="${p.id}" ${checked ? "checked" : ""} ${disabled ? "disabled" : ""} />
             <span>${p.label}</span>
-            <span class="ms-badge-meta">|${p.metaBadge}（${p.count}題）</span>
+            <span class="ms-badge-meta">${p.metaBadge}｜${p.count}題</span>
           </label>`;
         }).join("");
         listEl.querySelectorAll("[data-ms-tag]").forEach(chk => {
@@ -1228,23 +1288,32 @@
       const showUnlockBannerBtn = !roomExpired && state.phase !== "FINISHED" && state.phase !== "LOBBY" && (lockedList.length > 0 || state.phase === "ANSWERING");
 
       const phonicsLabelText = selectedPhonicsTags.length === 0
-        ? `混抽（${selectedGrades.join("/")}年級｜${getWordsBySelectedGrades().length} 題）`
-        : `已選 ${selectedPhonicsTags.length} 項（${phonicsFilterLogic}｜${words.length} 題）`;
+        ? `混抽（${getActiveVersionPrefix()}｜${words.length} 題）`
+        : `已選 ${selectedPhonicsTags.length} 項音組（${phonicsFilterLogic}｜${words.length} 題）`;
 
       const openBuzzCls = state.phase === "IDLE" ? "btn-focus" : "btn-outline";
       const nextWordCls = state.phase === "CALLING_LETTER" ? "btn-focus-teal" : "btn-outline";
 
+      const visibleBooks = selectedPublisher === "ALL"
+        ? []
+        : Object.entries(VERSION_TO_PHONICS).filter(([_, v]) => v.publisher === selectedPublisher);
+
       const filterBarHtml = `
         <div class="control-row" style="flex-direction:column; align-items:stretch;">
-          <div class="small" style="font-weight:800; color:var(--text);">1. 先勾選年級（預設 3 年級）</div>
-          <div class="grade-checks" style="margin-bottom:4px;">
-            ${(WORD_DB.grades || []).map(g => {
-              const checked = selectedGrades.includes(g.grade);
-              return `<label class="grade-chip ${checked ? "checked" : ""}"><input type="checkbox" data-lobby-grade="${g.grade}" ${checked ? "checked" : ""} />${g.grade} 年級</label>`;
-            }).join("")}
+          <div class="small" style="font-weight:800; color:var(--text);">1. 先選版本與冊別</div>
+          <div class="ver-tabs">
+            <button type="button" class="ver-tab ${selectedPublisher === "ALL" ? "active" : ""}" data-pub="ALL">全部（跨版混抽）</button>
+            <button type="button" class="ver-tab ${selectedPublisher === "KX" ? "active" : ""}" data-pub="KX">康軒</button>
+            <button type="button" class="ver-tab ${selectedPublisher === "HL" ? "active" : ""}" data-pub="HL">翰林</button>
           </div>
-          <div class="small" style="display:flex; flex-direction:column; gap:4px; margin-top:4px;">
-            <strong style="color:var(--text);">2. 發音原則（依所選年級過濾，含 |版本＋年級）</strong>
+          ${visibleBooks.length > 0 ? `
+            <div class="book-chips">
+              <button type="button" class="book-chip ${selectedBook === "ALL" ? "active" : ""}" data-book="ALL">${selectedPublisher === "KX" ? "康軒全部" : "翰林全部"}</button>
+              ${visibleBooks.map(([key, info]) => `<button type="button" class="book-chip ${selectedBook === key ? "active" : ""}" data-book="${key}">${info.label.replace(/^(康軒|翰林)\s*/, "")}</button>`).join("")}
+            </div>
+          ` : ""}
+          <div class="small" style="display:flex; flex-direction:column; gap:4px; margin-top:6px;">
+            <strong style="color:var(--text);">2. 發音音組（已依上方版本自動縮小範圍）</strong>
             <div class="multiselect" id="phonicsMultiselect">
               <button type="button" class="multiselect-trigger" id="phonicsMsTrigger">
                 <span>${phonicsLabelText}</span><span>▾</span>
@@ -1264,7 +1333,7 @@
                     return `<label class="ms-item ${checked ? "selected" : ""} ${disabled ? "disabled" : ""}">
                       <input type="checkbox" data-ms-tag="${p.id}" ${checked ? "checked" : ""} ${disabled ? "disabled" : ""} />
                       <span>${p.label}</span>
-                      <span class="ms-badge-meta">|${p.metaBadge}（${p.count}題）</span>
+                      <span class="ms-badge-meta">${p.metaBadge}｜${p.count}題</span>
                     </label>`;
                   }).join("")}
                 </div>
@@ -1340,7 +1409,7 @@
                 </label>
               </div>
 
-              ${!currentWordObj ? `<div class="small" style="color:var(--danger); margin-bottom:10px;">此組合目前沒有單字，請調整上方發音原則。</div>` : ""}
+              ${!currentWordObj ? `<div class="small" style="color:var(--danger); margin-bottom:10px;">此組合目前沒有單字，請調整上方版本或發音音組。</div>` : ""}
 
               <div class="toolbar" style="justify-content:flex-end; margin-top:14px;">
                 <button class="btn btn-focus" id="startGameBtn" type="button" ${(roomExpired || !currentWordObj) ? "disabled" : ""} style="padding:12px 28px; font-size:1.05rem;">開始遊戲（倒數 3 秒）</button>
@@ -1446,13 +1515,34 @@
       root.querySelectorAll("[data-kick]").forEach(btn => btn.onclick = () => { const key = btn.dataset.kick; if (key && fbDb) askConfirm("移除座號", "確定要釋放這個座號嗎？", async () => { await fbDb.ref(`rooms/${currentRoom}/players/${key}`).remove().catch(() => {}); }); });
       document.getElementById("startGameBtn")?.addEventListener("click", () => { if (guardTap()) { playSound("click"); startGameWithCountdown(); } });
 
-      root.querySelectorAll("[data-lobby-grade]").forEach(chk => {
-        chk.onchange = () => {
+      // 第一層：出版社切換（全部 / 康軒 / 翰林）
+      root.querySelectorAll("[data-pub]").forEach(btn => {
+        btn.onclick = () => {
           playSound("click");
-          const g = Number(chk.dataset.lobbyGrade);
-          if (chk.checked) { if (!selectedGrades.includes(g)) selectedGrades.push(g); }
-          else if (selectedGrades.length > 1) selectedGrades = selectedGrades.filter(x => x !== g);
-          if (!boardSizeManualOverride) { state.boardSize = suggestBoardSizeByGrades(selectedGrades); state.targetLines = Math.min(state.boardSize, Math.max(1, state.targetLines)); }
+          selectedPublisher = btn.dataset.pub;
+          selectedBook = "ALL";
+          pruneIncompatiblePhonicsTags();
+          const nextPool = getMixedWords();
+          if (nextPool.length) {
+            currentWordObj = nextPool[0];
+            maskedIndices = state.maskEnabled ? applyAutoMask(currentWordObj, state.maskPresetMode || "random", selectedPhonicsTags) : [];
+            state.choiceOptions = refreshChoiceOptionsForCurrent([]);
+          }
+          broadcastState();
+          renderTeacher();
+        };
+      });
+
+      // 第一層：冊別切換（3上～6下）
+      root.querySelectorAll("[data-book]").forEach(btn => {
+        btn.onclick = () => {
+          playSound("click");
+          selectedBook = btn.dataset.book;
+          if (selectedBook !== "ALL" && VERSION_TO_PHONICS[selectedBook]) {
+            selectedGrades = [VERSION_TO_PHONICS[selectedBook].grade];
+            if (!boardSizeManualOverride) { state.boardSize = suggestBoardSizeByGrades(selectedGrades); state.targetLines = Math.min(state.boardSize, Math.max(1, state.targetLines)); }
+          }
+          pruneIncompatiblePhonicsTags();
           const nextPool = getMixedWords();
           if (nextPool.length) {
             currentWordObj = nextPool[0];
