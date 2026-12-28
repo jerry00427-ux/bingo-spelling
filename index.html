@@ -352,6 +352,12 @@
           <button class="btn btn-outline" id="closeWordModalBtn" type="button">關閉</button>
         </div>
         <div class="grade-checks" id="modalGradeChecks"></div>
+        <div class="control-row" style="margin-bottom:10px;">
+          <label class="small" style="display:inline-flex; align-items:center; gap:6px; font-weight:700; cursor:pointer;">
+            <input type="checkbox" id="includeSharedToggle" checked />
+            <span>單版篩選時納入共用／未標示詞彙</span>
+          </label>
+        </div>
         <div class="control-row">
           <span class="small" id="wordPoolStats"></span>
           <button class="btn btn-outline" id="clearUsedBtn" type="button">清除已出紀錄</button>
@@ -896,15 +902,24 @@
 
     function getWordsBySelectedGrades() {
       const all = getAllWordsRaw();
+      let scoped = all;
       if (selectedBook !== "ALL" && VERSION_TO_PHONICS[selectedBook]) {
         const gNum = VERSION_TO_PHONICS[selectedBook].grade;
         const filtered = all.filter(w => Number(w.grade) === gNum);
-        return filtered.length ? filtered : all;
+        if (filtered.length) scoped = filtered;
+      } else if (selectedPublisher !== "ALL") {
+        const gSet = new Set((selectedGrades || []).map(Number));
+        const filtered = gSet.size ? all.filter(w => gSet.has(Number(w.grade))) : all;
+        if (filtered.length) scoped = filtered;
       }
-      const gSet = new Set((selectedGrades || []).map(Number));
-      if (!gSet.size || selectedPublisher === "ALL") return all;
-      const filtered = all.filter(w => gSet.has(Number(w.grade)));
-      return filtered.length ? filtered : all;
+      const pubFiltered = filterWordsByPublisher(scoped, wordFilterState.publisher, wordFilterState.includeShared);
+      const seen = new Set();
+      return pubFiltered.filter(w => {
+        const key = String(w.word || "").trim().toLowerCase();
+        if (!key || seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
     }
 
     function getAvailablePhonicsGroups() {
@@ -1085,11 +1100,55 @@
 
     function loadSnapshot(room) { try { const raw = localStorage.getItem(getSnapshotKey(room)); if (!raw) return null; const p = JSON.parse(raw); if (p && p.room === room) return p; } catch (e) {} return null; }
 
+    const WORD_DB_VERSION = "2.4.0-tagged";
+    const wordFilterState = {
+      publisher: "ALL", // "ALL" | "kangxuan" | "hanlin"
+      includeShared: true // 單版篩選時是否納入 shared 共用池
+    };
+
+    function mapPublisherCode(pub) {
+      if (pub === "KX") return "kangxuan";
+      if (pub === "HL") return "hanlin";
+      return "ALL";
+    }
+
+    function getItemPublishers(item) {
+      const map = {
+        kangxuan: "kangxuan", kx: "kangxuan", "康軒": "kangxuan",
+        hanlin: "hanlin", hl: "hanlin", "翰林": "hanlin",
+        shared: "shared", "共用": "shared"
+      };
+      const pubs = new Set();
+      for (const r of (Array.isArray(item?.sourceRefs) ? item.sourceRefs : [])) {
+        if (r?.publisher) pubs.add(map[String(r.publisher).toLowerCase().trim()] || String(r.publisher).trim());
+        else if (typeof r?.source === "string") {
+          const s = r.source.toLowerCase();
+          if (s.startsWith("kx-")) pubs.add("kangxuan");
+          if (s.startsWith("hl-")) pubs.add("hanlin");
+        }
+      }
+      for (const s of (Array.isArray(item?.sources) ? item.sources : [])) {
+        const k = String(s).toLowerCase().trim();
+        if (map[k]) pubs.add(map[k]);
+      }
+      return pubs;
+    }
+
+    function filterWordsByPublisher(list, publisher = wordFilterState.publisher, includeShared = wordFilterState.includeShared) {
+      if (!publisher || publisher === "ALL") return list;
+      return list.filter((item) => {
+        const pubs = getItemPublishers(item);
+        if (pubs.has(publisher)) return true;
+        if (includeShared && (pubs.size === 0 || pubs.has("shared"))) return true;
+        return false;
+      });
+    }
+
     async function loadWordDB() {
       if (wordDbLoaded) return;
       const dbBadge = document.getElementById("dbBadge");
       try {
-        const res = await fetch("./words.json?v=2.3.0&t=" + Date.now());
+        const res = await fetch("./words.json?v=2.4.0-tagged&t=" + Date.now());
         if (!res.ok) throw new Error();
         const data = await res.json();
         if (data && Array.isArray(data.grades) && data.grades.length > 0) {
@@ -1178,6 +1237,15 @@
       renderCustomTagChips();
       document.getElementById("wordPoolStats").textContent = `目前符合題庫：剩餘 ${unusedCount} / ${words.length} 題`;
       document.getElementById("customWordMsg").textContent = "";
+      const sharedChk = document.getElementById("includeSharedToggle");
+      if (sharedChk) {
+        sharedChk.checked = Boolean(wordFilterState.includeShared);
+        sharedChk.onchange = () => {
+          wordFilterState.includeShared = sharedChk.checked;
+          openWordSettingsModal();
+          renderTeacher();
+        };
+      }
       document.querySelectorAll("[data-mgcheck]").forEach(chk => chk.onchange = () => {
         const g = Number(chk.dataset.mgcheck);
         if (chk.checked) { if (!selectedGrades.includes(g)) selectedGrades.push(g); } else if (selectedGrades.length > 1) selectedGrades = selectedGrades.filter(x => x !== g);
@@ -1520,6 +1588,7 @@
         btn.onclick = () => {
           playSound("click");
           selectedPublisher = btn.dataset.pub;
+        wordFilterState.publisher = mapPublisherCode(selectedPublisher);
           selectedBook = "ALL";
           pruneIncompatiblePhonicsTags();
           const nextPool = getMixedWords();
