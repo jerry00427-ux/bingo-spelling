@@ -235,13 +235,17 @@
     .grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; }
     @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
     .bingo-board { display: grid; gap: 8px; max-width: 360px; margin: 0 auto; }
-    .bingo-cell { aspect-ratio: 1; border-radius: 12px; border: 1.5px solid var(--border); background: #fff; font-weight: 900; font-size: clamp(1rem, 3.2vw, 1.3rem); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; line-height: 1; }
+    .bingo-cell { aspect-ratio: 1; border-radius: 12px; border: 1.5px solid var(--border); background: #fff; font-weight: 900; font-size: clamp(1rem, 3.2vw, 1.3rem); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; line-height: 1; transition: border-color 0.14s ease, background-color 0.14s ease, opacity 0.14s ease; }
     .bingo-cell .cell-mark { position: absolute; top: 3px; right: 5px; font-size: 0.65rem; font-weight: 900; }
     .bingo-cell.called { background: var(--secondary); color: #fff; border-color: var(--secondary-dark); border-width: 2px; }
     .bingo-cell.ready-hint { background: var(--ready-bg); border: 2px dashed var(--ready); color: #5c527a; }
     .bingo-cell.line-win { background: var(--accent); color: #2f2a22; border: 2.5px solid #b58d4d; }
+    .bingo-cell.pickable { cursor: pointer; border: 2.5px solid var(--primary); box-shadow: 0 0 0 3px rgba(201, 122, 99, 0.22); }
+    .bingo-cell.pickable:hover, .bingo-cell.pickable:focus-visible { background: #f8efea; outline: 3px solid rgba(201, 122, 99, 0.55); outline-offset: 1px; }
+    .bingo-cell.pending-pick { opacity: 0.65; }
     .bingo-banner { margin-bottom: 10px; padding: 8px 12px; border-radius: 12px; text-align: center; font-weight: 800; background: #eeebe5; color: var(--muted); }
     .bingo-banner.win { background: #f5ecdc; border: 1.5px solid var(--accent); color: #7a5c29; }
+    .bingo-banner.pick-mode { background: #f8efea; border: 1.5px solid var(--primary); color: var(--primary-dark); }
     .caller-grid { display: grid; grid-template-columns: repeat(13, 1fr); gap: 8px; }
     @media (max-width: 900px) { .caller-grid { grid-template-columns: repeat(9, 1fr); } }
     @media (max-width: 560px) { .caller-grid { grid-template-columns: repeat(6, 1fr); } }
@@ -361,8 +365,9 @@
           <button class="btn btn-outline" id="closeWordModalBtn" type="button">關閉</button>
         </div>
         <div class="grade-checks" id="modalGradeChecks"></div>
-        <div class="control-row" style="margin-bottom:10px;">
-          <span class="small" style="font-weight:700; color:var(--secondary-dark);">✓ 目前已改為「僅標示來源」模式：切換康軒／翰林只會縮小建議音組並標示來源，不會排除共用或未標示詞彙。</span>
+        <div class="control-row" style="margin-bottom:10px; flex-direction:column; align-items:flex-start; gap:4px;">
+          <span class="small" style="font-weight:700; color:var(--secondary-dark);">✓ 僅標示來源模式：切換康軒／翰林只會縮小建議音組並標示來源，不會排除共用或未標示詞彙。</span>
+          <span class="small">來源說明：主檔為 <code>./words.json</code>（未載入時退回內建備援）；自訂單字僅存於本機 <code>localStorage</code> 並送出收件匣，不會直接改寫 GitHub 主檔。</span>
         </div>
         <div class="control-row">
           <span class="small" id="wordPoolStats"></span>
@@ -555,7 +560,7 @@
     let isStandby = false, standbyReason = "", bgStandbyTimer = null, endStandbyTimer = null;
     let playersMap = {};
     let lastSpokenQuestionKey = "";
-    let pendingBuzzAck = false, pendingChoiceAck = "";
+    let pendingBuzzAck = false, pendingChoiceAck = "", pendingCallAck = "";
     let speechQueueTimers = [];
 
     function normalizeSeatKey(rawSeat) { return String(rawSeat || "").trim().replace(/[.#$/\[\]\s]/g, "_").toLowerCase(); }
@@ -642,7 +647,7 @@
       const tags = Array.isArray(entry.tags) ? entry.tags.filter(t => t && t !== "all") : [];
       const payload = { grade: Number(entry.grade) || 3, phonicsGroup: String(entry.phonicsGroup || tags[0] || "all"), tags, word: String(entry.word || "").trim().slice(0, 40), phonetic: String(entry.phonetic || "").trim().slice(0, 40), hint: String(entry.hint || "").trim().slice(0, 80), submittedBy: user.email || currentUid, ts: Date.now() };
       if (!payload.word) return;
-      try { await fbDb.ref("submissions").push(payload); if (msgEl) msgEl.textContent = `已新增「${payload.word}」並送出收件匣`; }
+      try { await fbDb.ref("submissions").push(payload); if (msgEl) msgEl.textContent = `已新增「${payload.word}」至本機並送出收件匣`; }
       catch (e) { if (msgEl) msgEl.textContent = "已存本機，但收件匣寫入被拒"; }
     }
 
@@ -650,12 +655,25 @@
       const msgEl = document.getElementById("customWordMsg");
       if (!canUseTeacherInbox() || !isMaintainerEmail()) return;
       const snap = await fbDb.ref("submissions").once("value");
-      const data = snap.val() || {}, count = Object.keys(data).length, exportedAt = new Date().toISOString().slice(0, 10);
-      const blob = new Blob([JSON.stringify({ exportedAt, count, submissions: data }, null, 2)], { type: "application/json" });
+      const data = snap.val() || {};
+      const seen = new Set();
+      const deduped = [];
+      for (const [id, item] of Object.entries(data)) {
+        if (!item || typeof item !== "object") continue;
+        const g = Number(item.grade) || 3;
+        const w = String(item.word || "").trim().toLowerCase();
+        if (!w) continue;
+        const key = `${g}::${w}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        deduped.push({ id, ...item });
+      }
+      const exportedAt = new Date().toISOString().slice(0, 10);
+      const blob = new Blob([JSON.stringify({ exportedAt, rawCount: Object.keys(data).length, count: deduped.length, submissions: deduped }, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob); const a = document.createElement("a");
       a.href = url; a.download = `bingo-submissions-${exportedAt}.json`; document.body.appendChild(a); a.click();
       setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1000);
-      if (msgEl) msgEl.textContent = `已匯出 ${count} 筆收件匣資料`;
+      if (msgEl) msgEl.textContent = `已匯出 ${deduped.length} 筆去重收件匣資料（原始 ${Object.keys(data).length} 筆）`;
     }
 
     let selectedPublisher = "ALL";
@@ -724,7 +742,7 @@
       myMarks = new Set(); myBoardRoundId = roundId; myBoardSize = safeSize; prevObservedLines = 0;
     }
     function speak(text, rateOverride = null) {
-      if (audioPrefs.muted || !("speechSynthesis" in window) || !text) return;
+      if (ROLE !== "teacher" || audioPrefs.muted || !("speechSynthesis" in window) || !text) return;
       clearSpeechQueue();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "en-US";
@@ -732,7 +750,7 @@
       window.speechSynthesis.speak(u);
     }
     function speakSegmented(word) {
-      if (audioPrefs.muted || !("speechSynthesis" in window) || !word) return;
+      if (ROLE !== "teacher" || audioPrefs.muted || !("speechSynthesis" in window) || !word) return;
       clearSpeechQueue();
       const clean = String(word).trim();
       const chunks = clean.split("").filter(Boolean);
@@ -749,7 +767,7 @@
       });
     }
     function speakAfterQuestionRendered(questionKey, text) {
-      if (audioPrefs.muted || !text || lastSpokenQuestionKey === questionKey) return;
+      if (ROLE !== "teacher" || audioPrefs.muted || !text || lastSpokenQuestionKey === questionKey) return;
       lastSpokenQuestionKey = questionKey;
       requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => speak(text), 90)));
     }
@@ -1039,6 +1057,7 @@
         const prevPhase = prevObservedPhase; state = normalizeState(s);
         if (state.phase !== "BUZZING") pendingBuzzAck = false;
         if (state.phase !== "ANSWERING") pendingChoiceAck = "";
+        if (state.phase !== "CALLING_LETTER") pendingCallAck = "";
         if (state.roundId !== myBoardRoundId || state.boardSize !== myBoardSize) initBoard(state.roundId, state.boardSize);
         if (prevPhase !== state.phase) {
           if (state.phase === "ANSWERING") playSound("buzz");
@@ -1050,17 +1069,25 @@
           prevObservedPhase = state.phase;
         }
         scheduleEndStandbyIfNeeded(); renderStudent();
-        if (!state.maskCurtainActive && state.phase !== "LOBBY" && state.phase !== "COUNTDOWN_START" && state.questionNonce > 0) {
-          speakAfterQuestionRendered(`${state.roundId}:${state.questionNonce}:${state.word}`, state.word);
-        }
       };
       const evCb = (snap) => { if (ROLE !== "teacher" || seenEventKeys.has(snap.key)) return; seenEventKeys.add(snap.key); const ev = snap.val(); if (ev) handleStudentEvent({ ...ev, room }); };
       const playersCb = (snap) => {
         playersMap = snap.val() || {};
         if (ROLE === "teacher") renderTeacher();
         else if (ROLE === "student" && studentSeat && currentUid) {
-          const rec = playersMap[normalizeSeatKey(studentSeat)];
-          if (rec && rec.uid && rec.uid !== currentUid) { clearStandbyTimers(); clearRoomSubscriptions(); document.getElementById("studentRoot").classList.add("hidden"); showStudentJoinGate("你的座號已在另一台裝置接管連線。"); }
+          const seatKey = normalizeSeatKey(studentSeat);
+          const rec = playersMap[seatKey];
+          if (!rec) {
+            studentSeat = "";
+            try { localStorage.removeItem("bingo_seat"); } catch (e) {}
+            clearStandbyTimers(); clearRoomSubscriptions();
+            document.getElementById("studentRoot").classList.add("hidden");
+            showStudentJoinGate("你的座號已被老師移除，請重新輸入座號加入。");
+          } else if (rec.uid && rec.uid !== currentUid) {
+            clearStandbyTimers(); clearRoomSubscriptions();
+            document.getElementById("studentRoot").classList.add("hidden");
+            showStudentJoinGate("你的座號已在另一台裝置接管連線。");
+          }
         }
       };
       metaRef.on("value", metaCb); stateRef.on("value", stateCb); eventsRef.limitToLast(40).on("child_added", evCb); playersRef.on("value", playersCb);
@@ -1097,7 +1124,7 @@
           const g3 = data.grades.find(g => Number(g.grade) === 3);
           selectedGrades = [g3 ? g3.grade : data.grades[0].grade];
           if (!boardSizeManualOverride) { state.boardSize = suggestBoardSizeByGrades(selectedGrades); state.targetLines = Math.min(state.boardSize, state.targetLines); }
-          wordDbLoaded = true; dbBadge.textContent = "詞庫已就緒"; dbBadge.className = "badge ok"; return;
+          wordDbLoaded = true; dbBadge.textContent = "詞庫已就緒（外部）"; dbBadge.className = "badge ok"; return;
         }
         throw new Error();
       } catch (e) {
@@ -1170,13 +1197,14 @@
       const modal = document.getElementById("wordSettingsModal"), words = getMixedWords();
       const usedSet = new Set(Array.isArray(state.usedWords) ? state.usedWords : []);
       const unusedCount = words.filter(w => !usedSet.has(w.word)).length;
+      const localCount = Object.values(customWordsByGrade).reduce((acc, arr) => acc + (Array.isArray(arr) ? arr.length : 0), 0);
       document.getElementById("modalGradeChecks").innerHTML = WORD_DB.grades.map(g => {
         const checked = selectedGrades.includes(g.grade);
         return `<label class="grade-chip ${checked ? "checked" : ""}"><input type="checkbox" data-mgcheck="${g.grade}" ${checked ? "checked" : ""} />${g.grade} 年級</label>`;
       }).join("");
       document.getElementById("customGradeSelect").innerHTML = WORD_DB.grades.map(g => `<option value="${g.grade}">${g.grade} 年級</option>`).join("");
       renderCustomTagChips();
-      document.getElementById("wordPoolStats").textContent = `目前符合題庫：剩餘 ${unusedCount} / ${words.length} 題`;
+      document.getElementById("wordPoolStats").textContent = `符合題庫：剩餘 ${unusedCount} / ${words.length} 題（本機自訂 ${localCount} 筆）`;
       document.getElementById("customWordMsg").textContent = "";
       document.querySelectorAll("[data-mgcheck]").forEach(chk => chk.onchange = () => {
         const g = Number(chk.dataset.mgcheck);
@@ -1342,6 +1370,7 @@
       `;
 
       const phaseLabel = roomExpired ? "房間已過期" : (PHASE_LABELS[state.phase] || state.phase);
+      const callingHint = state.phase === "CALLING_LETTER" ? "（可由下方 A–Z 代叫）" : "";
 
       if (isLobby) {
         root.innerHTML = `
@@ -1471,7 +1500,7 @@
             ` : "")}
 
             <div class="status-banner-row ${state.phase}">
-              <span class="status-phase-tag">${phaseLabel}</span>
+              <span class="status-phase-tag">${phaseLabel}${callingHint}</span>
               <span>目標：${state.targetLines} 條連線 BINGO${state.winner ? `｜作答座號：${state.winner}` : ""}${state.countdown > 0 ? `（${state.countdown}s）` : ""}${lockedList.length ? `｜已鎖定：${lockedList.join(", ")}` : ""}${state.lastFeedback ? `｜${state.lastFeedback}` : ""}</span>
               ${showUnlockBannerBtn ? `<button class="btn ${lockedList.length ? "btn-unlock-alert" : "btn-outline"}" id="unlockSeatsBtn" type="button" style="min-height:32px; padding:4px 12px; font-size:0.82rem;">解除鎖定</button>` : ""}
             </div>
@@ -1696,13 +1725,16 @@
         if (state.phase !== "ANSWERING" || seat !== winner) return;
         clearTimers();
         const expected = getExpectedAnswer(state.word, state.maskedIndices, state.clueIndices), picked = String(msg.answer || "").trim().toLowerCase();
+        if (!picked) return;
         const matchedOpt = (Array.isArray(state.choiceOptions) ? state.choiceOptions : []).find(o => o.label === picked);
-        if (matchedOpt ? Boolean(matchedOpt.isCorrect) : (picked === expected)) { playSound("correct"); state.phase = "CALLING_LETTER"; state.countdown = 0; state.lastFeedback = `座號 ${seat} 答對了`; broadcastState(); renderTeacher(); }
+        if (matchedOpt ? Boolean(matchedOpt.isCorrect) : (picked === expected)) { playSound("correct"); state.phase = "CALLING_LETTER"; state.countdown = 0; state.lastFeedback = `座號 ${seat} 答對了（請點盤面叫號或由下方 A–Z 代叫）`; broadcastState(); renderTeacher(); }
         else triggerWrongOrTimeout(seat, "拼字錯誤");
       } else if (msg.type === "CALL_LETTER") {
         if (state.phase !== "CALLING_LETTER" || seat !== winner) return;
+        const l = String(msg.letter || "").trim().toUpperCase();
+        if (!/^[A-Z]$/.test(l)) return;
         playSound("click");
-        const l = msg.letter; state.calledLetters = called.includes(l) ? called : called.concat(l);
+        state.calledLetters = called.includes(l) ? called : called.concat(l);
         state.phase = "IDLE"; state.winner = null; state.countdown = 0; state.clueIndices = []; state.retryHintText = ""; state.lastFeedback = `座號 ${seat} 叫出 ${l}`; broadcastState(); renderTeacher();
       }
     }
@@ -1791,8 +1823,8 @@
         return { badge: "作答中", action: `座號 ${winnerSeat} 正在作答`, status: `${countdown}s`, isMyTurn: false, isDimmed: true };
       }
       if (phase === "CALLING_LETTER") {
-        if (isMe) return { badge: "答對了！", action: "請從盤面選一個字母叫號", status: "輪到你叫號", isMyTurn: true, isDimmed: false };
-        return { badge: "叫號中", action: `座號 ${winnerSeat} 正在選字母`, status: "等待叫號", isMyTurn: false, isDimmed: true };
+        if (isMe) return { badge: "答對了！", action: "直接點賓果盤上尚未叫過的格子叫號", status: pendingCallAck ? "送出中" : "點盤面叫號", isMyTurn: !pendingCallAck, isDimmed: false };
+        return { badge: "叫號中", action: `座號 ${winnerSeat} 正在點盤面叫號`, status: "等待叫號", isMyTurn: false, isDimmed: true };
       }
       if (phase === "COUNTDOWN_RETRY") return { badge: "即將重搶", action: "提示已更新，準備重新搶答", status: `倒數 ${countdown}s`, isMyTurn: false, isDimmed: false };
       if (phase === "FINISHED") return { badge: "本局結束", action: "查看獲勝座號與結算", status: "已結算", isMyTurn: false, isDimmed: false };
@@ -1811,10 +1843,10 @@
       const isMe = Boolean(mySeat && winnerSeat === mySeat), isLocked = Boolean(mySeat && lockedSeats.includes(mySeat));
       const canClaimBingo = Boolean(!isStandby && mySeat && state.phase !== "FINISHED" && state.phase !== "LOBBY" && state.phase !== "COUNTDOWN_START" && linesCount >= state.targetLines);
       const maskedItems = getMaskedWordDisplay(state.word, maskedIdx, state.clueIndices);
-      const boardUniqueLetters = [...new Set(myBoard)], availableBoardLetters = boardUniqueLetters.filter(l => !calledSet.has(l));
-      const pickCandidates = availableBoardLetters.length > 0 ? boardUniqueLetters : "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+      const canPickOnBoard = Boolean(!isStandby && !roomExpired && state.phase === "CALLING_LETTER" && isMe && !pendingCallAck);
+      const hasAnyUnmarkedOnBoard = myBoard.some(l => !calledSet.has(l));
       const hideWordStage = state.phase === "LOBBY" || state.phase === "COUNTDOWN_START";
-      const tapOptions = (Array.isArray(state.choiceOptions) && state.choiceOptions.length) ? state.choiceOptions : [{ label: getExpectedAnswer(state.word, maskedIdx, state.clueIndices) }];
+      const tapOptions = (Array.isArray(state.choiceOptions) && state.choiceOptions.length) ? state.choiceOptions.filter(o => o && String(o.label || "").trim()) : [{ label: getExpectedAnswer(state.word, maskedIdx, state.clueIndices) }].filter(o => o.label);
       const phonicsSummary = getPhonicsSummaryText(state.selectedPhonicsTags || []);
       const buzzDisabled = isStandby || roomExpired || state.phase !== "BUZZING" || !mySeat || isLocked || pendingBuzzAck;
       const task = getStudentTaskMeta(state.phase, isMe, isLocked, state.countdown, winnerSeat);
@@ -1860,15 +1892,20 @@
               const isPicked = pendingChoiceAck === opt.label;
               return `<button class="btn ${isPicked ? "btn-pending" : "btn-accent"} choice-btn" type="button" ${pendingChoiceAck ? "disabled" : ""} data-choice="${opt.label}">${isPicked ? "已送出…" : opt.label}</button>`;
             }).join("")}</div>` : ""}
-            ${(!isStandby && !roomExpired && state.phase === "CALLING_LETTER" && isMe) ? `<div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:10px;">${pickCandidates.map(l => `<button class="btn ${calledSet.has(l) ? "btn-outline" : "btn-accent"}" type="button" style="width:40px; padding:6px 0;" ${calledSet.has(l) ? "disabled" : ""} data-pick="${l}">${l}</button>`).join("")}</div>` : ""}
           </div>
           <div class="panel">
             <h2><span>我的 ${state.boardSize}×${state.boardSize} 賓果盤</span><span class="badge ok">目標 ${state.targetLines} 條</span></h2>
-            <div class="bingo-banner ${linesCount >= state.targetLines ? "win" : ""}">目前連線 ${linesCount} / ${state.targetLines} 條</div>
+            <div class="bingo-banner ${linesCount >= state.targetLines ? "win" : (canPickOnBoard ? "pick-mode" : "")}">
+              ${canPickOnBoard
+                ? (hasAnyUnmarkedOnBoard ? `輪到你叫號！請直接點盤面上尚未勾選的字母（目前 ${linesCount} / ${state.targetLines} 條）` : `盤面字母皆已叫過，請由老師代叫（目前 ${linesCount} / ${state.targetLines} 條）`)
+                : `目前連線 ${linesCount} / ${state.targetLines} 條`}
+            </div>
             <div class="bingo-board" style="grid-template-columns: repeat(${myBoardSize}, 1fr);">
               ${myBoard.map((l, idx) => {
                 const isCalled = myMarks.has(l), isWin = winSet.has(idx), isReady = !isCalled && readyHints.has(idx);
-                return `<div class="bingo-cell ${isCalled ? "called" : ""} ${isReady ? "ready-hint" : ""} ${isWin ? "line-win" : ""}">${l}<span class="cell-mark">${isWin ? "★" : (isCalled ? "✓" : (isReady ? "!" : ""))}</span></div>`;
+                const isPickable = canPickOnBoard && !isCalled;
+                const isPendingPick = pendingCallAck === l;
+                return `<div class="bingo-cell ${isCalled ? "called" : ""} ${isReady ? "ready-hint" : ""} ${isWin ? "line-win" : ""} ${isPickable ? "pickable" : ""} ${isPendingPick ? "pending-pick" : ""}" ${isPickable ? `role="button" tabindex="0" data-board-call="${l}"` : ""}>${l}<span class="cell-mark">${isPendingPick ? "…" : (isWin ? "★" : (isCalled ? "✓" : (isReady ? "!" : "")))}</span></div>`;
               }).join("")}
             </div>
           </div>
@@ -1882,14 +1919,15 @@
       document.getElementById("reconnectBtn")?.addEventListener("click", () => { playSound("click"); resumeStudentConnection(); });
       root.querySelectorAll("[data-choice]").forEach(btn => btn.onclick = () => {
         if (pendingChoiceAck || !guardTap(200)) return;
+        const choice = String(btn.dataset.choice || "").trim();
+        if (!choice) return;
         playSound("click");
-        const choice = btn.dataset.choice;
         pendingChoiceAck = choice;
         renderStudent();
         sendStudentEvent({ type: "SUBMIT_ANSWER", seat: mySeat, answer: choice }, () => { pendingChoiceAck = ""; renderStudent(); });
       });
       document.getElementById("claimBingoBtn")?.addEventListener("click", () => { if (!guardTap(450)) return; playSound("bingo"); sendStudentEvent({ type: "BINGO_CLAIM", seat: mySeat, linesCount, markedCount }); });
-      document.getElementById("changeRoomBtn")?.addEventListener("click", () => { playSound("click"); clearStandbyTimers(); clearRoomSubscriptions(); isStandby = false; pendingBuzzAck = false; pendingChoiceAck = ""; root.classList.add("hidden"); showStudentJoinGate(); });
+      document.getElementById("changeRoomBtn")?.addEventListener("click", () => { playSound("click"); clearStandbyTimers(); clearRoomSubscriptions(); isStandby = false; pendingBuzzAck = false; pendingChoiceAck = ""; pendingCallAck = ""; root.classList.add("hidden"); showStudentJoinGate(); });
       const buzzBtn = document.getElementById("buzzBtn");
       if (buzzBtn) {
         const triggerBuzz = (e) => {
@@ -1903,7 +1941,19 @@
         buzzBtn.addEventListener("pointerdown", triggerBuzz, { passive: false });
         buzzBtn.addEventListener("click", triggerBuzz);
       }
-      root.querySelectorAll("[data-pick]").forEach(btn => btn.onclick = () => { if (!guardTap(300)) return; playSound("click"); btn.disabled = true; sendStudentEvent({ type: "CALL_LETTER", seat: mySeat, letter: btn.dataset.pick }); });
+      root.querySelectorAll("[data-board-call]").forEach(cell => {
+        const triggerCall = () => {
+          if (pendingCallAck || !canPickOnBoard || !guardTap(300)) return;
+          const letter = String(cell.dataset.boardCall || "").trim().toUpperCase();
+          if (!letter || calledSet.has(letter)) return;
+          playSound("click");
+          pendingCallAck = letter;
+          renderStudent();
+          sendStudentEvent({ type: "CALL_LETTER", seat: mySeat, letter }, () => { pendingCallAck = ""; renderStudent(); });
+        };
+        cell.addEventListener("click", triggerCall);
+        cell.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); triggerCall(); } });
+      });
     }
 
     document.getElementById("devMenuBtn").onclick = (e) => {
@@ -1949,7 +1999,7 @@
       selectedCustomTags = []; openWordSettingsModal(); await submitWordToInbox({ grade: g, phonicsGroup: pg, tags, word: w, phonetic, hint }); renderTeacher();
     };
 
-    channel.onmessage = (e) => { if (fbDb) return; const msg = e.data; if (msg.type === "STATE_UPDATE" && ROLE === "student" && msg.room === currentRoom) { state = normalizeState(msg.payload); pendingBuzzAck = false; pendingChoiceAck = ""; renderStudent(); } else handleStudentEvent(msg); };
+    channel.onmessage = (e) => { if (fbDb) return; const msg = e.data; if (msg.type === "STATE_UPDATE" && ROLE === "student" && msg.room === currentRoom) { state = normalizeState(msg.payload); pendingBuzzAck = false; pendingChoiceAck = ""; pendingCallAck = ""; renderStudent(); } else handleStudentEvent(msg); };
 
     async function startTeacherSession(user) {
       currentUid = user.uid; syncExportButtonVisibility();
